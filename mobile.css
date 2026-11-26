@@ -1,0 +1,305 @@
+/* Shared touch layout for the hub, grammar guide and exercise sheet. */
+@media (max-width: 639px) {
+    .back-button {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .guide-link,
+    .practice-link {
+        min-height: 2.75rem;
+    }
+
+    #welcome-screen,
+    #login-screen {
+        min-height: 100svh;
+    }
+
+    #welcome-screen > div,
+    #login-screen > div {
+        padding: 1.25rem;
+    }
+
+    #welcome-screen h1 {
+        font-size: clamp(1.65rem, 7vw, 2rem);
+        line-height: 1.1;
+    }
+
+    #auth-tabs-bar button,
+    #dashboard-screen header button {
+        min-height: 2.75rem;
+    }
+
+    #profile-username-input,
+    #register-username-input,
+    #login-username-input,
+    #pronunciation-query,
+    #set-select,
+    .blank-input {
+        font-size: 1rem;
+    }
+
+    #login-status-subtitle {
+        overflow-wrap: anywhere;
+    }
+
+    #dashboard-screen main {
+        padding-block-start: 1rem;
+    }
+
+    #dashboard-screen main > div:first-child {
+        padding: 1.25rem;
+    }
+
+    .interest-grid {
+        gap: 0.75rem;
+    }
+
+    .interest-grid > button {
+        min-width: 0;
+        padding: 0.875rem;
+        border-radius: 1.25rem;
+    }
+
+    .interest-grid > button > :first-child {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .interest-grid > button > :first-child svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    #grammar-intro-screen main {
+        justify-content: flex-start;
+    }
+
+    #grammar-intro-screen main > div {
+        padding: 1.125rem;
+    }
+
+    #ejercicios-de-gramatica .guide-link,
+    #ejercicios-de-gramatica a[href*="ejercicios.html"] {
+        min-height: 2.75rem;
+    }
+
+    #ejercicios-de-gramatica a[href*="ejercicios.html"] {
+        display: grid;
+        place-items: center;
+    }
+
+    #speaking-screen main {
+        padding-block: 1rem 2rem;
+    }
+
+    #pronunciation-form .pronunciation-search {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #pronunciation-form .pronunciation-search button,
+    #pronunciation-result :is(button, select) {
+        min-height: 2.75rem;
+    }
+
+    #pronunciation-result h2 {
+        overflow-wrap: anywhere;
+    }
+
+    #pronunciation-result audio {
+        max-inline-size: 100%;
+    }
+
+    #app-shell .practice-header {
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        padding-block: 0.375rem;
+    }
+
+    .practice-navigation {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .practice-navigation nav {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .practice-navigation nav button {
+        flex: 1;
+        min-height: 2.5rem;
+        justify-content: center;
+        padding-inline: 0.375rem;
+    }
+
+    #app-shell .practice-account-tools {
+        margin-inline-start: auto;
+    }
+
+    .practice-account-tools > button,
+    .practice-account-tools > div > button {
+        min-height: 2.5rem;
+        min-width: 2.5rem;
+        justify-content: center;
+    }
+
+    #crowns-menu-wrapper,
+    #settings-menu-wrapper {
+        position: static;
+    }
+
+    #crowns-popover,
+    #settings-dropdown {
+        top: 100%;
+        right: 0.75rem;
+        max-width: calc(100% - 1.5rem);
+    }
+
+    #app-shell main {
+        padding-block-start: 0.875rem;
+    }
+
+    #mode-selector-wrapper button {
+        min-height: 2.75rem;
+        padding-inline: 0.25rem;
+    }
+
+    #flashcard,
+    #summary-view,
+    #guide-view > section {
+        padding: 1rem;
+    }
+
+    #prompt-verb {
+        font-size: clamp(1.65rem, 9vw, 2.5rem);
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    #hint-btn,
+    #practice-stats-bar button {
+        min-height: 2.5rem;
+    }
+
+    #toast-msg {
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        width: max-content;
+        max-width: calc(100% - 2rem);
+        overflow-wrap: anywhere;
+    }
+
+    .grammar-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.375rem;
+        padding-block: 0.5rem;
+    }
+
+    .grammar-nav-title {
+        display: flex;
+        grid-column: 1 / -1;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .grammar-nav > a {
+        display: grid;
+        min-height: 2.75rem;
+        place-items: center;
+        border: 1px solid #e2e8f0;
+    }
+
+    #guide-contents {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    #guide-contents a {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+    }
+
+    .guide-page main .practice-link {
+        width: 100%;
+    }
+
+    .guide-page #guide-lessons dd p:first-child {
+        font-size: 0.875rem;
+    }
+
+    .exercise-header .exercise-heading {
+        align-items: flex-start;
+    }
+
+    .exercise-header #set-badge {
+        flex-shrink: 0;
+    }
+
+    .exercise-header #exercise-title {
+        line-height: 1.2;
+    }
+
+    .exercise-header .exercise-progress-controls {
+        gap: 0.5rem;
+    }
+
+    .exercise-progress-controls label {
+        min-height: 2.75rem;
+    }
+
+    .exercise-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.625rem;
+    }
+
+    .exercise-controls .guide-link,
+    .exercise-controls select {
+        width: 100%;
+    }
+
+    .exercise-controls select {
+        min-height: 2.75rem;
+    }
+
+    #dialogues-container article {
+        padding: 0.875rem;
+    }
+
+    #dialogues-container button {
+        min-height: 2.75rem;
+    }
+
+    .blank-input {
+        min-height: 2.75rem;
+        max-width: 100%;
+        margin-inline: 0;
+        scroll-margin-block: 10rem 2rem;
+    }
+
+    .exercise-actions button {
+        min-height: 2.75rem;
+        width: 100%;
+    }
+}
+
+@media (min-width: 360px) and (max-width: 639px) {
+    .interest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) and (max-height: 520px) {
+    .exercise-header,
+    #app-shell > header {
+        position: relative;
+    }
+
+    .blank-input {
+        scroll-margin-block-start: 1rem;
+    }
+}

@@ -43,6 +43,7 @@
         }
     </style>
     <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./mobile.css">
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -215,7 +216,7 @@
                 <p class="text-sm text-slate-600 dark:text-slate-300">Selecciona una categoría para explorar ejercicios interactivos adaptados a tu nivel.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="interest-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- Grammar (Gramática) -->
                 <button onclick="selectInterest('grammar')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
                     <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -292,12 +293,12 @@
         <main class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
             <div class="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
                 <div>
-                    <h1 class="text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">Pronunciación en inglés</h1>
+                    <h1 id="speaking-title" tabindex="-1" class="text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">Pronunciación en inglés</h1>
                     <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Consulta la transcripción fonética (AFI) y escucha la pronunciación.</p>
                 </div>
                 <form id="pronunciation-form" class="space-y-2">
                     <label for="pronunciation-query" class="block text-sm font-bold text-slate-800 dark:text-slate-100">Palabra o frase corta</label>
-                    <div class="flex flex-wrap gap-2">
+                    <div class="pronunciation-search flex flex-wrap gap-2">
                         <input id="pronunciation-query" class="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-violet-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white" type="search" lang="en" maxlength="80" placeholder="Ej. through, schedule, good morning" autocomplete="off" autocapitalize="off" spellcheck="false" required>
                         <button type="submit" class="rounded-xl bg-violet-700 px-5 py-3 font-bold text-white hover:bg-violet-800">Buscar</button>
                     </div>
@@ -383,8 +384,8 @@
          ===================================================================== -->
     <div id="app-shell" class="hidden flex-1 flex flex-col">
         <header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20 transition-colors duration-200">
-            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
+            <div class="practice-header max-w-4xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+                <div class="practice-navigation flex items-center gap-2">
                     <button type="button" onclick="openDashboard()" class="back-button" aria-label="Volver al panel de intereses" title="Volver al panel de intereses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></button>
                     <nav class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/70 dark:border-slate-700/70" aria-label="Selector de columna verbal">
                         <button id="col-btn-V1" onclick="switchTargetColumn('V1')" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-all cursor-pointer">
@@ -403,7 +404,7 @@
                     </nav>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="practice-account-tools flex items-center gap-2 shrink-0">
                     <div class="relative" id="crowns-menu-wrapper">
                         <button id="crowns-btn" onclick="toggleCrownsPopover(event)" type="button" class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100/90 dark:hover:bg-amber-900/60 border border-amber-200/80 dark:border-amber-800/70 text-amber-700 dark:text-amber-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer" aria-label="Información sobre coronas" aria-expanded="false">
                             <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06l-3.92 1.05-3.09-5.35a1.5 1.5 0 00-2.6 0L7.53 9.63 3.61 8.58a1.5 1.5 0 00-1.84 1.06c-.11.4-.04.82.19 1.16L5.5 16h13l3.54-5.2c.23-.34.3-.76.19-1.16z"></path></svg>
@@ -708,6 +709,13 @@
         let authFormMode = 'register';
         let authReturnTarget = 'welcome';
 
+        function focusInputOnDesktop(input, delay = 0) {
+            if (!input || !matchMedia('(min-width: 640px) and (pointer: fine)').matches) return;
+            setTimeout(() => {
+                if (input.getClientRects().length) input.focus({ preventScroll: true });
+            }, delay);
+        }
+
         window.setAuthMode = function(mode) {
             authFormMode = ['profile', 'login', 'register'].includes(mode) ? mode : 'register';
             const tabsBar = document.getElementById('auth-tabs-bar');
@@ -746,16 +754,16 @@
                 const profInput = document.getElementById('profile-username-input');
                 if (profInput && !isGuest) {
                     profInput.value = userProfile.username;
-                    setTimeout(() => profInput.focus(), 50);
+                    focusInputOnDesktop(profInput, 50);
                 }
             } else if (authFormMode === 'register') {
                 if (screenTitle) screenTitle.textContent = 'Registrarse';
                 if (subtitle) subtitle.textContent = 'Crea tu cuenta';
-                setTimeout(() => document.getElementById('register-username-input')?.focus(), 50);
+                focusInputOnDesktop(document.getElementById('register-username-input'), 50);
             } else {
                 if (screenTitle) screenTitle.textContent = 'Iniciar sesión';
                 if (subtitle) subtitle.textContent = 'Entra con tu usuario';
-                setTimeout(() => document.getElementById('login-username-input')?.focus(), 50);
+                focusInputOnDesktop(document.getElementById('login-username-input'), 50);
             }
         };
 
@@ -830,7 +838,9 @@
             document.getElementById('welcome-screen').classList.add('hidden');
             document.getElementById('dashboard-screen').classList.add('hidden');
             document.getElementById('speaking-screen').classList.remove('hidden');
-            document.getElementById('pronunciation-query').focus();
+            document.getElementById('speaking-title').focus({ preventScroll: true });
+            window.scrollTo(0, 0);
+            focusInputOnDesktop(document.getElementById('pronunciation-query'));
         };
 
         window.closeSpeaking = function() {
@@ -856,6 +866,7 @@
             document.getElementById('dashboard-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('grammar-intro-screen').classList.remove('hidden');
+            window.scrollTo(0, 0);
         };
 
         window.backToDashboard = function() {
@@ -874,9 +885,10 @@
             document.getElementById('dashboard-screen').classList.add('hidden');
             document.getElementById('grammar-intro-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
+            window.scrollTo(0, 0);
             updateProfileUI();
             if (targetColumn !== 'guide' && !document.getElementById('study-view').classList.contains('hidden')) {
-                setTimeout(() => document.getElementById('answer-input')?.focus(), 50);
+                focusInputOnDesktop(document.getElementById('answer-input'), 50);
             }
         };
 
@@ -1734,7 +1746,7 @@
             void flashcardEl.offsetWidth;
             flashcardEl.classList.add('animate-pop');
 
-            setTimeout(() => answerInput.focus(), 40);
+            focusInputOnDesktop(answerInput, 40);
         }
 
         function pickAndRenderNextVerb() {
@@ -1768,7 +1780,7 @@
         window.toggleHint = function() {
             hintVisible = !hintVisible;
             hintBox.classList.toggle('hidden', !hintVisible);
-            if (!isAnswered) answerInput.focus();
+            if (!isAnswered) focusInputOnDesktop(answerInput);
         };
 
         function normalizeAnswer(str) {

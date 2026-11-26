@@ -6,14 +6,17 @@
   <title>Explicación de gramática · English Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./mobile.css">
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
+<body class="guide-page min-h-screen bg-slate-50 text-slate-900">
   <header class="border-b border-slate-200 bg-white">
-    <nav aria-label="Guías de gramática" class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
-      <a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Gramática" title="Volver a Gramática">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg>
-      </a>
-      <span class="mr-auto font-bold text-slate-700">Guía de gramática</span>
+    <nav aria-label="Guías de gramática" class="grammar-nav mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
+      <div class="grammar-nav-title mr-auto flex items-center gap-2">
+        <a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Gramática" title="Volver a Gramática">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg>
+        </a>
+        <span class="font-bold text-slate-700">Guía de gramática</span>
+      </div>
       <a id="present-link" class="rounded-lg px-3 py-1 text-sm font-semibold text-indigo-700 aria-[current=page]:bg-indigo-100 hover:underline" href="?tiempo=present" lang="en">Present</a>
       <a id="past-link" class="rounded-lg px-3 py-1 text-sm font-semibold text-emerald-700 aria-[current=page]:bg-emerald-100 hover:underline" href="?tiempo=past" lang="en">Past</a>
       <a id="future-link" class="rounded-lg px-3 py-1 text-sm font-semibold text-amber-800 aria-[current=page]:bg-amber-100 hover:underline" href="?tiempo=future" lang="en">Future</a>

@@ -27,22 +27,23 @@
     }
   </style>
     <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./mobile.css">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen pb-16">
 
-  <nav aria-label="Gramática" class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 text-sm">
-    <div class="mr-auto flex items-center gap-2"><a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Ejercicios de gramática" title="Volver a Ejercicios de gramática"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></a><span class="text-sm font-bold text-slate-700">Ejercicios de gramática</span></div>
+  <nav aria-label="Gramática" class="grammar-nav max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 text-sm">
+    <div class="grammar-nav-title mr-auto flex items-center gap-2"><a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Ejercicios de gramática" title="Volver a Ejercicios de gramática"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></a><span class="text-sm font-bold text-slate-700">Ejercicios de gramática</span></div>
     <a id="present-link" class="rounded-lg px-3 py-1 font-semibold text-indigo-700 aria-[current=page]:bg-indigo-100 hover:underline" href="?tiempo=present" lang="en">Present</a>
     <a id="past-link" class="rounded-lg px-3 py-1 font-semibold text-emerald-700 aria-[current=page]:bg-emerald-100 hover:underline" href="?tiempo=past" lang="en">Past</a>
     <a id="future-link" class="rounded-lg px-3 py-1 font-semibold text-amber-800 aria-[current=page]:bg-amber-100 hover:underline" href="?tiempo=future" lang="en">Future</a>
   </nav>
 
   <!-- Barra superior fija con progreso, marcador y controles -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+  <header class="exercise-header sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="exercise-heading flex items-center gap-2">
             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700" id="set-badge">Tanda 1 de 3</span>
             <h1 id="exercise-title" class="text-lg sm:text-xl font-bold text-slate-900">Diálogos: Tiempos de Presente</h1>
           </div>
@@ -52,7 +53,7 @@
         </div>
 
         <!-- Marcador y toggle de autocorrección -->
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="exercise-progress-controls flex flex-wrap items-center gap-3">
           <div class="bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200 flex items-center gap-2">
             <span class="text-xs font-medium text-slate-500">Aciertos:</span>
             <span id="score-text" class="text-sm sm:text-base font-bold text-indigo-600">0 / 0</span>
@@ -74,7 +75,7 @@
   </header>
 
   <main class="max-w-4xl mx-auto px-4 mt-6">
-    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="exercise-controls mb-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <label for="set-select" class="text-sm font-bold text-slate-700">Elegir tanda</label>
         <select id="set-select" class="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"></select>
@@ -89,7 +90,7 @@
     <div id="dialogues-container" class="space-y-5"></div>
 
     <!-- Barra inferior de acciones -->
-    <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="exercise-actions mt-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 w-full sm:w-auto">
         <button id="check-all-btn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-sm transition cursor-pointer">
           ✅ Comprobar todo
@@ -985,7 +986,7 @@
           });
 
           return `
-            <div class="flex items-baseline gap-2.5 leading-relaxed text-sm sm:text-base text-slate-800">
+            <div class="flex items-baseline gap-2.5 leading-relaxed text-base text-slate-800">
               <span class="font-bold text-indigo-600 select-none w-5 shrink-0">${line.speaker}:</span>
               <div class="min-w-0 flex-1" lang="en">${sentenceHtml}</div>
             </div>
