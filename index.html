@@ -176,6 +176,12 @@
                 <button onclick="handleLoginSubmit()" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition-all cursor-pointer">
                     Iniciar sesión
                 </button>
+                <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-2">
+                    <button id="google-login" onclick="handleGoogleSignIn()" type="button" disabled aria-describedby="google-login-status" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                        Iniciar sesión con Google
+                    </button>
+                    <p id="google-login-status" role="status" class="text-xs text-slate-600 dark:text-slate-300"></p>
+                </div>
             </div>
         </div>
     </section>
@@ -266,6 +272,41 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Prácticas de oído y dictados con acento nativo.</p>
                     </div>
                 </button>
+                <button onclick="openSpeaking()" type="button" class="group rounded-3xl border-2 border-slate-200/80 bg-white p-6 text-left shadow-sm transition-all hover:border-violet-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-500">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300" aria-hidden="true">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19v3m-3 0h6m-3-3a7 7 0 01-7-7m7 7a7 7 0 007-7m-7 3a3 3 0 01-3-3V5a3 3 0 016 0v7a3 3 0 01-3 3z"></path></svg>
+                    </span>
+                    <span class="mt-3 block text-lg font-extrabold text-slate-900 dark:text-white" lang="en">Speaking</span>
+                    <span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">Busca una palabra y escucha cómo se pronuncia.</span>
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <section id="speaking-screen" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950">
+        <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div class="max-w-4xl mx-auto flex items-center justify-between px-4 py-4 sm:px-6">
+                <button type="button" onclick="closeSpeaking()" class="rounded-lg px-2 py-1 text-sm font-bold text-slate-600 hover:text-violet-700 dark:text-slate-300 dark:hover:text-violet-300">← Volver a intereses</button>
+                <span class="rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-800 dark:bg-violet-950 dark:text-violet-300" lang="en">Speaking</span>
+            </div>
+        </header>
+
+        <main class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+            <div class="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+                <div>
+                    <h1 class="text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">Pronunciación en inglés</h1>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Consulta la transcripción fonética (AFI) y escucha la pronunciación.</p>
+                </div>
+                <form id="pronunciation-form" class="space-y-2">
+                    <label for="pronunciation-query" class="block text-sm font-bold text-slate-800 dark:text-slate-100">Palabra o frase corta</label>
+                    <div class="flex flex-wrap gap-2">
+                        <input id="pronunciation-query" class="min-w-0 flex-1 rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-violet-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white" type="search" lang="en" maxlength="80" placeholder="Ej. through, schedule, good morning" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                        <button type="submit" class="rounded-xl bg-violet-700 px-5 py-3 font-bold text-white hover:bg-violet-800">Buscar</button>
+                    </div>
+                </form>
+                <p id="pronunciation-status" role="status" class="empty:hidden text-sm text-slate-600 dark:text-slate-300"></p>
+                <div id="pronunciation-result" class="space-y-4"></div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Grabaciones y transcripciones de <a href="https://dictionaryapi.dev/" class="underline">Free Dictionary API</a>, cuando están disponibles.</p>
             </div>
         </main>
     </section>
@@ -590,7 +631,9 @@
         </main>
     </div>
 
+    <script src="./speaking.js" defer></script>
     <script type="module">
+        import { googleAuthConfig } from './google-auth-config.js';
 
         const AVATAR_PRESETS = [
             {
@@ -638,6 +681,9 @@
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
         let db = null;
         let auth = null;
+        let googleSession = null;
+        const googleButton = document.getElementById('google-login');
+        const googleStatus = document.getElementById('google-login-status');
         let doc, getDoc, setDoc;
         let firebaseUser = null;
 
@@ -772,6 +818,20 @@
             updateDashboardHeader();
         };
 
+        window.openSpeaking = function() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('speaking-screen').classList.remove('hidden');
+            document.getElementById('pronunciation-query').focus();
+        };
+
+        window.closeSpeaking = function() {
+            document.getElementById('speaking-screen').classList.add('hidden');
+            document.getElementById('pronunciation-form').dispatchEvent(new Event('stop-pronunciation'));
+            openDashboard();
+            document.querySelector('button[onclick="openSpeaking()"]').focus();
+        };
+
         window.selectInterest = function(interest) {
             if (interest === 'grammar') {
                 openGrammarIntro();
@@ -812,7 +872,8 @@
             }
         };
 
-        window.enterAsGuest = function() {
+        window.enterAsGuest = async function() {
+            if (!await endGoogleSession()) return;
             userProfile = {
                 mode: 'guest',
                 username: 'Invitado',
@@ -821,6 +882,83 @@
             };
             openDashboard();
         };
+
+        function applyGoogleProfile(account) {
+            userProfile = {
+                mode: 'username',
+                username: account.displayName || 'Usuario de Google',
+                avatarId: 'robot',
+                storageKey: `google_${account.uid}`
+            };
+            totalCorrect = totalWrong = totalCrowns = 0;
+            mistakeWeights.clear();
+            if (!loadProfileFromLocal(userProfile.storageKey)) saveProfileToLocal();
+            updateUIStats();
+            updateProfileUI();
+        }
+
+        async function initGoogleSignIn() {
+            if (!googleAuthConfig) {
+                googleStatus.textContent = 'El acceso con Google está pendiente de activación.';
+                return;
+            }
+            try {
+                const [{ initializeApp }, sdk] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js')
+                ]);
+                const instance = sdk.getAuth(initializeApp(googleAuthConfig, 'english-hub-google'));
+                await instance.authStateReady();
+                googleSession = { instance, sdk };
+                if (instance.currentUser && userProfile.mode === 'guest') {
+                    applyGoogleProfile(instance.currentUser);
+                    if (!location.hash && !document.getElementById('welcome-screen').classList.contains('hidden')) {
+                        openDashboard();
+                    }
+                }
+                googleStatus.textContent = '';
+                googleButton.disabled = false;
+            } catch {
+                googleStatus.textContent = 'No se pudo cargar el acceso con Google. Recarga para reintentarlo.';
+            }
+        }
+
+        window.handleGoogleSignIn = async function() {
+            if (!googleSession || googleButton.disabled) return;
+            const { instance, sdk } = googleSession;
+            googleButton.disabled = true;
+            googleStatus.textContent = 'Abriendo Google…';
+            try {
+                const provider = new sdk.GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const { user } = await sdk.signInWithPopup(instance, provider);
+                applyGoogleProfile(user);
+                googleStatus.textContent = '';
+                openDashboard();
+                showToast(`¡Te damos la bienvenida, ${userProfile.username}!`);
+            } catch (error) {
+                const issues = {
+                    'auth/popup-closed-by-user': 'Cerraste la ventana de Google. Puedes intentarlo de nuevo.',
+                    'auth/popup-blocked': 'Permite las ventanas emergentes para iniciar sesión con Google.',
+                    'auth/unauthorized-domain': 'El dominio aún no está autorizado en Firebase.',
+                    'auth/operation-not-allowed': 'El acceso con Google aún no está habilitado en Firebase.'
+                };
+                googleStatus.textContent = issues[error.code] || 'No se pudo iniciar sesión con Google. Inténtalo de nuevo.';
+            } finally {
+                googleButton.disabled = false;
+            }
+        };
+
+        async function endGoogleSession() {
+            if (!googleSession?.instance.currentUser) return true;
+            try {
+                await googleSession.sdk.signOut(googleSession.instance);
+                return true;
+            } catch {
+                showToast('No se pudo cerrar la sesión de Google. Inténtalo de nuevo.');
+                return false;
+            }
+        }
 
         async function initCloudServices() {
             try {
@@ -899,7 +1037,7 @@
 
         async function saveProgressToCloud() {
             saveProfileToLocal();
-            if (!db || !firebaseUser || !userProfile.storageKey) return;
+            if (!db || !firebaseUser || !userProfile.storageKey || userProfile.storageKey.startsWith('google_')) return;
             try {
                 const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'verb_profiles', userProfile.storageKey);
                 await setDoc(profileRef, {
@@ -1022,6 +1160,7 @@
                 input?.focus();
                 return;
             }
+            if (!await endGoogleSession()) return;
             const key = sanitizeUsernameKey(rawName);
             const storageKey = `user_${key}`;
 
@@ -1055,6 +1194,7 @@
                 input?.focus();
                 return;
             }
+            if (!await endGoogleSession()) return;
             const key = sanitizeUsernameKey(rawName);
             userProfile = {
                 mode: 'username',
@@ -1081,9 +1221,10 @@
                 input?.focus();
                 return;
             }
-            const key = sanitizeUsernameKey(rawName);
             userProfile.username = rawName;
-            userProfile.storageKey = `user_${key}`;
+            if (!userProfile.storageKey.startsWith('google_')) {
+                userProfile.storageKey = `user_${sanitizeUsernameKey(rawName)}`;
+            }
             await saveProgressToCloud();
             updateProfileUI();
             openDashboard();
@@ -1100,7 +1241,8 @@
             logoutProfile();
         };
 
-        window.logoutProfile = function() {
+        window.logoutProfile = async function() {
+            if (!await endGoogleSession()) return;
             userProfile = {
                 mode: 'guest',
                 username: 'Invitado',
@@ -1870,9 +2012,12 @@
             updateUIStats();
             pickAndRenderNextVerb();
             initCloudServices();
+            initGoogleSignIn();
             if (location.hash === '#ejercicios-de-gramatica') {
                 openGrammarIntro();
                 document.getElementById('ejercicios-titulo').focus();
+            } else if (location.hash === '#speaking') {
+                openSpeaking();
             }
         });
     </script>
