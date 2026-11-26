@@ -35,7 +35,7 @@
     #login-username-input,
     #pronunciation-query,
     #set-select,
-    .blank-input {
+    input.blank-input {
         font-size: 1rem;
     }
 
@@ -51,7 +51,7 @@
         padding: 1.25rem;
     }
 
-    .interest-grid {
+    #dashboard-screen .interest-grid {
         gap: 0.75rem;
     }
 
@@ -190,7 +190,7 @@
         overflow-wrap: anywhere;
     }
 
-    .grammar-nav {
+    nav.grammar-nav {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.375rem;
@@ -251,7 +251,7 @@
         min-height: 2.75rem;
     }
 
-    .exercise-controls {
+    main .exercise-controls {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 0.625rem;
@@ -274,7 +274,7 @@
         min-height: 2.75rem;
     }
 
-    .blank-input {
+    input.blank-input {
         min-height: 2.75rem;
         max-width: 100%;
         margin-inline: 0;
@@ -288,7 +288,7 @@
 }
 
 @media (min-width: 360px) and (max-width: 639px) {
-    .interest-grid {
+    #dashboard-screen .interest-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -299,7 +299,7 @@
         position: relative;
     }
 
-    .blank-input {
+    input.blank-input {
         scroll-margin-block-start: 1rem;
     }
 }
