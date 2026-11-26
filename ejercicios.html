@@ -26,11 +26,12 @@
       animation: pop 0.25s ease-out;
     }
   </style>
+    <link rel="stylesheet" href="./navigation.css">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen pb-16">
 
   <nav aria-label="Gramática" class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 text-sm">
-    <a class="font-bold text-indigo-700 hover:underline mr-auto" href="./index.html#ejercicios-de-gramatica">← Ejercicios de gramática</a>
+    <div class="mr-auto flex items-center gap-2"><a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Ejercicios de gramática" title="Volver a Ejercicios de gramática"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></a><span class="text-sm font-bold text-slate-700">Ejercicios de gramática</span></div>
     <a id="present-link" class="rounded-lg px-3 py-1 font-semibold text-indigo-700 aria-[current=page]:bg-indigo-100 hover:underline" href="?tiempo=present" lang="en">Present</a>
     <a id="past-link" class="rounded-lg px-3 py-1 font-semibold text-emerald-700 aria-[current=page]:bg-emerald-100 hover:underline" href="?tiempo=past" lang="en">Past</a>
   </nav>

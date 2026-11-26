@@ -7,6 +7,26 @@
     const cache = new Map();
     let activeSearch;
     let utterance;
+    let enginePromise;
+    let audioContext;
+    let playingSource;
+    let playback = 0;
+
+    function loadEngine() {
+        enginePromise ??= import('https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/dist/browser.js')
+            .then(async sdk => ({
+                engine: await sdk.createEspeak({
+                    cdn: 'jsdelivr',
+                    wasmUrl: 'https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/wasm/espeak-ng.wasm'
+                }),
+                toFloat32: sdk.toFloat32
+            }))
+            .catch(error => {
+                enginePromise = null;
+                throw error;
+            });
+        return enginePromise;
+    }
 
     function element(tag, classes, content) {
         const node = document.createElement(tag);
@@ -54,19 +74,17 @@
     }
 
     function stopAudio() {
+        playback++;
+        playingSource?.stop();
+        playingSource = null;
         result.querySelectorAll('audio').forEach(player => player.pause());
         speech?.cancel();
         utterance = null;
     }
 
-    function voiceControls(text, hasRecording) {
+    function voiceControls(text) {
         const panel = element('div', 'space-y-2');
-        const label = 'Voz del navegador';
-        if (!speech || typeof SpeechSynthesisUtterance !== 'function') {
-            if (!hasRecording) panel.textContent = 'El navegador no dispone de voz para leer este texto.';
-            return panel;
-        }
-        panel.append(element('p', 'text-xs font-bold text-slate-600 dark:text-slate-300', label));
+        panel.append(element('p', 'text-xs font-bold text-slate-600 dark:text-slate-300', 'Voz sintetizada'));
         const controls = element('div', 'flex flex-wrap items-center gap-2');
         const accent = element('select', 'rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white');
         accent.setAttribute('aria-label', 'Acento de la voz');
@@ -75,30 +93,61 @@
         const feedback = element('p', 'empty:hidden text-sm text-slate-600 dark:text-slate-300');
         feedback.setAttribute('role', 'status');
 
+        async function playVoice(rate) {
+            stopAudio();
+            const request = playback;
+            const language = accent.value;
+            const voice = speech?.getVoices().find(item => item.lang.toLowerCase() === language.toLowerCase());
+            feedback.textContent = '';
+
+            async function playGeneratedAudio() {
+                if (request !== playback) return;
+                feedback.textContent = 'Preparando el audio…';
+                try {
+                    audioContext ??= new AudioContext();
+                    const [, { engine, toFloat32 }] = await Promise.all([audioContext.resume(), loadEngine()]);
+                    if (request !== playback) return;
+                    const { samples, sampleRate } = engine.synthesize(text, {
+                        voice: language.toLowerCase(),
+                        rate: Math.round(175 * rate)
+                    });
+                    const buffer = audioContext.createBuffer(1, samples.length, sampleRate);
+                    buffer.copyToChannel(toFloat32(samples), 0);
+                    const source = audioContext.createBufferSource();
+                    source.buffer = buffer;
+                    source.connect(audioContext.destination);
+                    playingSource = source;
+                    source.onended = () => {
+                        if (playingSource === source) playingSource = null;
+                    };
+                    source.start();
+                    feedback.textContent = '';
+                } catch {
+                    if (request === playback) feedback.textContent = 'No se pudo reproducir la voz en este dispositivo.';
+                }
+            }
+
+            if (!voice || typeof SpeechSynthesisUtterance !== 'function') {
+                await playGeneratedAudio();
+                return;
+            }
+            const current = new SpeechSynthesisUtterance(text);
+            current.voice = voice;
+            current.lang = language;
+            current.rate = rate;
+            current.onerror = event => {
+                if (utterance === current && !['canceled', 'interrupted'].includes(event.error)) {
+                    playGeneratedAudio();
+                }
+            };
+            utterance = current;
+            speech.speak(current);
+        }
+
         for (const [caption, rate] of [['Escuchar', 1], ['Escuchar despacio', 0.7]]) {
             const button = element('button', 'rounded-lg bg-violet-100 px-3 py-2 text-sm font-bold text-violet-900 hover:bg-violet-200 dark:bg-violet-950 dark:text-violet-200', caption);
             button.type = 'button';
-            button.addEventListener('click', () => {
-                stopAudio();
-                feedback.textContent = '';
-                const voices = speech.getVoices();
-                const voice = voices.find(item => item.lang.toLowerCase() === accent.value.toLowerCase());
-                if (voices.length && !voice) {
-                    feedback.textContent = 'El navegador no ofrece una voz para este acento.';
-                    return;
-                }
-                const current = new SpeechSynthesisUtterance(text);
-                current.lang = accent.value;
-                current.rate = rate;
-                if (voice) current.voice = voice;
-                current.onerror = event => {
-                    if (utterance === current && !['canceled', 'interrupted'].includes(event.error)) {
-                        feedback.textContent = 'No se pudo reproducir la voz en este dispositivo.';
-                    }
-                };
-                utterance = current;
-                speech.speak(current);
-            });
+            button.addEventListener('click', () => playVoice(rate));
             controls.append(button);
         }
         controls.prepend(accent);
@@ -124,7 +173,9 @@
                 row.append(heading);
             }
             const ipa = Array.from(new Set(variants.map(item => item.ipa).filter(Boolean)));
-            row.append(element('p', 'text-lg font-semibold text-violet-800 dark:text-violet-200', ipa.join(' · ') || 'Transcripción no disponible'));
+            const phoneticLine = element('p', 'text-lg font-semibold text-violet-800 dark:text-violet-200', ipa.join(' · ') || 'Transcripción no disponible');
+            if (!ipa.length) phoneticLine.dataset.approximation = word;
+            row.append(phoneticLine);
 
             for (const variant of variants) {
                 if (!variant.audio || usedAudio.has(variant.audio)) continue;
@@ -146,13 +197,16 @@
                     result.querySelectorAll('audio').forEach(other => {
                         if (other !== player) other.pause();
                     });
+                    playback++;
+                    playingSource?.stop();
+                    playingSource = null;
                     speech?.cancel();
                 });
                 row.append(player, audioError);
             }
             result.append(row);
         }
-        result.append(voiceControls(text, usedAudio.size > 0));
+        result.append(voiceControls(text));
     }
 
     form.addEventListener('submit', async event => {
@@ -182,8 +236,27 @@
         }));
         if (search.signal.aborted) return;
 
-        status.textContent = failed ? 'No se pudo consultar todo el diccionario. Puedes volver a buscar o probar la voz del navegador.' : '';
+        status.textContent = failed ? 'No se pudo consultar todo el diccionario.' : '';
         renderResult(text, parts, words.length > 1);
+
+        const missing = parts.filter(part => !part.variants.some(variant => variant.ipa));
+        if (missing.length) {
+            try {
+                const { engine } = await loadEngine();
+                if (search.signal.aborted) return;
+                for (const part of missing) {
+                    const ipa = engine.phonemes(part.word, { voice: 'en-us' }).trim();
+                    if (!ipa) continue;
+                    const line = Array.from(result.querySelectorAll('[data-approximation]'))
+                        .find(node => node.dataset.approximation === part.word);
+                    if (!line) continue;
+                    line.textContent = `[${ipa}]`;
+                    line.after(element('p', 'text-xs text-slate-600 dark:text-slate-300', 'AFI aproximado · Inglés de EE. UU.'));
+                }
+            } catch {
+                // Keep the dictionary results and any available browser voice.
+            }
+        }
     });
 
     form.addEventListener('stop-pronunciation', stopAudio);

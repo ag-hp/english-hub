@@ -17,13 +17,17 @@ Cada ficha de diálogos tiene dos tandas de 10, con autocorrección opcional, pi
 
 ## Cómo usarla
 
-Entra como invitado o utiliza un perfil local. En el panel, selecciona **Grammar** y abre **Verbos irregulares** o elige **Present** o **Past** en **Ejercicios de gramática**. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar una grabación del diccionario o usar la voz del navegador a velocidad normal o lenta. Los acentos disponibles dependen del dispositivo.
+Entra como invitado o utiliza un perfil local. En el panel, selecciona **Grammar** y abre **Verbos irregulares** o elige **Present** o **Past** en **Ejercicios de gramática**. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar una grabación del diccionario o usar una voz sintetizada a velocidad normal o lenta, con acento estadounidense o británico. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
 
 ## Ejecutar en local
 
 La web usa HTML, JavaScript y Tailwind CSS mediante CDN. Desde la raíz del repositorio, ejecuta `python3 -m http.server 8000` y abre [http://localhost:8000](http://localhost:8000). GitHub Pages publica la raíz de la rama `main`.
 
-## Configurar el acceso con Google
+## Acceso con Google
+
+La web publicada permite iniciar sesión con Google mediante Firebase Authentication. También se puede entrar como invitado o usar un perfil local.
+
+### Configurar otro despliegue
 
 1. Registra una aplicación web para English Hub en Firebase y habilita **Google** en **Authentication → Sign-in method**.
 2. Añade `ag-hp.github.io` a **Authentication → Settings → Authorized domains**. Autoriza `localhost` si también vas a probar en local.

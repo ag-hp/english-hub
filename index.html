@@ -42,6 +42,7 @@
             animation: shake 0.3s ease-in-out;
         }
     </style>
+    <link rel="stylesheet" href="./navigation.css">
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -103,10 +104,7 @@
     <section id="login-screen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-indigo-50/50 via-slate-50 to-slate-100 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
         <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-5 animate-pop">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-                <button onclick="handleAuthBack()" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
-                    <span id="auth-back-label">Volver</span>
-                </button>
+                <button type="button" onclick="handleAuthBack()" class="back-button" aria-label="Volver" title="Volver"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></button>
                 <div class="flex items-center gap-2.5">
                     <div id="login-preview-avatar" class="w-9 h-9 rounded-xl overflow-hidden shadow-sm"></div>
                     <div class="text-left">
@@ -286,7 +284,7 @@
     <section id="speaking-screen" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950">
         <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <div class="max-w-4xl mx-auto flex items-center justify-between px-4 py-4 sm:px-6">
-                <button type="button" onclick="closeSpeaking()" class="rounded-lg px-2 py-1 text-sm font-bold text-slate-600 hover:text-violet-700 dark:text-slate-300 dark:hover:text-violet-300">← Volver a intereses</button>
+                <button type="button" onclick="closeSpeaking()" class="back-button" aria-label="Volver a intereses" title="Volver a intereses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></button>
                 <span class="rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-800 dark:bg-violet-950 dark:text-violet-300" lang="en">Speaking</span>
             </div>
         </header>
@@ -317,10 +315,7 @@
     <section id="grammar-intro-screen" class="hidden min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
         <header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-                <button onclick="backToDashboard()" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
-                    <span>Volver a intereses</span>
-                </button>
+                <button type="button" onclick="backToDashboard()" class="back-button" aria-label="Volver a intereses" title="Volver a intereses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></button>
                 <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
                     Grammar Hub
                 </span>
@@ -371,9 +366,7 @@
         <header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20 transition-colors duration-200">
             <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <button onclick="openDashboard()" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition-all cursor-pointer" title="Volver al panel de intereses">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                    </button>
+                    <button type="button" onclick="openDashboard()" class="back-button" aria-label="Volver al panel de intereses" title="Volver al panel de intereses"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></button>
                     <nav class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/70 dark:border-slate-700/70" aria-label="Selector de columna verbal">
                         <button id="col-btn-V1" onclick="switchTargetColumn('V1')" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-all cursor-pointer">
                             V1
@@ -777,12 +770,8 @@
                 else authReturnTarget = 'welcome';
             }
 
-            const backLabel = document.getElementById('auth-back-label');
             if (authReturnTarget === 'app' || authReturnTarget === 'dashboard' || authReturnTarget === 'grammar-intro') {
-                if (backLabel) backLabel.textContent = 'Volver';
                 mode = 'profile';
-            } else {
-                if (backLabel) backLabel.textContent = 'Volver';
             }
 
             document.getElementById('welcome-screen').classList.add('hidden');
