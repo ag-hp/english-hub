@@ -34,6 +34,7 @@
     <div class="mr-auto flex items-center gap-2"><a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Ejercicios de gramática" title="Volver a Ejercicios de gramática"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg></a><span class="text-sm font-bold text-slate-700">Ejercicios de gramática</span></div>
     <a id="present-link" class="rounded-lg px-3 py-1 font-semibold text-indigo-700 aria-[current=page]:bg-indigo-100 hover:underline" href="?tiempo=present" lang="en">Present</a>
     <a id="past-link" class="rounded-lg px-3 py-1 font-semibold text-emerald-700 aria-[current=page]:bg-emerald-100 hover:underline" href="?tiempo=past" lang="en">Past</a>
+    <a id="future-link" class="rounded-lg px-3 py-1 font-semibold text-amber-800 aria-[current=page]:bg-amber-100 hover:underline" href="?tiempo=future" lang="en">Future</a>
   </nav>
 
   <!-- Barra superior fija con progreso, marcador y controles -->
@@ -42,11 +43,11 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700" id="set-badge">Tanda 1 de 2</span>
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700" id="set-badge">Tanda 1 de 3</span>
             <h1 id="exercise-title" class="text-lg sm:text-xl font-bold text-slate-900">Diálogos: Tiempos de Presente</h1>
           </div>
           <p id="exercise-description" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Completa con <strong>Present Simple</strong>, <strong>Present Continuous</strong> o <strong>Present Perfect</strong>.
+            Completa con <strong>Present Simple</strong>, <strong>Present Continuous</strong>, <strong>Present Perfect</strong> o <strong>Present Perfect Continuous</strong>.
           </p>
         </div>
 
@@ -80,14 +81,19 @@
         <div class="text-xs sm:text-sm text-amber-900 space-y-1">
           <p class="font-bold">Chuleta rápida antes de empezar:</p>
           <ul id="exercise-rules" class="list-disc list-inside space-y-0.5 text-amber-800">
-            <li><strong>Present Continuous:</strong> lleva siempre <code class="bg-amber-100 px-1 rounded font-semibold">am / is / are + -ing</code> (nunca pongas solo <em>working</em>).</li>
-            <li><strong>Con Do / Does:</strong> el verbo principal va limpio sin <em>-s</em> (<em>Does she work?</em> / <em>Do you know?</em>).</li>
-            <li><strong>Fíjate en el sujeto:</strong> <em>your sister / best friend</em> = singular (<strong>does / has</strong>); <em>your parents / cousins</em> = plural (<strong>do / have</strong>).</li>
-            <li><strong>Marcadores clave:</strong> <em>yet, ever, never, for, since, all their lives</em> &rarr; <strong>Present Perfect</strong> (<em>have/has + participio</em>).</li>
+            <li><strong>Present Simple</strong> para rutinas y hechos. En preguntas y negativas, usa <em>do / does + infinitivo</em>.</li>
+            <li><strong>Present Continuous</strong> para acciones en curso o situaciones temporales. Usa <em>am / is / are + verbo en -ing</em>.</li>
+            <li><strong>Present Perfect</strong> para experiencias, estados o resultados relacionados con el presente. Usa <em>have / has + participio</em>.</li>
+            <li><strong>Present Perfect Continuous</strong> para destacar la duración o la actividad reciente. Usa <em>have / has been + verbo en -ing</em>.</li>
           </ul>
         </div>
       </div>
     </section>
+
+    <div class="mb-4 flex flex-wrap items-center gap-2">
+      <label for="set-select" class="text-sm font-bold text-slate-700">Elegir tanda</label>
+      <select id="set-select" class="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"></select>
+    </div>
 
     <!-- Contenedor de los 10 diálogos -->
     <div id="dialogues-container" class="space-y-5"></div>
@@ -104,7 +110,7 @@
       </div>
 
       <button id="next-set-btn" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-sm transition cursor-pointer">
-        🔄 Generar nueva tanda (10 diálogos nuevos)
+        🔄 Siguiente tanda (10 diálogos)
       </button>
     </div>
 
@@ -112,11 +118,12 @@
     <div id="completion-banner" class="hidden mt-6 bg-emerald-50 border border-emerald-300 rounded-2xl p-5 text-center shadow-sm">
       <p class="text-2xl mb-1">🎉</p>
       <h2 class="text-lg font-bold text-emerald-900">¡Tanda completada al 100%!</h2>
-      <p class="text-sm text-emerald-700 mt-1">Has clavado todos los tiempos verbales de esta ficha. Puedes pulsar <strong>"Generar nueva tanda"</strong> para seguir practicando con otros 10 diálogos distintos.</p>
+      <p class="text-sm text-emerald-700 mt-1">Has acertado todos los huecos. Pulsa <strong>Siguiente tanda</strong> para seguir practicando.</p>
     </div>
   </main>
 
   <script src="./past.js"></script>
+  <script src="./grammar-tenses.js"></script>
   <script>
     /**
      * Banco de 2 tandas de 10 diálogos cada una, diseñados específicamente
@@ -751,18 +758,43 @@
       ]
     ];
 
-    const isPast = new URLSearchParams(location.search).get("tiempo") === "past";
-    const EXERCISE_SETS = isPast ? PAST_SETS : PRESENT_SETS;
-    document.getElementById(isPast ? "past-link" : "present-link").setAttribute("aria-current", "page");
-    if (isPast) {
-      document.getElementById("exercise-title").textContent = "Diálogos: Tiempos de Pasado";
-      document.getElementById("exercise-description").innerHTML =
-        "Completa con <strong>Past Simple</strong>, <strong>Past Continuous</strong> o <strong>Past Perfect</strong>.";
-      document.getElementById("exercise-rules").innerHTML = `
-        <li><strong>Past Simple:</strong> para acciones acabadas. En preguntas y negativas, usa <em>did / didn’t + infinitivo</em>.</li>
-        <li><strong>Past Continuous:</strong> <em>was / were + -ing</em> para una acción en curso en un momento del pasado.</li>
-        <li><strong>Past Perfect:</strong> <em>had + participio</em> para una acción anterior a otro momento pasado.</li>
-      `;
+    const exerciseGroups = {
+      present: {
+        sets: [...PRESENT_SETS, PRESENT_PERFECT_CONTINUOUS_SET],
+        labels: ["Tiempos de presente", "Tiempos de presente", "Present Perfect Continuous"]
+      },
+      past: {
+        title: "Pasado",
+        sets: [...PAST_SETS, PAST_PERFECT_CONTINUOUS_SET],
+        labels: ["Tiempos de pasado", "Tiempos de pasado", "Past Perfect Continuous"],
+        description: "Completa con <strong>Past Simple</strong>, <strong>Past Continuous</strong>, <strong>Past Perfect</strong> o <strong>Past Perfect Continuous</strong>.",
+        rules: `
+          <li><strong>Past Simple</strong> para acciones acabadas. En preguntas y negativas, usa <em>did / didn’t + infinitivo</em>.</li>
+          <li><strong>Past Continuous</strong> para una acción en curso en el pasado. Usa <em>was / were + verbo en -ing</em>.</li>
+          <li><strong>Past Perfect</strong> para una acción anterior a otro momento pasado. Usa <em>had + participio</em>.</li>
+          <li><strong>Past Perfect Continuous</strong> para destacar la duración antes de otro momento pasado. Usa <em>had been + verbo en -ing</em>.</li>`
+      },
+      future: {
+        title: "Futuro",
+        sets: FUTURE_SETS,
+        labels: ["Tiempos de futuro", "Tiempos de futuro"],
+        description: "Completa con <strong>Future Simple</strong>, <strong>Future Continuous</strong>, <strong>Future Perfect</strong> o <strong>Future Perfect Continuous</strong>.",
+        rules: `
+          <li><strong>Future Simple</strong> para predicciones, promesas y decisiones espontáneas. Usa <em>will + infinitivo</em>.</li>
+          <li><strong>Future Continuous</strong> para una acción en curso en un momento futuro. Usa <em>will be + verbo en -ing</em>.</li>
+          <li><strong>Future Perfect</strong> para una acción que habrá terminado antes de un momento futuro. Usa <em>will have + participio</em>.</li>
+          <li><strong>Future Perfect Continuous</strong> para destacar la duración acumulada hasta un momento futuro. Usa <em>will have been + verbo en -ing</em>.</li>`
+      }
+    };
+    const requestedGroup = new URLSearchParams(location.search).get("tiempo");
+    const groupKey = Object.hasOwn(exerciseGroups, requestedGroup) ? requestedGroup : "present";
+    const group = exerciseGroups[groupKey];
+    const EXERCISE_SETS = group.sets;
+    document.getElementById(`${groupKey}-link`).setAttribute("aria-current", "page");
+    if (group.title) {
+      document.getElementById("exercise-title").textContent = `Diálogos: Tiempos de ${group.title}`;
+      document.getElementById("exercise-description").innerHTML = group.description;
+      document.getElementById("exercise-rules").innerHTML = group.rules;
     }
 
     let currentSetIndex = 0;
@@ -772,6 +804,10 @@
     const scoreText = document.getElementById("score-text");
     const progressBar = document.getElementById("progress-bar");
     const setBadge = document.getElementById("set-badge");
+    const setSelect = document.getElementById("set-select");
+    group.labels.forEach((label, index) => {
+      setSelect.add(new Option(`Tanda ${index + 1} · ${label}`, index));
+    });
     const autoCheckToggle = document.getElementById("auto-check-toggle");
     const completionBanner = document.getElementById("completion-banner");
 
@@ -914,6 +950,7 @@
     function renderSet() {
       const set = getCurrentSet();
       setBadge.textContent = `Tanda ${currentSetIndex + 1} de ${EXERCISE_SETS.length}`;
+      setSelect.value = currentSetIndex;
       container.innerHTML = "";
 
       set.forEach((dialogue) => {
@@ -923,10 +960,11 @@
         // Cabecera de la tarjeta con número, verbo base y botones de ayuda
         const headerHtml = `
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shadow-xs">${dialogue.id}</span>
               <span class="text-sm font-semibold text-slate-600">Verbo:</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm border border-indigo-100">(${dialogue.verb})</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm border border-indigo-100" lang="en">(${dialogue.verb})</span>
+              ${dialogue.tense ? `<span class="text-xs font-semibold text-slate-600" lang="en">${dialogue.tense}</span>` : ""}
             </div>
             <div class="flex items-center gap-2">
               <button type="button" data-action="hint" data-id="${dialogue.id}" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
@@ -969,7 +1007,7 @@
           return `
             <div class="flex items-baseline gap-2.5 leading-relaxed text-sm sm:text-base text-slate-800">
               <span class="font-bold text-indigo-600 select-none w-5 shrink-0">${line.speaker}:</span>
-              <div class="flex-1">${sentenceHtml}</div>
+              <div class="min-w-0 flex-1" lang="en">${sentenceHtml}</div>
             </div>
           `;
         }).join("");
@@ -1127,11 +1165,15 @@
       renderSet();
     });
 
-    // Botón "Generar nueva tanda"
-    document.getElementById("next-set-btn").addEventListener("click", () => {
-      currentSetIndex = (currentSetIndex + 1) % EXERCISE_SETS.length;
+    function changeSet(index) {
+      currentSetIndex = index;
       userState = {};
       renderSet();
+    }
+
+    setSelect.addEventListener("change", () => changeSet(Number(setSelect.value)));
+    document.getElementById("next-set-btn").addEventListener("click", () => {
+      changeSet((currentSetIndex + 1) % EXERCISE_SETS.length);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 

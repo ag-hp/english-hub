@@ -1,6 +1,6 @@
 # English Hub
 
-Web interactiva para practicar gramática inglesa. Reúne el centro de inglés con flashcards de verbos irregulares y la ficha de diálogos en presente, creados originalmente en Gemini Canvas. La sección **Ejercicios de gramática** incorpora también diálogos en pasado. La sección **Speaking** permite consultar y escuchar la pronunciación en inglés.
+Web interactiva para practicar gramática inglesa. Reúne el centro de inglés con flashcards de verbos irregulares y la ficha de diálogos en presente, creados originalmente en Gemini Canvas. La sección **Ejercicios de gramática** cubre los 12 tiempos verbales habituales del inglés con diálogos en Present, Past y Future. La sección **Speaking** permite consultar y escuchar la pronunciación en inglés.
 
 **[Abrir English Hub](https://ag-hp.github.io/canva-web-ingles/)**
 
@@ -9,15 +9,16 @@ Web interactiva para practicar gramática inglesa. Reúne el centro de inglés c
 | Sección | Contenido |
 | --- | --- |
 | Verbos irregulares | Flashcards para practicar la forma base (V1), el pasado simple (V2) y el participio (V3), con guía de uso. |
-| Present | 20 diálogos de Present Simple, Present Continuous y Present Perfect. |
-| Past | 20 diálogos de Past Simple, Past Continuous y Past Perfect. |
+| Present | 30 diálogos de Present Simple, Present Continuous, Present Perfect y Present Perfect Continuous. |
+| Past | 30 diálogos de Past Simple, Past Continuous, Past Perfect y Past Perfect Continuous. |
+| Future | 20 diálogos de Future Simple, Future Continuous, Future Perfect y Future Perfect Continuous. |
 | Speaking | Búsqueda de palabras y frases cortas con transcripción AFI y grabaciones del diccionario cuando están disponibles. |
 
-Cada ficha de diálogos tiene dos tandas de 10, con autocorrección opcional, pistas, soluciones y marcador. Los apartados de Vocabulary, Writing, Reading y Listening del centro original están previstos para futuras versiones.
+Puedes elegir cualquier tanda de 10 diálogos. Cada ficha tiene autocorrección opcional, pistas, soluciones y marcador. En Present y Past, la tercera tanda se dedica al Perfect Continuous. Los apartados de Vocabulary, Writing, Reading y Listening del centro original están previstos para futuras versiones.
 
 ## Cómo usarla
 
-Entra como invitado o utiliza un perfil local. En el panel, selecciona **Grammar** y abre **Verbos irregulares** o elige **Present** o **Past** en **Ejercicios de gramática**. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar una grabación del diccionario o usar una voz sintetizada a velocidad normal o lenta, con acento estadounidense o británico. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
+Entra como invitado o utiliza un perfil local. En el panel, selecciona **Grammar** y abre **Verbos irregulares** o elige **Present**, **Past** o **Future** en **Ejercicios de gramática**. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar una grabación del diccionario o usar una voz sintetizada a velocidad normal o lenta, con acento estadounidense o británico. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
 
 ## Ejecutar en local
 
