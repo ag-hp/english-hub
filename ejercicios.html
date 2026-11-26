@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicios de gramática · English Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .blank-input {
+      transition: all 0.2s ease;
+    }
+    .blank-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pop 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-16">
+
+  <nav aria-label="Gramática" class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 text-sm">
+    <a class="font-bold text-indigo-700 hover:underline mr-auto" href="./index.html#ejercicios-de-gramatica">← Ejercicios de gramática</a>
+    <a id="present-link" class="rounded-lg px-3 py-1 font-semibold text-indigo-700 aria-[current=page]:bg-indigo-100 hover:underline" href="?tiempo=present" lang="en">Present</a>
+    <a id="past-link" class="rounded-lg px-3 py-1 font-semibold text-emerald-700 aria-[current=page]:bg-emerald-100 hover:underline" href="?tiempo=past" lang="en">Past</a>
+  </nav>
+
+  <!-- Barra superior fija con progreso, marcador y controles -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700" id="set-badge">Tanda 1 de 2</span>
+            <h1 id="exercise-title" class="text-lg sm:text-xl font-bold text-slate-900">Diálogos: Tiempos de Presente</h1>
+          </div>
+          <p id="exercise-description" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Completa con <strong>Present Simple</strong>, <strong>Present Continuous</strong> o <strong>Present Perfect</strong>.
+          </p>
+        </div>
+
+        <!-- Marcador y toggle de autocorrección -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200 flex items-center gap-2">
+            <span class="text-xs font-medium text-slate-500">Aciertos:</span>
+            <span id="score-text" class="text-sm sm:text-base font-bold text-indigo-600">0 / 0</span>
+          </div>
+
+          <label class="inline-flex items-center cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 select-none">
+            <input type="checkbox" id="auto-check-toggle" class="sr-only peer" checked />
+            <div class="relative w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+            <span class="ms-2 text-xs font-semibold text-slate-700">Autocorregir al escribir</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="w-full bg-slate-200 h-2 rounded-full mt-3 overflow-hidden">
+        <div id="progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Recordatorio rápido de reglas de oro -->
+  <main class="max-w-4xl mx-auto px-4 mt-6">
+    <section class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 shadow-sm">
+      <div class="flex items-start gap-3">
+        <span class="text-xl leading-none mt-0.5">🎯</span>
+        <div class="text-xs sm:text-sm text-amber-900 space-y-1">
+          <p class="font-bold">Chuleta rápida antes de empezar:</p>
+          <ul id="exercise-rules" class="list-disc list-inside space-y-0.5 text-amber-800">
+            <li><strong>Present Continuous:</strong> lleva siempre <code class="bg-amber-100 px-1 rounded font-semibold">am / is / are + -ing</code> (nunca pongas solo <em>working</em>).</li>
+            <li><strong>Con Do / Does:</strong> el verbo principal va limpio sin <em>-s</em> (<em>Does she work?</em> / <em>Do you know?</em>).</li>
+            <li><strong>Fíjate en el sujeto:</strong> <em>your sister / best friend</em> = singular (<strong>does / has</strong>); <em>your parents / cousins</em> = plural (<strong>do / have</strong>).</li>
+            <li><strong>Marcadores clave:</strong> <em>yet, ever, never, for, since, all their lives</em> &rarr; <strong>Present Perfect</strong> (<em>have/has + participio</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenedor de los 10 diálogos -->
+    <div id="dialogues-container" class="space-y-5"></div>
+
+    <!-- Barra inferior de acciones -->
+    <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 w-full sm:w-auto">
+        <button id="check-all-btn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-sm transition cursor-pointer">
+          ✅ Comprobar todo
+        </button>
+        <button id="reset-set-btn" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition cursor-pointer">
+          🧹 Limpiar respuestas
+        </button>
+      </div>
+
+      <button id="next-set-btn" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm rounded-xl shadow-sm transition cursor-pointer">
+        🔄 Generar nueva tanda (10 diálogos nuevos)
+      </button>
+    </div>
+
+    <!-- Panel de resumen al completar -->
+    <div id="completion-banner" class="hidden mt-6 bg-emerald-50 border border-emerald-300 rounded-2xl p-5 text-center shadow-sm">
+      <p class="text-2xl mb-1">🎉</p>
+      <h2 class="text-lg font-bold text-emerald-900">¡Tanda completada al 100%!</h2>
+      <p class="text-sm text-emerald-700 mt-1">Has clavado todos los tiempos verbales de esta ficha. Puedes pulsar <strong>"Generar nueva tanda"</strong> para seguir practicando con otros 10 diálogos distintos.</p>
+    </div>
+  </main>
+
+  <script src="./past.js"></script>
+  <script>
+    /**
+     * Banco de 2 tandas de 10 diálogos cada una, diseñados específicamente
+     * para reforzar los contrastes entre Present Simple, Continuous y Perfect.
+     */
+    const PRESENT_SETS = [
+      // ================= TANDA 1 =================
+      [
+        {
+          id: 1,
+          verb: "work",
+          lines: [
+            { speaker: "A", parts: ["Where ", " your brother ", "?"] },
+            { speaker: "B", parts: ["Well, normally he ", " in Valencia, but he ", " in Seville at the moment."] }
+          ],
+          blanks: [
+            {
+              answers: ["does"],
+              width: "w-20",
+              hint: "Sujeto singular ('your brother' = he) + rutina habitual -> usa el auxiliar 'does'.",
+              commonMistakes: {
+                "do": "¡Ojo con el sujeto! 'Your brother' es 3.ª persona del singular (he), así que usa 'does'."
+              }
+            },
+            {
+              answers: ["work"],
+              width: "w-24",
+              hint: "Después del auxiliar 'does', el verbo va en infinitivo sin '-s'.",
+              commonMistakes: {
+                "works": "¡Cuidado! Como ya pusiste 'does' delante, el verbo principal va limpio sin '-s' (work)."
+              }
+            },
+            {
+              answers: ["works"],
+              width: "w-24",
+              hint: "'Normally' indica rutina en afirmativa con sujeto 'he' -> añade '-s'.",
+              commonMistakes: {
+                "work": "Falta la '-s' de 3.ª persona del singular (he works)."
+              }
+            },
+            {
+              answers: ["'s working", "is working"],
+              width: "w-32",
+              hint: "'At the moment' = situación temporal ahora -> Present Continuous (is + -ing).",
+              commonMistakes: {
+                "working": "¡Falta el verbo 'to be'! Pon 'is working' o ''s working'."
+              }
+            }
+          ],
+          explanation: "Contrastamos rutina habitual ('normally' -> Present Simple: does... work / works) frente a acción temporal ('at the moment' -> Present Continuous: is working)."
+        },
+        {
+          id: 2,
+          verb: "know",
+          lines: [
+            { speaker: "A", parts: ["", " you ", " Laura's new flatmate?"] },
+            { speaker: "B", parts: ["Yes, we ", " each other since last September."] }
+          ],
+          blanks: [
+            {
+              answers: ["do"],
+              width: "w-20",
+              hint: "Pregunta en Present Simple con sujeto 'you' -> 'Do'."
+            },
+            {
+              answers: ["know"],
+              width: "w-24",
+              hint: "Después de 'Do', el verbo va en infinitivo sin '-s' ('know').",
+              commonMistakes: {
+                "knows": "Con 'Do' el verbo va sin '-s': 'Do you know'."
+              }
+            },
+            {
+              answers: ["'ve known", "have known"],
+              width: "w-32",
+              hint: "'Since last September' + verbo de estado 'know' -> Present Perfect ('have known').",
+              commonMistakes: {
+                "know": "Como dice 'since last September' (desde el pasado hasta hoy), usa Present Perfect: 'have known'.",
+                "have knew": "¡Ojo al participio irregular! De 'know' es 'known' (no 'knew').",
+                "'ve knew": "¡Ojo al participio irregular! De 'know' es 'known' (no 'knew')."
+              }
+            }
+          ],
+          explanation: "'Know' es un verbo de estado (nunca lleva -ing). Al indicar desde cuándo se conocen ('since'), usamos Present Perfect ('have known')."
+        },
+        {
+          id: 3,
+          verb: "live",
+          lines: [
+            { speaker: "A", parts: ["", " your cousins ", " in Girona?"] },
+            { speaker: "B", parts: ["Yes, they do. Actually, they ", " there all their lives."] }
+          ],
+          blanks: [
+            {
+              answers: ["do"],
+              width: "w-20",
+              hint: "Fíjate en la respuesta ('Yes, they do') y en el sujeto plural ('your cousins') -> 'Do'.",
+              commonMistakes: {
+                "does": "El sujeto es plural ('your cousins' = they) y la respuesta dice 'Yes, they do'. Usa 'Do'."
+              }
+            },
+            {
+              answers: ["live"],
+              width: "w-24",
+              hint: "Verbo principal en infinitivo después de 'Do' -> 'live'."
+            },
+            {
+              answers: ["'ve lived", "have lived"],
+              width: "w-32",
+              hint: "'All their lives' (toda su vida hasta hoy) -> Present Perfect ('have lived').",
+              commonMistakes: {
+                "are living": "'All their lives' abarca pasado y presente, así que pide Present Perfect: 'have lived'.",
+                "live": "Con 'all their lives' usamos Present Perfect ('have lived'), no Present Simple."
+              }
+            }
+          ],
+          explanation: "'Yes, they do' confirma el auxiliar 'Do' en la pregunta. En la respuesta, 'all their lives' exige Present Perfect ('have lived')."
+        },
+        {
+          id: 4,
+          verb: "have",
+          lines: [
+            { speaker: "A", parts: ["Sofía is busy right now. She ", " a driving lesson."] },
+            { speaker: "B", parts: ["Oh, yes! She ", " one every Thursday morning."] }
+          ],
+          blanks: [
+            {
+              answers: ["'s having", "is having"],
+              width: "w-32",
+              hint: "'Right now' + 'have a lesson' (acción) -> Present Continuous ('is having').",
+              commonMistakes: {
+                "having": "¡Te falta el verbo 'to be'! Escribe 'is having' o ''s having'."
+              }
+            },
+            {
+              answers: ["has"],
+              width: "w-24",
+              hint: "'Every Thursday morning' = rutina con sujeto 'She' -> Present Simple ('has').",
+              commonMistakes: {
+                "have": "Con 'She' en Present Simple la forma es 'has'."
+              }
+            }
+          ],
+          explanation: "Cuando 'have' significa tomar una clase o comer, sí admite forma continua en el momento actual ('is having'). 'Every Thursday' indica rutina ('has')."
+        },
+        {
+          id: 5,
+          verb: "send",
+          lines: [
+            { speaker: "A", parts: ["", " you ", " the contract to the client yet?"] },
+            { speaker: "B", parts: ["No, I ", " it right now, actually."] }
+          ],
+          blanks: [
+            {
+              answers: ["have"],
+              width: "w-24",
+              hint: "'Yet' al final de la pregunta + sujeto 'you' -> Present Perfect con 'Have'.",
+              commonMistakes: {
+                "has": "Con el sujeto 'you' siempre va 'Have' (no 'has')."
+              }
+            },
+            {
+              answers: ["sent"],
+              width: "w-24",
+              hint: "Participio pasado irregular de 'send' -> 'sent'."
+            },
+            {
+              answers: ["'m sending", "am sending"],
+              width: "w-32",
+              hint: "'Right now' = acción en curso -> Present Continuous ('am sending' / ''m sending').",
+              commonMistakes: {
+                "sending": "¡No olvides el verbo 'to be'! Pon ''m sending' o 'am sending'."
+              }
+            }
+          ],
+          explanation: "'Yet' es marcador típico de Present Perfect ('Have you sent...?'). 'Right now' pide Present Continuous con su auxiliar ('I'm sending')."
+        },
+        {
+          id: 6,
+          verb: "have got",
+          lines: [
+            { speaker: "A", parts: ["How many instruments ", " your sister ", "?"] },
+            { speaker: "B", parts: ["Quite a few. I think she ", " four or five."] }
+          ],
+          blanks: [
+            {
+              answers: ["has"],
+              width: "w-20",
+              hint: "Sujeto singular ('your sister' = she) con 'have got' -> 'has'.",
+              commonMistakes: {
+                "have": "'Your sister' es 3.ª persona singular (she), así que usa 'has'."
+              }
+            },
+            {
+              answers: ["got"],
+              width: "w-20",
+              hint: "Completa la estructura 'has + sujeto + got'."
+            },
+            {
+              answers: ["'s got", "has got"],
+              width: "w-28",
+              hint: "Afirmativa con 'she' usando 'have got' -> ''s got' o 'has got'."
+            }
+          ],
+          explanation: "El verbo 'have got' se divide en pregunta ('has your sister got') y va junto en afirmativa ('she has got' / 'she's got')."
+        },
+        {
+          id: 7,
+          verb: "look",
+          lines: [
+            { speaker: "A", parts: ["I ", " for my train ticket everywhere."] },
+            { speaker: "B", parts: ["", " you ", " inside your jacket pocket yet?"] }
+          ],
+          blanks: [
+            {
+              answers: ["'m looking", "am looking"],
+              width: "w-32",
+              hint: "Acción que estás haciendo ahora mismo -> Present Continuous ('am looking' / ''m looking').",
+              commonMistakes: {
+                "looking": "¡Falta el verbo 'to be'! Escribe ''m looking' o 'am looking'."
+              }
+            },
+            {
+              answers: ["have"],
+              width: "w-24",
+              hint: "Pregunta con 'yet' y sujeto 'you' -> 'Have'."
+            },
+            {
+              answers: ["looked"],
+              width: "w-24",
+              hint: "Participio regular de 'look' -> 'looked'."
+            }
+          ],
+          explanation: "A describe lo que hace en este instante ('I'm looking'). B pregunta si ya ha realizado la acción ('Have you looked... yet?')."
+        },
+        {
+          id: 8,
+          verb: "see / not see",
+          lines: [
+            { speaker: "A", parts: ["You ", " your grandparents quite often, don't you?"] },
+            { speaker: "B", parts: ["Usually, yes. But I ", " them for a few weeks now."] }
+          ],
+          blanks: [
+            {
+              answers: ["see"],
+              width: "w-24",
+              hint: "'Quite often' + 'don't you?' -> Present Simple afirmativo ('see').",
+              commonMistakes: {
+                "are see": "Nunca mezcles 'are' con un verbo en infinitivo. Para hábitos usa solo 'see'."
+              }
+            },
+            {
+              answers: ["haven't seen", "have not seen", "'ve not seen"],
+              width: "w-36",
+              hint: "'For a few weeks now' en negativa -> Present Perfect negativo ('haven't seen').",
+              commonMistakes: {
+                "'m don't see": "Nunca mezcles auxiliares ('m + don't). Con 'for a few weeks' usa Present Perfect: 'haven't seen'.",
+                "don't see": "Como indica duración hasta hoy ('for a few weeks'), usa Present Perfect: 'haven't seen'."
+              }
+            }
+          ],
+          explanation: "'Quite often' y la tag 'don't you?' marcan rutina habitual ('see'). 'For a few weeks now' exige Present Perfect negativo ('haven't seen')."
+        },
+        {
+          id: 9,
+          verb: "read",
+          lines: [
+            { speaker: "A", parts: ["I ", " a gripping mystery novel at the moment. ", " you ", " it?"] },
+            { speaker: "B", parts: ["No, never."] }
+          ],
+          blanks: [
+            {
+              answers: ["'m reading", "am reading"],
+              width: "w-32",
+              hint: "'At the moment' -> Present Continuous ('am reading' / ''m reading').",
+              commonMistakes: {
+                "reading": "¡Falta el verbo 'to be'! Pon ''m reading' o 'am reading'."
+              }
+            },
+            {
+              answers: ["have"],
+              width: "w-24",
+              hint: "La respuesta es 'No, never' (experiencia de vida) -> pregunta en Present Perfect ('Have').",
+              commonMistakes: {
+                "do": "Fíjate en la respuesta 'No, never': pregunta por una experiencia en tu vida, así que usa 'Have'."
+              }
+            },
+            {
+              answers: ["read"],
+              width: "w-24",
+              hint: "El participio de 'read' se escribe igual que el infinitivo ('read', pronunciado /red/)."
+            }
+          ],
+          explanation: "'At the moment' pide Present Continuous ('I'm reading'). La respuesta 'No, never' confirma que la pregunta es sobre experiencias ('Have you read it?')."
+        },
+        {
+          id: 10,
+          verb: "study",
+          lines: [
+            { speaker: "A", parts: ["Is Pau free to come to the cinema?"] },
+            { speaker: "B", parts: ["No, he ", " for his chemistry exam right now. He always ", " in the evening."] }
+          ],
+          blanks: [
+            {
+              answers: ["'s studying", "is studying"],
+              width: "w-32",
+              hint: "'Right now' con sujeto 'he' -> Present Continuous ('is studying' / ''s studying').",
+              commonMistakes: {
+                "studying": "¡Falta el verbo 'to be'! Pon 'is studying' o ''s studying'."
+              }
+            },
+            {
+              answers: ["studies"],
+              width: "w-28",
+              hint: "'Always' + sujeto 'he' -> Present Simple (cambia -y por -ies: 'studies').",
+              commonMistakes: {
+                "studys": "Ortografía: consonante + 'y' cambia a '-ies' -> 'studies'."
+              }
+            }
+          ],
+          explanation: "Acción en curso ahora mismo ('is studying') frente a hábito con 'always' ('studies')."
+        }
+      ],
+
+      // ================= TANDA 2 =================
+      [
+        {
+          id: 1,
+          verb: "stay",
+          lines: [
+            { speaker: "A", parts: ["Where ", " your parents ", " during their trip?"] },
+            { speaker: "B", parts: ["Usually they ", " in hotels, but they ", " with my aunt this week."] }
+          ],
+          blanks: [
+            {
+              answers: ["are"],
+              width: "w-20",
+              hint: "Pregunta sobre una situación temporal actual con sujeto plural ('your parents') -> 'are'."
+            },
+            {
+              answers: ["staying"],
+              width: "w-28",
+              hint: "Completa el Present Continuous: 'are your parents staying'."
+            },
+            {
+              answers: ["stay"],
+              width: "w-24",
+              hint: "'Usually' + sujeto plural 'they' -> Present Simple ('stay')."
+            },
+            {
+              answers: ["'re staying", "are staying"],
+              width: "w-32",
+              hint: "'This week' (situación temporal) -> Present Continuous ('are staying' / ''re staying').",
+              commonMistakes: {
+                "staying": "¡Te falta el verbo 'to be'! Pon 'are staying' o ''re staying'."
+              }
+            }
+          ],
+          explanation: "Contraste entre costumbre ('usually... stay') y situación temporal ('this week... are staying')."
+        },
+        {
+          id: 2,
+          verb: "own",
+          lines: [
+            { speaker: "A", parts: ["", " your uncle ", " that bicycle shop on the corner?"] },
+            { speaker: "B", parts: ["Yes, he does. Actually, he ", " it since 2012."] }
+          ],
+          blanks: [
+            {
+              answers: ["does"],
+              width: "w-20",
+              hint: "La respuesta es 'Yes, he does' y el sujeto es 'your uncle' -> 'Does'.",
+              commonMistakes: {
+                "do": "'Your uncle' es singular (he) y la respuesta dice 'Yes, he does'. Usa 'Does'."
+              }
+            },
+            {
+              answers: ["own"],
+              width: "w-24",
+              hint: "Después de 'Does', el verbo va sin '-s' ('own').",
+              commonMistakes: {
+                "owns": "Como ya está 'Does', el verbo va en infinitivo sin '-s': 'own'."
+              }
+            },
+            {
+              answers: ["'s owned", "has owned"],
+              width: "w-32",
+              hint: "'Since 2012' + verbo de estado 'own' -> Present Perfect ('has owned')."
+            }
+          ],
+          explanation: "'Yes, he does' da la pista del auxiliar 'Does' en la pregunta. 'Since 2012' exige Present Perfect ('has owned')."
+        },
+        {
+          id: 3,
+          verb: "write",
+          lines: [
+            { speaker: "A", parts: ["", " Marta ", " her university application yet?"] },
+            { speaker: "B", parts: ["She ", " it right now, actually. She's almost finished!"] }
+          ],
+          blanks: [
+            {
+              answers: ["has"],
+              width: "w-20",
+              hint: "'Yet' + sujeto singular 'Marta' -> Present Perfect con 'Has'.",
+              commonMistakes: {
+                "have": "'Marta' es 3.ª persona del singular (she), así que usa 'Has'."
+              }
+            },
+            {
+              answers: ["written"],
+              width: "w-28",
+              hint: "Participio pasado irregular de 'write' -> 'written' (con doble 't').",
+              commonMistakes: {
+                "wrote": "'Wrote' es Past Simple. El participio para Present Perfect es 'written'."
+              }
+            },
+            {
+              answers: ["'s writing", "is writing"],
+              width: "w-32",
+              hint: "'Right now' -> Present Continuous ('is writing' — ojo: con una sola 't').",
+              commonMistakes: {
+                "writing": "¡Falta el verbo 'to be'! Pon 'is writing' o ''s writing'.",
+                "'s writting": "Ortografía: 'writing' lleva solo una 't' ('is writing').",
+                "is writting": "Ortografía: 'writing' lleva solo una 't' ('is writing')."
+              }
+            }
+          ],
+          explanation: "Ojo con la ortografía: el participio 'written' lleva doble 't', pero el gerundio 'writing' lleva una sola 't' y necesita 'is' delante."
+        },
+        {
+          id: 4,
+          verb: "take",
+          lines: [
+            { speaker: "A", parts: ["Why is David at the sports center?"] },
+            { speaker: "B", parts: ["He ", " a swimming class at the moment. He ", " one every Tuesday."] }
+          ],
+          blanks: [
+            {
+              answers: ["'s taking", "is taking"],
+              width: "w-32",
+              hint: "'At the moment' -> Present Continuous ('is taking' / ''s taking').",
+              commonMistakes: {
+                "taking": "¡Falta el verbo 'to be'! Pon 'is taking' o ''s taking'."
+              }
+            },
+            {
+              answers: ["takes"],
+              width: "w-24",
+              hint: "'Every Tuesday' + sujeto 'He' -> Present Simple ('takes').",
+              commonMistakes: {
+                "take": "Falta la '-s' de 3.ª persona del singular ('He takes')."
+              }
+            }
+          ],
+          explanation: "Acción en curso ahora ('is taking') frente a rutina semanal ('every Tuesday' -> 'takes')."
+        },
+        {
+          id: 5,
+          verb: "check",
+          lines: [
+            { speaker: "A", parts: ["I ", " my emails before the meeting starts."] },
+            { speaker: "B", parts: ["", " you ", " the message from the director yet?"] }
+          ],
+          blanks: [
+            {
+              answers: ["'m checking", "am checking"],
+              width: "w-32",
+              hint: "Acción que estás haciendo ahora mismo -> Present Continuous ('am checking').",
+              commonMistakes: {
+                "checking": "¡Falta el verbo 'to be'! Escribe ''m checking' o 'am checking'."
+              }
+            },
+            {
+              answers: ["have"],
+              width: "w-24",
+              hint: "Pregunta con 'yet' y sujeto 'you' -> 'Have'."
+            },
+            {
+              answers: ["checked"],
+              width: "w-28",
+              hint: "Participio regular de 'check' -> 'checked'."
+            }
+          ],
+          explanation: "Acción en progreso ('I'm checking') frente a pregunta con 'yet' en Present Perfect ('Have you checked...?')."
+        },
+        {
+          id: 6,
+          verb: "have got",
+          lines: [
+            { speaker: "A", parts: ["How many cousins ", " your best friend ", "?"] },
+            { speaker: "B", parts: ["Not many. I think he ", " just two."] }
+          ],
+          blanks: [
+            {
+              answers: ["has"],
+              width: "w-20",
+              hint: "Sujeto singular ('your best friend' = he/she) -> 'has'.",
+              commonMistakes: {
+                "have": "'Your best friend' es singular (3.ª persona), así que usa 'has'."
+              }
+            },
+            {
+              answers: ["got"],
+              width: "w-20",
+              hint: "Completa 'has your best friend got'."
+            },
+            {
+              answers: ["'s got", "has got"],
+              width: "w-28",
+              hint: "Afirmativa con 'he' -> ''s got' o 'has got'."
+            }
+          ],
+          explanation: "Concordancia con sujeto singular ('your best friend' = he -> 'has... got' / 'has got')."
+        },
+        {
+          id: 7,
+          verb: "visit / not visit",
+          lines: [
+            { speaker: "A", parts: ["You ", " your aunt in Madrid quite often, don't you?"] },
+            { speaker: "B", parts: ["Normally, yes. But I ", " her for several months now."] }
+          ],
+          blanks: [
+            {
+              answers: ["visit"],
+              width: "w-24",
+              hint: "'Quite often' + 'don't you?' -> Present Simple ('visit').",
+              commonMistakes: {
+                "are visit": "No mezcles 'are' con infinitivo. Para rutinas usa 'visit'."
+              }
+            },
+            {
+              answers: ["haven't visited", "have not visited", "'ve not visited"],
+              width: "w-40",
+              hint: "'For several months now' en negativa -> Present Perfect negativo ('haven't visited').",
+              commonMistakes: {
+                "haven't visit": "¡Ojo! Después de 'haven't' va el participio con '-ed': 'haven't visited'."
+              }
+            }
+          ],
+          explanation: "Rutina ('visit') frente a duración hasta el presente en negativa ('haven't visited')."
+        },
+        {
+          id: 8,
+          verb: "watch",
+          lines: [
+            { speaker: "A", parts: ["We ", " a great documentary at the moment. ", " you ", " it?"] },
+            { speaker: "B", parts: ["No, never. Is it good?"] }
+          ],
+          blanks: [
+            {
+              answers: ["'re watching", "are watching"],
+              width: "w-32",
+              hint: "'At the moment' + sujeto 'We' -> Present Continuous ('are watching').",
+              commonMistakes: {
+                "watching": "¡Falta el verbo 'to be'! Pon ''re watching' o 'are watching'."
+              }
+            },
+            {
+              answers: ["have"],
+              width: "w-24",
+              hint: "Respuesta 'No, never' (experiencia) -> pregunta en Present Perfect ('Have')."
+            },
+            {
+              answers: ["watched"],
+              width: "w-28",
+              hint: "Participio regular de 'watch' -> 'watched'."
+            }
+          ],
+          explanation: "'At the moment' pide Present Continuous ('We're watching'), mientras que 'No, never' indica una pregunta de experiencia ('Have you watched it?')."
+        },
+        {
+          id: 9,
+          verb: "understand",
+          lines: [
+            { speaker: "A", parts: ["", " you ", " what the teacher is explaining right now?"] },
+            { speaker: "B", parts: ["Honestly, no! I ", " this grammar rule yet."] }
+          ],
+          blanks: [
+            {
+              answers: ["do"],
+              width: "w-20",
+              hint: "¡Verbo de estado! 'Understand' no lleva -ing ni siquiera con 'right now' -> usa 'Do'."
+            },
+            {
+              answers: ["understand"],
+              width: "w-32",
+              hint: "Infinitivo después de 'Do' -> 'understand'."
+            },
+            {
+              answers: ["haven't understood", "have not understood", "don't understand"],
+              width: "w-44",
+              hint: "Con 'yet' usamos Present Perfect negativo ('haven't understood')."
+            }
+          ],
+          explanation: "'Understand' es un verbo de estado: aunque diga 'right now', en la pregunta usamos Present Simple ('Do you understand?'). En B, 'yet' pide Present Perfect negativo ('haven't understood')."
+        },
+        {
+          id: 10,
+          verb: "cook",
+          lines: [
+            { speaker: "A", parts: ["Mmm, something smells amazing! Who ", " dinner?"] },
+            { speaker: "B", parts: ["My dad! Normally my mom ", ", but he ", " tonight."] }
+          ],
+          blanks: [
+            {
+              answers: ["'s cooking", "is cooking"],
+              width: "w-32",
+              hint: "Pregunta por lo que está pasando ahora mismo -> Present Continuous ('is cooking').",
+              commonMistakes: {
+                "cooking": "¡Falta el verbo 'to be'! Pon 'is cooking' o ''s cooking'."
+              }
+            },
+            {
+              answers: ["cooks"],
+              width: "w-24",
+              hint: "'Normally' + 'my mom' (she) -> Present Simple ('cooks').",
+              commonMistakes: {
+                "cook": "Falta la '-s' de 3.ª persona singular ('my mom cooks')."
+              }
+            },
+            {
+              answers: ["'s cooking", "is cooking"],
+              width: "w-32",
+              hint: "'Tonight' (excepción temporal esta noche) -> Present Continuous ('is cooking').",
+              commonMistakes: {
+                "cooking": "¡Falta el verbo 'to be'! Pon 'is cooking' o ''s cooking'."
+              }
+            }
+          ],
+          explanation: "Acción en curso ('Who is cooking?'), rutina ('Normally my mom cooks') y excepción temporal ('he is cooking tonight')."
+        }
+      ]
+    ];
+
+    const isPast = new URLSearchParams(location.search).get("tiempo") === "past";
+    const EXERCISE_SETS = isPast ? PAST_SETS : PRESENT_SETS;
+    document.getElementById(isPast ? "past-link" : "present-link").setAttribute("aria-current", "page");
+    if (isPast) {
+      document.getElementById("exercise-title").textContent = "Diálogos: Tiempos de Pasado";
+      document.getElementById("exercise-description").innerHTML =
+        "Completa con <strong>Past Simple</strong>, <strong>Past Continuous</strong> o <strong>Past Perfect</strong>.";
+      document.getElementById("exercise-rules").innerHTML = `
+        <li><strong>Past Simple:</strong> para acciones acabadas. En preguntas y negativas, usa <em>did / didn’t + infinitivo</em>.</li>
+        <li><strong>Past Continuous:</strong> <em>was / were + -ing</em> para una acción en curso en un momento del pasado.</li>
+        <li><strong>Past Perfect:</strong> <em>had + participio</em> para una acción anterior a otro momento pasado.</li>
+      `;
+    }
+
+    let currentSetIndex = 0;
+    let userState = {}; // { "dialogueId-blankIdx": { value, status, feedback } }
+
+    const container = document.getElementById("dialogues-container");
+    const scoreText = document.getElementById("score-text");
+    const progressBar = document.getElementById("progress-bar");
+    const setBadge = document.getElementById("set-badge");
+    const autoCheckToggle = document.getElementById("auto-check-toggle");
+    const completionBanner = document.getElementById("completion-banner");
+
+    /**
+     * Normaliza la entrada del usuario para aceptar contracciones,
+     * apóstrofos curvos o rectos, mayúsculas y espacios extra.
+     */
+    function normalize(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/’/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function getCurrentSet() {
+      return EXERCISE_SETS[currentSetIndex];
+    }
+
+    /**
+     * Evalúa un hueco concreto y devuelve estado + mensaje de ayuda si falla.
+     */
+    function evaluateBlank(dialogue, blankIndex, rawValue, forceIncorrect = false) {
+      const cleaned = normalize(rawValue);
+      const blank = dialogue.blanks[blankIndex];
+
+      if (!cleaned) {
+        return { status: "empty", feedback: "" };
+      }
+
+      const isCorrect = blank.answers.some((ans) => normalize(ans) === cleaned);
+      if (isCorrect) {
+        return { status: "correct", feedback: "" };
+      }
+
+      // Si estamos escribiendo en tiempo real y aún no ha salido de la casilla,
+      // no marcamos en rojo hasta que haga blur/Enter o escriba un error claro
+      if (!forceIncorrect) {
+        return { status: "typing", feedback: "" };
+      }
+
+      // Buscar si coincide con algún error típico programado
+      let specificMsg = "";
+      if (blank.commonMistakes) {
+        for (const [mistakeKey, msg] of Object.entries(blank.commonMistakes)) {
+          if (normalize(mistakeKey) === cleaned) {
+            specificMsg = msg;
+            break;
+          }
+        }
+      }
+
+      return {
+        status: "incorrect",
+        feedback: specificMsg || blank.hint
+      };
+    }
+
+    /**
+     * Actualiza el marcador global y la barra de progreso.
+     */
+    function updateScore() {
+      const set = getCurrentSet();
+      let totalBlanks = 0;
+      let correctCount = 0;
+
+      set.forEach((d) => {
+        d.blanks.forEach((_, idx) => {
+          totalBlanks++;
+          const key = `${d.id}-${idx}`;
+          if (userState[key] && userState[key].status === "correct") {
+            correctCount++;
+          }
+        });
+      });
+
+      scoreText.textContent = `${correctCount} / ${totalBlanks}`;
+      const pct = totalBlanks > 0 ? Math.round((correctCount / totalBlanks) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+
+      if (correctCount === totalBlanks && totalBlanks > 0) {
+        completionBanner.classList.remove("hidden");
+      } else {
+        completionBanner.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Aplica estilos visuales a un input según su estado ('empty', 'typing', 'correct', 'incorrect').
+     */
+    function applyInputVisuals(inputEl, status) {
+      inputEl.classList.remove(
+        "border-slate-300", "bg-slate-50", "text-slate-900",
+        "border-emerald-500", "bg-emerald-50", "text-emerald-900", "font-semibold",
+        "border-rose-500", "bg-rose-50", "text-rose-900"
+      );
+
+      if (status === "correct") {
+        inputEl.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-900", "font-semibold");
+      } else if (status === "incorrect") {
+        inputEl.classList.add("border-rose-500", "bg-rose-50", "text-rose-900");
+      } else {
+        inputEl.classList.add("border-slate-300", "bg-slate-50", "text-slate-900");
+      }
+    }
+
+    /**
+     * Actualiza el mensaje de retroalimentación debajo de la tarjeta del diálogo.
+     */
+    function updateCardFeedback(dialogue) {
+      const feedbackBox = document.getElementById(`feedback-${dialogue.id}`);
+      const allCorrect = dialogue.blanks.every((_, idx) => {
+        const st = userState[`${dialogue.id}-${idx}`];
+        return st && st.status === "correct";
+      });
+
+      if (allCorrect) {
+        feedbackBox.className = "mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-800 flex items-start gap-2";
+        feedbackBox.innerHTML = `<span class="font-bold">✅ ¡Perfecto!</span><span>${dialogue.explanation}</span>`;
+        return;
+      }
+
+      // Buscar el primer error activo para mostrar su pista específica
+      for (let i = 0; i < dialogue.blanks.length; i++) {
+        const st = userState[`${dialogue.id}-${i}`];
+        if (st && st.status === "incorrect" && st.feedback) {
+          feedbackBox.className = "mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-800 flex items-start gap-2";
+          feedbackBox.innerHTML = `<span class="font-bold">❌ Hueco ${i + 1}:</span><span>${st.feedback}</span>`;
+          return;
+        }
+      }
+
+      feedbackBox.className = "hidden";
+      feedbackBox.innerHTML = "";
+    }
+
+    /**
+     * Renderiza todos los diálogos de la tanda actual.
+     */
+    function renderSet() {
+      const set = getCurrentSet();
+      setBadge.textContent = `Tanda ${currentSetIndex + 1} de ${EXERCISE_SETS.length}`;
+      container.innerHTML = "";
+
+      set.forEach((dialogue) => {
+        const card = document.createElement("article");
+        card.className = "bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm transition hover:border-slate-300";
+
+        // Cabecera de la tarjeta con número, verbo base y botones de ayuda
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shadow-xs">${dialogue.id}</span>
+              <span class="text-sm font-semibold text-slate-600">Verbo:</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm border border-indigo-100">(${dialogue.verb})</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="hint" data-id="${dialogue.id}" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
+                💡 Pista
+              </button>
+              <button type="button" data-action="solve" data-id="${dialogue.id}" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer">
+                👁️ Solución
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Construcción de líneas A y B con inputs incrustados
+        let blankCursor = 0;
+        const linesHtml = dialogue.lines.map((line) => {
+          let sentenceHtml = "";
+          line.parts.forEach((part, partIdx) => {
+            sentenceHtml += `<span>${part}</span>`;
+            if (partIdx < line.parts.length - 1) {
+              const bIdx = blankCursor++;
+              const blank = dialogue.blanks[bIdx];
+              sentenceHtml += `
+                <input
+                  type="text"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-label="Diálogo ${dialogue.id}, hueco ${bIdx + 1}"
+                  data-dialogue-id="${dialogue.id}"
+                  data-blank-idx="${bIdx}"
+
+                  placeholder="..."
+                  class="blank-input inline-block mx-1 my-1 px-2.5 py-1 text-center text-sm sm:text-base border-2 border-slate-300 bg-slate-50 rounded-lg ${blank.width}"
+                />
+              `;
+            }
+          });
+
+          return `
+            <div class="flex items-baseline gap-2.5 leading-relaxed text-sm sm:text-base text-slate-800">
+              <span class="font-bold text-indigo-600 select-none w-5 shrink-0">${line.speaker}:</span>
+              <div class="flex-1">${sentenceHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          ${headerHtml}
+          <div class="space-y-2.5">${linesHtml}</div>
+          <div id="feedback-${dialogue.id}" class="hidden"></div>
+        `;
+
+        container.appendChild(card);
+
+        // Restaurar estados si ya había respuestas guardadas
+        dialogue.blanks.forEach((_, idx) => {
+          const key = `${dialogue.id}-${idx}`;
+          const inputEl = card.querySelector(`input[data-blank-idx="${idx}"]`);
+          if (userState[key]) {
+            inputEl.value = userState[key].value;
+            applyInputVisuals(inputEl, userState[key].status);
+          }
+        });
+        updateCardFeedback(dialogue);
+      });
+
+      attachListeners();
+      updateScore();
+    }
+
+    /**
+     * Asocia eventos de teclado, foco y botones de ayuda a los elementos renderizados.
+     */
+    function attachListeners() {
+      const inputs = container.querySelectorAll(".blank-input");
+
+      inputs.forEach((input) => {
+        const dId = Number(input.dataset.dialogueId);
+        const bIdx = Number(input.dataset.blankIdx);
+        const dialogue = getCurrentSet().find((d) => d.id === dId);
+        const key = `${dId}-${bIdx}`;
+
+        // Al escribir: si la autocorrección está activa y el usuario acierta, se pone verde al instante
+        input.addEventListener("input", () => {
+          const val = input.value;
+          const autoOn = autoCheckToggle.checked;
+
+          if (!autoOn) {
+            userState[key] = { value: val, status: "typing", feedback: "" };
+            applyInputVisuals(input, "typing");
+            updateScore();
+            return;
+          }
+
+          const res = evaluateBlank(dialogue, bIdx, val, false);
+          if (res.status === "correct") {
+            const wasCorrect = userState[key]?.status === "correct";
+            userState[key] = { value: val, status: "correct", feedback: "" };
+            applyInputVisuals(input, "correct");
+            if (!wasCorrect) {
+              input.classList.remove("animate-pop");
+              void input.offsetWidth;
+              input.classList.add("animate-pop");
+            }
+          } else {
+            userState[key] = { value: val, status: "typing", feedback: "" };
+            applyInputVisuals(input, "typing");
+          }
+
+          updateCardFeedback(dialogue);
+          updateScore();
+        });
+
+        // Al salir del campo (blur): si autocorrección está activa y hay texto incorrecto, muestra pista
+        input.addEventListener("blur", () => {
+          if (!autoCheckToggle.checked) return;
+          const val = input.value;
+          const res = evaluateBlank(dialogue, bIdx, val, true);
+          userState[key] = { value: val, ...res };
+          applyInputVisuals(input, res.status);
+          updateCardFeedback(dialogue);
+          updateScore();
+        });
+
+        // Al pulsar Enter: comprueba el hueco y salta al siguiente input
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const val = input.value;
+            const res = evaluateBlank(dialogue, bIdx, val, true);
+            userState[key] = { value: val, ...res };
+            applyInputVisuals(input, res.status);
+            updateCardFeedback(dialogue);
+            updateScore();
+
+            const allInputs = Array.from(container.querySelectorAll(".blank-input"));
+            const currentPos = allInputs.indexOf(input);
+            if (currentPos >= 0 && currentPos < allInputs.length - 1) {
+              allInputs[currentPos + 1].focus();
+            }
+          }
+        });
+      });
+
+      // Botones de Pista y Solución por tarjeta
+      container.querySelectorAll("button[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          const dId = Number(btn.dataset.id);
+          const dialogue = getCurrentSet().find((d) => d.id === dId);
+          const feedbackBox = document.getElementById(`feedback-${dId}`);
+
+          if (action === "hint") {
+            // Busca el primer hueco que aún no esté correcto y muestra su pista
+            let targetIdx = dialogue.blanks.findIndex((_, idx) => userState[`${dId}-${idx}`]?.status !== "correct");
+            if (targetIdx === -1) targetIdx = 0;
+            feedbackBox.className = "mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 flex items-start gap-2";
+            feedbackBox.innerHTML = `<span class="font-bold">💡 Pista (hueco ${targetIdx + 1}):</span><span>${dialogue.blanks[targetIdx].hint}</span>`;
+          } else if (action === "solve") {
+            dialogue.blanks.forEach((blank, idx) => {
+              const key = `${dId}-${idx}`;
+              const bestAns = blank.answers[0];
+              userState[key] = { value: bestAns, status: "correct", feedback: "" };
+              const inputEl = container.querySelector(`input[data-dialogue-id="${dId}"][data-blank-idx="${idx}"]`);
+              if (inputEl) {
+                inputEl.value = bestAns;
+                applyInputVisuals(inputEl, "correct");
+              }
+            });
+            updateCardFeedback(dialogue);
+            updateScore();
+          }
+        });
+      });
+    }
+
+    // Botón "Comprobar todo"
+    document.getElementById("check-all-btn").addEventListener("click", () => {
+      const set = getCurrentSet();
+      set.forEach((dialogue) => {
+        dialogue.blanks.forEach((_, idx) => {
+          const key = `${dialogue.id}-${idx}`;
+          const inputEl = container.querySelector(`input[data-dialogue-id="${dialogue.id}"][data-blank-idx="${idx}"]`);
+          const val = inputEl ? inputEl.value : "";
+          const res = evaluateBlank(dialogue, idx, val, true);
+          userState[key] = { value: val, ...res };
+          if (inputEl) applyInputVisuals(inputEl, res.status);
+        });
+        updateCardFeedback(dialogue);
+      });
+      updateScore();
+    });
+
+    // Botón "Limpiar respuestas"
+    document.getElementById("reset-set-btn").addEventListener("click", () => {
+      userState = {};
+      renderSet();
+    });
+
+    // Botón "Generar nueva tanda"
+    document.getElementById("next-set-btn").addEventListener("click", () => {
+      currentSetIndex = (currentSetIndex + 1) % EXERCISE_SETS.length;
+      userState = {};
+      renderSet();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Inicializar al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSet();
+    });
+  </script>
+</body>
+</html>

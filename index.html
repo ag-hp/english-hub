@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Hub · Verbos Irregulares y Habilidades</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='30' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.98) translateY(4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-pop {
+            animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Aviso flotante (Toast) -->
+    <div id="toast-msg" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-2xl border border-slate-700/70 animate-pop"></div>
+
+    <!-- =====================================================================
+         1. INTERFAZ DE ENTRADA (REGISTRO PRINCIPAL E INICIO)
+         ===================================================================== -->
+    <section id="welcome-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-indigo-50/50 via-slate-50 to-slate-100 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-indigo-100/40 dark:shadow-none p-8 sm:p-10 text-center space-y-7 animate-pop">
+            <div class="space-y-4">
+                <div class="w-20 h-20 mx-auto rounded-3xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-none">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div class="space-y-1.5">
+                    <span id="welcome-verb-count" class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3.5 py-1 rounded-full">
+                        English Hub · 151 Verbos
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white pt-1">
+                        Domina el Inglés
+                    </h1>
+                </div>
+            </div>
+
+            <div class="space-y-3 pt-2">
+                <!-- Botón principal de Registro -->
+                <button onclick="openAuthScreen('register', 'welcome')" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-3.5 px-5 rounded-2xl shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                    </svg>
+                    <span>Registrarse</span>
+                </button>
+
+                <!-- Botón de Inicio de sesión -->
+                <button onclick="openAuthScreen('login', 'welcome')" type="button" class="w-full bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/60 active:scale-[0.99] text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 font-bold py-3.5 px-5 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-2.5 text-sm sm:text-base">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                    </svg>
+                    <span>Iniciar sesión</span>
+                </button>
+
+                <!-- Acceso como invitado -->
+                <button onclick="enterAsGuest()" type="button" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 active:scale-[0.99] text-slate-700 dark:text-slate-200 font-bold py-3.5 px-5 rounded-2xl transition-all cursor-pointer flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <span>Entrar como invitado</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. INTERFAZ DE PERFIL, INICIO DE SESIÓN Y REGISTRO
+         ===================================================================== -->
+    <section id="login-screen" class="hidden min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-indigo-50/50 via-slate-50 to-slate-100 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-5 animate-pop">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                <button onclick="handleAuthBack()" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span id="auth-back-label">Volver</span>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div id="login-preview-avatar" class="w-9 h-9 rounded-xl overflow-hidden shadow-sm"></div>
+                    <div class="text-left">
+                        <h2 id="auth-screen-title" class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Mi Perfil</h2>
+                        <p id="login-status-subtitle" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Personaliza tu usuario</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestañas de acceso -->
+            <div id="auth-tabs-bar" class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl">
+                <button id="auth-tab-register" onclick="setAuthMode('register')" type="button" class="py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                    Registrarse
+                </button>
+                <button id="auth-tab-login" onclick="setAuthMode('login')" type="button" class="py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                    Iniciar sesión
+                </button>
+            </div>
+
+            <div id="auth-panel-profile" class="hidden space-y-4">
+                <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Baremo de mejora</span>
+                        <span id="profile-level-badge" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-2.5 py-0.5 rounded-full">Sin datos aún</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="profile-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-emerald-500 to-amber-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 pt-0.5">
+                        <span>Precisión: <strong id="profile-accuracy-text" class="text-slate-800 dark:text-slate-200">0%</strong></span>
+                        <span><strong id="profile-stats-summary" class="text-slate-800 dark:text-slate-200">0 aciertos · 0 fallos</strong></span>
+                    </div>
+                </div>
+
+                <div id="guest-profile-notice" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/70 p-3.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
+                    Estás en <strong>modo invitado</strong>. Para cambiar tu foto o nombre de usuario, cierra sesión e inicia sesión o regístrate.
+                </div>
+
+                <div id="profile-customization-fields" class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">Cambiar foto / muñeco</label>
+                        <div id="profile-avatar-picker-grid" class="grid grid-cols-4 gap-2.5"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="profile-username-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">Nombre de usuario</label>
+                        <input id="profile-username-input" type="text" maxlength="24" placeholder="Escribe tu usuario..." class="w-full text-sm font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3.5 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 transition-colors">
+                    </div>
+
+                    <button onclick="handleProfileSave()" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition-all cursor-pointer">
+                        Guardar cambios y volver
+                    </button>
+                </div>
+            </div>
+
+            <div id="auth-panel-register" class="space-y-3.5">
+                <label for="register-username-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">Crea tu nombre de usuario</label>
+                <input id="register-username-input" type="text" maxlength="24" placeholder="Ej: Alex, Maria..." class="w-full text-sm font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3.5 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 transition-colors">
+                <button onclick="handleRegisterSubmit()" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition-all cursor-pointer">
+                    Registrarse y continuar
+                </button>
+            </div>
+
+            <div id="auth-panel-login" class="hidden space-y-3.5">
+                <label for="login-username-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">Nombre de usuario</label>
+                <input id="login-username-input" type="text" maxlength="24" placeholder="Escribe tu usuario..." class="w-full text-sm font-semibold text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3.5 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 transition-colors">
+                <button onclick="handleLoginSubmit()" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-sm transition-all cursor-pointer">
+                    Iniciar sesión
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. DASHBOARD DE INTERESES (GRAMMAR, VOCABULARY, WRITING, READING, LISTENING)
+         ===================================================================== -->
+    <section id="dashboard-screen" class="hidden min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
+        <header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black">E</div>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">English Hub</h2>
+                        <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Elige tu área de interés</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openAuthScreen('profile', 'dashboard')" type="button" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 pl-1.5 pr-2.5 py-1.5 rounded-xl transition-all cursor-pointer">
+                        <span id="dash-header-avatar" class="w-6 h-6 rounded-lg overflow-hidden flex items-center justify-center shrink-0 bg-indigo-100 dark:bg-indigo-950"></span>
+                        <span id="dash-header-username" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 max-w-[90px] sm:max-w-[120px] truncate">Usuario</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-3 shadow-sm">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
+                    Centro de Aprendizaje
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">¿Qué te gustaría practicar hoy?</h1>
+                <p class="text-sm text-slate-600 dark:text-slate-300">Selecciona una categoría para explorar ejercicios interactivos adaptados a tu nivel.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Grammar (Gramática) -->
+                <button onclick="selectInterest('grammar')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Grammar</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Domina los tiempos verbales, estructuras y reglas clave.</p>
+                    </div>
+                </button>
+
+                <!-- Vocabulary (Vocabulario) -->
+                <button onclick="selectInterest('vocabulary')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Vocabulary</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expande tu repertorio léxico con phrasal verbs y modismos.</p>
+                    </div>
+                </button>
+
+                <!-- Writing (Escritura) -->
+                <button onclick="selectInterest('writing')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-amber-50/50 dark:hover:bg-amber-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-amber-500 dark:hover:border-amber-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Writing</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Redacción de ensayos, cartas formales y correos.</p>
+                    </div>
+                </button>
+
+                <!-- Reading (Lectura) -->
+                <button onclick="selectInterest('reading')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-sky-50/50 dark:hover:bg-sky-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-sky-500 dark:hover:border-sky-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Reading</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Comprensión lectora con artículos y textos comentados.</p>
+                    </div>
+                </button>
+
+                <!-- Listening (Comprensión auditiva) -->
+                <button onclick="selectInterest('listening')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-rose-50/50 dark:hover:bg-rose-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-rose-500 dark:hover:border-rose-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 11.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">Listening</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Prácticas de oído y dictados con acento nativo.</p>
+                    </div>
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERFAZ INTRODUCTORIA DE GRAMMAR
+         ===================================================================== -->
+    <section id="grammar-intro-screen" class="hidden min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
+        <header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+                <button onclick="backToDashboard()" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 py-1.5 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Volver a intereses</span>
+                </button>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/80 px-3 py-1 rounded-full">
+                    Grammar Hub
+                </span>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-2xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl p-8 sm:p-10 space-y-6 animate-pop text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Módulo de Gramática Inglesa</h1>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mx-auto">
+                        Este bloque está diseñado para que comprendas a fondo las reglas estructurales del idioma. Aquí encontrarás explicaciones guiadas, tablas de tiempos verbales, reglas de conjugación en afirmativa, negativa e interrogativa, y el acceso directo a nuestra herramienta interactiva de <strong>Verbos Irregulares (V1, V2 y V3)</strong> para practicar mediante flashcards. También puedes completar diálogos en Present y Past y comprobar tus respuestas.
+                    </p>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="enterIrregularVerbsApp()" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl shadow-sm transition-all cursor-pointer text-base flex items-center justify-center gap-2">
+                        <span>Entrar a Verbos Irregulares</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                </div>
+                <section id="ejercicios-de-gramatica" aria-labelledby="ejercicios-titulo" class="border-t border-slate-200 dark:border-slate-700 pt-6 text-left">
+                    <h2 id="ejercicios-titulo" tabindex="-1" class="text-xl font-extrabold text-slate-900 dark:text-white">Ejercicios de gramática</h2>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Completa los huecos de cada diálogo y consulta las pistas cuando las necesites.</p>
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                        <a href="./ejercicios.html?tiempo=present" class="block rounded-2xl border border-indigo-200 bg-indigo-50 p-4 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950 dark:hover:bg-indigo-900">
+                            <span lang="en" class="block font-extrabold text-indigo-700 dark:text-indigo-300">Present</span>
+                            <span class="mt-1 block text-sm text-slate-600 dark:text-slate-300">Simple, Continuous y Perfect</span>
+                        </a>
+                        <a href="./ejercicios.html?tiempo=past" class="block rounded-2xl border border-emerald-200 bg-emerald-50 p-4 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950 dark:hover:bg-emerald-900">
+                            <span lang="en" class="block font-extrabold text-emerald-700 dark:text-emerald-300">Past</span>
+                            <span class="mt-1 block text-sm text-slate-600 dark:text-slate-300">Simple, Continuous y Perfect</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERFAZ PRINCIPAL DE PRÁCTICA (VERBOS IRREGULARES)
+         ===================================================================== -->
+    <div id="app-shell" class="hidden flex-1 flex flex-col">
+        <header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20 transition-colors duration-200">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button onclick="openDashboard()" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition-all cursor-pointer" title="Volver al panel de intereses">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    </button>
+                    <nav class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/70 dark:border-slate-700/70" aria-label="Selector de columna verbal">
+                        <button id="col-btn-V1" onclick="switchTargetColumn('V1')" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-all cursor-pointer">
+                            V1
+                        </button>
+                        <button id="col-btn-V2" onclick="switchTargetColumn('V2')" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm">
+                            V2
+                        </button>
+                        <button id="col-btn-V3" onclick="switchTargetColumn('V3')" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-all cursor-pointer">
+                            V3
+                        </button>
+                        <button id="col-btn-guide" onclick="switchTargetColumn('guide')" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-all cursor-pointer flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            <span>Uso</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="relative" id="crowns-menu-wrapper">
+                        <button id="crowns-btn" onclick="toggleCrownsPopover(event)" type="button" class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100/90 dark:hover:bg-amber-900/60 border border-amber-200/80 dark:border-amber-800/70 text-amber-700 dark:text-amber-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer" aria-label="Información sobre coronas" aria-expanded="false">
+                            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06l-3.92 1.05-3.09-5.35a1.5 1.5 0 00-2.6 0L7.53 9.63 3.61 8.58a1.5 1.5 0 00-1.84 1.06c-.11.4-.04.82.19 1.16L5.5 16h13l3.54-5.2c.23-.34.3-.76.19-1.16z"></path></svg>
+                            <span id="score-crowns">0</span>
+                        </button>
+
+                        <div id="crowns-popover" class="hidden absolute right-0 mt-2 w-72 bg-white dark:bg-slate-900 rounded-2xl border border-amber-200/90 dark:border-amber-800/70 shadow-xl p-4 z-30 animate-pop">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06l-3.92 1.05-3.09-5.35a1.5 1.5 0 00-2.6 0L7.53 9.63 3.61 8.58a1.5 1.5 0 00-1.84 1.06c-.11.4-.04.82.19 1.16L5.5 16h13l3.54-5.2c.23-.34.3-.76.19-1.16z"></path></svg>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">¿Cómo ganar coronas?</h3>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                        Completa el modo <strong id="crowns-popover-mode-label" class="text-indigo-600 dark:text-indigo-400">Todos del tirón (151)</strong> en cualquiera de las columnas logrando un <strong>100% de aciertos sin ningún fallo</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="profile-btn" onclick="openAuthScreen('profile', 'app')" type="button" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 pl-1.5 pr-2.5 py-1.5 rounded-xl transition-all cursor-pointer" title="Editar perfil y muñeco">
+                        <span id="header-avatar-container" class="w-6 h-6 rounded-lg overflow-hidden flex items-center justify-center shrink-0 bg-indigo-100 dark:bg-indigo-950"></span>
+                        <span id="header-username" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 max-w-[90px] sm:max-w-[120px] truncate">Invitado</span>
+                    </button>
+
+                    <div class="relative" id="settings-menu-wrapper">
+                        <button id="settings-btn" onclick="toggleSettingsMenu(event)" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition-all cursor-pointer" aria-label="Configuración" aria-expanded="false">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </button>
+
+                        <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl p-3 z-30 animate-pop">
+                            <div class="px-2 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-2">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Configuración</p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="space-y-1.5">
+                                    <p class="px-2 text-xs font-semibold text-slate-600 dark:text-slate-300">Apariencia</p>
+                                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                                        <button id="theme-btn-light" onclick="setTheme('light')" type="button" class="py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-sm">
+                                            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                            <span>Claro</span>
+                                        </button>
+                                        <button id="theme-btn-dark" onclick="setTheme('dark')" type="button" class="py-2 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                                            <span>Oscuro</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                                    <button onclick="handleLogoutClick(event)" type="button" class="w-full py-2 px-2.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors flex items-center justify-between cursor-pointer">
+                                        <span>Cerrar sesión</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
+            <div id="practice-stats-bar" class="flex flex-wrap items-center justify-center gap-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 shadow-sm">
+                <div class="flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+                    <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    <span>Aciertos: <strong id="score-correct">0</strong></span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+                    <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <span>Fallos: <strong id="score-wrong">0</strong></span>
+                </div>
+
+                <button id="failed-filter-btn" onclick="toggleFailedFilter()" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100/80 dark:hover:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/70 transition-all cursor-pointer">
+                    <span id="failed-filter-text">Repasar fallados</span>
+                    <span id="failed-badge-count" class="bg-rose-200/80 dark:bg-rose-900 text-rose-800 dark:text-rose-200 text-[11px] font-extrabold px-1.5 py-0.5 rounded-md">0</span>
+                </button>
+
+                <button onclick="resetCurrentMode()" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <span>Reiniciar</span>
+                </button>
+            </div>
+
+            <div id="mode-selector-wrapper" class="grid grid-cols-3 gap-1.5 bg-slate-200/70 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                <button id="mode-btn-continuous" onclick="switchGameMode('continuous')" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                    Modo Continuo
+                </button>
+                <button id="mode-btn-batch10" onclick="switchGameMode('batch10')" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                    Tandas de 10
+                </button>
+                <button id="mode-btn-all" onclick="switchGameMode('all')" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                    <span id="mode-all-label">Todos del tirón (151)</span>
+                </button>
+            </div>
+
+            <div id="study-view" class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <span id="mode-indicator-text" class="text-xs font-bold text-slate-500 dark:text-slate-400">V2 · Modo continuo</span>
+                    <div id="progress-bar-wrapper" class="hidden w-32 sm:w-44 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="progress-bar-fill" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="flashcard" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none p-6 sm:p-10 space-y-6 animate-pop">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="card-direction-badge" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 px-3 py-1 rounded-xl border border-indigo-100 dark:border-indigo-900/70">
+                            Desde V1 · Forma Base
+                        </span>
+                        <button id="hint-btn" onclick="toggleHint()" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/50 px-3 py-1.5 rounded-xl border border-amber-200/70 dark:border-amber-800/60 transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            <span>Pista</span>
+                        </button>
+                    </div>
+
+                    <div class="text-center space-y-2 py-3">
+                        <h2 id="prompt-verb" class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white">Go</h2>
+                        <p id="verb-translation" class="text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400">Ir</p>
+                    </div>
+
+                    <div id="hint-box" class="hidden rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/70 px-4 py-3 text-center">
+                        <p id="hint-text" class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300"></p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label id="input-label" for="answer-input" class="block text-center text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                            Escribe el Pasado Simple (V2)
+                        </label>
+                        <input id="answer-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ej: went..." class="w-full text-center text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 bg-slate-50/80 dark:bg-slate-800/80 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-4 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-800 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal">
+                    </div>
+
+                    <div id="feedback-area" class="hidden animate-pop">
+                        <div id="feedback-banner" class="rounded-2xl p-4 border">
+                            <div id="feedback-icon" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0"></div>
+                            <div class="text-left">
+                                <p id="feedback-title" class="font-bold text-sm"></p>
+                                <p id="feedback-detail" class="hidden text-xs mt-0.5"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="action-btn" onclick="handleAction()" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl shadow-sm transition-all cursor-pointer text-base flex items-center justify-center gap-2">
+                        <span id="action-btn-text">Comprobar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="summary-view" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-6 animate-pop">
+                <div class="text-center space-y-2">
+                    <h2 id="summary-title" class="text-2xl font-black text-slate-900 dark:text-white">¡Ronda completada!</h2>
+                    <p id="summary-subtitle" class="text-sm text-slate-500 dark:text-slate-400">Aquí tienes el resumen de tu sesión.</p>
+                </div>
+
+                <div id="crown-earned-alert" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-950/60 dark:to-yellow-950/50 border-2 border-amber-300 dark:border-amber-700 p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06l-3.92 1.05-3.09-5.35a1.5 1.5 0 00-2.6 0L7.53 9.63 3.61 8.58a1.5 1.5 0 00-1.84 1.06c-.11.4-.04.82.19 1.16L5.5 16h13l3.54-5.2c.23-.34.3-.76.19-1.16z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-extrabold text-amber-900 dark:text-amber-200">¡Nueva Corona desbloqueada!</p>
+                        <p id="crown-earned-desc" class="text-xs text-amber-700 dark:text-amber-300">Has completado todos los verbos del tirón sin ningún fallo.</p>
+                    </div>
+                </div>
+
+            <div id="guide-view" class="hidden space-y-6 animate-pop pb-6">
+                <!-- V1: Forma Base -->
+                <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-black text-sm">V1</span>
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Forma Base (Infinitivo)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ejemplo: <strong>go</strong>, <strong>eat</strong>, <strong>see</strong></p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Se utiliza principalmente en el <strong>Present Simple</strong> (hábitos, verdades generales y rutinas), tras verbos modales (<em>can, must, should</em>) y en el futuro con <strong>will</strong>.
+                    </p>
+                    <div class="space-y-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estructura y ejemplos (Present Simple)</p>
+                        <div class="space-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                            <div><strong class="text-indigo-600 dark:text-indigo-400">+ Afirmativa:</strong> Sujeto + <strong>V1</strong> (s/es en 3ª persona)<br><span class="text-xs text-slate-500 italic">Ejemplo: I <strong>go</strong> to school. / She <strong>goes</strong> to school.</span></div>
+                            <div><strong class="text-indigo-600 dark:text-indigo-400">- Negativa:</strong> Sujeto + <strong>don't / doesn't</strong> + <strong>V1</strong><br><span class="text-xs text-slate-500 italic">Ejemplo: I <strong>don't go</strong>. / He <strong>doesn't go</strong>.</span></div>
+                            <div><strong class="text-indigo-600 dark:text-indigo-400">? Interrogativa:</strong> <strong>Do / Does</strong> + Sujeto + <strong>V1</strong>?<br><span class="text-xs text-slate-500 italic">Ejemplo: <strong>Do</strong> you <strong>go</strong>? / <strong>Does</strong> he <strong>go</strong>?</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- V2: Pasado Simple -->
+                <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-xl bg-amber-500 text-white font-black text-sm">V2</span>
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Pasado Simple (Past Simple)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ejemplo: <strong>went</strong>, <strong>ate</strong>, <strong>saw</strong></p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Se emplea para acciones completadas en el pasado. <strong>¡Regla clave!</strong> La forma <strong>V2</strong> solo se usa exclusivamente en oraciones <strong>afirmativas</strong>. En las negativas e interrogativas se usa el auxiliar <em>did</em> y el verbo vuelve a <strong>V1</strong>.
+                    </p>
+                    <div class="space-y-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estructura y ejemplos (Past Simple)</p>
+                        <div class="space-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                            <div><strong class="text-amber-600 dark:text-amber-400">+ Afirmativa:</strong> Sujeto + <strong>V2</strong> (Pasado)<br><span class="text-xs text-slate-500 italic">Ejemplo: I <strong>went</strong> to London yesterday.</span></div>
+                            <div><strong class="text-amber-600 dark:text-amber-400">- Negativa:</strong> Sujeto + <strong>didn't</strong> + <strong>V1</strong> (vuelve a la forma base)<br><span class="text-xs text-slate-500 italic">Ejemplo: I <strong>didn't go</strong> to London.</span></div>
+                            <div><strong class="text-amber-600 dark:text-amber-400">? Interrogativa:</strong> <strong>Did</strong> + Sujeto + <strong>V1</strong>?<br><span class="text-xs text-slate-500 italic">Ejemplo: <strong>Did</strong> you <strong>go</strong> to London?</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- V3: Participio Pasado -->
+                <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-sm">V3</span>
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Participio Pasado (Past Participle)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ejemplo: <strong>gone</strong>, <strong>eaten</strong>, <strong>seen</strong></p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Nunca va solo como verbo principal: se utiliza en tiempos compuestos (*Present Perfect*, *Past Perfect*) junto a los auxiliares **have / has / had**, y en la voz pasiva con el verbo **to be**.
+                    </p>
+                    <div class="space-y-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700/70">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estructura y ejemplos (Present Perfect)</p>
+                        <div class="space-y-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                            <div><strong class="text-emerald-600 dark:text-emerald-400">+ Afirmativa:</strong> Sujeto + <strong>have / has</strong> + <strong>V3</strong><br><span class="text-xs text-slate-500 italic">Ejemplo: I <strong>have gone</strong> there. / She <strong>has gone</strong>.</span></div>
+                            <div><strong class="text-emerald-600 dark:text-emerald-400">- Negativa:</strong> Sujeto + <strong>haven't / hasn't</strong> + <strong>V3</strong><br><span class="text-xs text-slate-500 italic">Ejemplo: I <strong>haven't gone</strong> there.</span></div>
+                            <div><strong class="text-emerald-600 dark:text-emerald-400">? Interrogativa:</strong> <strong>Have / Has</strong> + Sujeto + <strong>V3</strong>?<br><span class="text-xs text-slate-500 italic">Ejemplo: <strong>Have</strong> you <strong>gone</strong> there?</span></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+
+        const AVATAR_PRESETS = [
+            {
+                id: 'robot',
+                name: 'Robo',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#6366F1"/><rect x="30" y="6" width="4" height="8" rx="2" fill="#C7D2FE"/><circle cx="32" cy="6" r="3" fill="#FDE047"/><rect x="14" y="14" width="36" height="32" rx="10" fill="#E0E7FF"/><rect x="19" y="21" width="26" height="12" rx="6" fill="#1E1B4B"/><circle cx="26" cy="27" r="3.5" fill="#38BDF8"/><circle cx="38" cy="27" r="3.5" fill="#38BDF8"/><rect x="24" y="38" width="16" height="3.5" rx="1.75" fill="#6366F1"/><rect x="20" y="49" width="24" height="15" rx="6" fill="#A5B4FC"/></svg>`
+            },
+            {
+                id: 'fox',
+                name: 'Zorro',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#F97316"/><polygon points="14,10 26,22 14,30" fill="#EA580C"/><polygon points="50,10 38,22 50,30" fill="#EA580C"/><circle cx="32" cy="34" r="19" fill="#FB923C"/><path d="M15,35 Q32,48 49,35 Q45,52 32,53 Q19,52 15,35 Z" fill="#FFF7ED"/><circle cx="25" cy="31" r="2.8" fill="#1E293B"/><circle cx="39" cy="31" r="2.8" fill="#1E293B"/><ellipse cx="32" cy="39" rx="3.5" ry="2.5" fill="#1E293B"/></svg>`
+            },
+            {
+                id: 'cat',
+                name: 'Gato',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#8B5CF6"/><polygon points="14,12 27,22 15,32" fill="#334155"/><polygon points="50,12 37,22 49,32" fill="#334155"/><circle cx="32" cy="35" r="19" fill="#1E293B"/><circle cx="25" cy="32" r="3.5" fill="#FACC15"/><circle cx="39" cy="32" r="3.5" fill="#FACC15"/><circle cx="25" cy="32" r="1.5" fill="#0F172A"/><circle cx="39" cy="32" r="1.5" fill="#0F172A"/><polygon points="29,39 35,39 32,42" fill="#F472B6"/><path d="M27,44 Q32,48 37,44" stroke="#CBD5E1" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'bear',
+                name: 'Oso',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#D97706"/><circle cx="17" cy="19" r="7" fill="#78350F"/><circle cx="47" cy="19" r="7" fill="#78350F"/><circle cx="32" cy="35" r="19" fill="#92400E"/><ellipse cx="32" cy="40" rx="9" ry="7" fill="#FDE68A"/><circle cx="25" cy="30" r="2.8" fill="#1E293B"/><circle cx="39" cy="30" r="2.8" fill="#1E293B"/><ellipse cx="32" cy="37" rx="3.5" ry="2.5" fill="#1E293B"/><path d="M28,42 Q32,45 36,42" stroke="#78350F" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'owl',
+                name: 'Búho',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#0D9488"/><ellipse cx="32" cy="36" rx="19" ry="20" fill="#115E59"/><circle cx="24" cy="30" r="7.5" fill="#F0FDFA"/><circle cx="40" cy="30" r="7.5" fill="#F0FDFA"/><circle cx="24" cy="30" r="3.5" fill="#0F172A"/><circle cx="40" cy="30" r="3.5" fill="#0F172A"/><polygon points="29,36 35,36 32,43" fill="#F59E0B"/><path d="M22,47 Q32,53 42,47" stroke="#5EEAD4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'panda',
+                name: 'Panda',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#10B981"/><circle cx="17" cy="18" r="7" fill="#1E293B"/><circle cx="47" cy="18" r="7" fill="#1E293B"/><circle cx="32" cy="35" r="19" fill="#FFFFFF"/><ellipse cx="24" cy="31" rx="5.5" ry="4.5" transform="rotate(-15 24 31)" fill="#1E293B"/><ellipse cx="40" cy="31" rx="5.5" ry="4.5" transform="rotate(15 40 31)" fill="#1E293B"/><circle cx="24.5" cy="31" r="2" fill="#FFFFFF"/><circle cx="39.5" cy="31" r="2" fill="#FFFFFF"/><ellipse cx="32" cy="39" rx="3.5" ry="2.2" fill="#1E293B"/><path d="M27,44 Q32,48 37,44" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'alien',
+                name: 'Astro',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#0284C7"/><path d="M32,12 C18,12 13,24 16,38 C18,47 26,53 32,53 C38,53 46,47 48,38 C51,24 46,12 32,12 Z" fill="#A3E635"/><ellipse cx="24" cy="31" rx="5" ry="7" transform="rotate(-18 24 31)" fill="#0F172A"/><ellipse cx="40" cy="31" rx="5" ry="7" transform="rotate(18 40 31)" fill="#0F172A"/><circle cx="23" cy="29" r="1.5" fill="#FFFFFF"/><circle cx="39" cy="29" r="1.5" fill="#FFFFFF"/><path d="M28,43 Q32,46 36,43" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 'frog',
+                name: 'Rana',
+                svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#65A30D"/><circle cx="22" cy="20" r="7" fill="#84CC16"/><circle cx="42" cy="20" r="7" fill="#84CC16"/><circle cx="22" cy="20" r="4" fill="#FFFFFF"/><circle cx="42" cy="20" r="4" fill="#FFFFFF"/><circle cx="22" cy="20" r="2" fill="#0F172A"/><circle cx="42" cy="20" r="2" fill="#0F172A"/><ellipse cx="32" cy="37" rx="20" ry="16" fill="#84CC16"/><circle cx="21" cy="38" r="3" fill="#FCA5A5" opacity="0.75"/><circle cx="43" cy="38" r="3" fill="#FCA5A5" opacity="0.75"/><path d="M23,41 Q32,49 41,41" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+            }
+        ];
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let auth = null;
+        let doc, getDoc, setDoc;
+        let firebaseUser = null;
+
+        let userProfile = {
+            mode: 'guest',
+            username: 'Invitado',
+            avatarId: 'robot',
+            storageKey: null
+        };
+        let authFormMode = 'register';
+        let authReturnTarget = 'welcome';
+
+        window.setAuthMode = function(mode) {
+            authFormMode = ['profile', 'login', 'register'].includes(mode) ? mode : 'register';
+            const tabsBar = document.getElementById('auth-tabs-bar');
+            const registerTab = document.getElementById('auth-tab-register');
+            const loginTab = document.getElementById('auth-tab-login');
+            const profilePanel = document.getElementById('auth-panel-profile');
+            const registerPanel = document.getElementById('auth-panel-register');
+            const loginPanel = document.getElementById('auth-panel-login');
+            const screenTitle = document.getElementById('auth-screen-title');
+            const subtitle = document.getElementById('login-status-subtitle');
+
+            const activeTabClass = 'py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+            const inactiveTabClass = 'py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+
+            if (registerTab) registerTab.className = authFormMode === 'register' ? activeTabClass : inactiveTabClass;
+            if (loginTab) loginTab.className = authFormMode === 'login' ? activeTabClass : inactiveTabClass;
+
+            if (tabsBar) tabsBar.classList.toggle('hidden', authFormMode === 'profile');
+            profilePanel.classList.toggle('hidden', authFormMode !== 'profile');
+            registerPanel.classList.toggle('hidden', authFormMode !== 'register');
+            loginPanel.classList.toggle('hidden', authFormMode !== 'login');
+
+            if (authFormMode === 'profile') {
+                const isGuest = userProfile.mode !== 'username';
+                const guestNotice = document.getElementById('guest-profile-notice');
+                const customFields = document.getElementById('profile-customization-fields');
+
+                if (screenTitle) screenTitle.textContent = 'Mi Perfil';
+                if (subtitle) {
+                    subtitle.textContent = !isGuest ? `@${userProfile.username}` : 'Modo invitado (solo lectura)';
+                }
+                if (guestNotice) guestNotice.classList.toggle('hidden', !isGuest);
+                if (customFields) customFields.classList.toggle('hidden', isGuest);
+
+                updateProfileProgressBar();
+                const profInput = document.getElementById('profile-username-input');
+                if (profInput && !isGuest) {
+                    profInput.value = userProfile.username;
+                    setTimeout(() => profInput.focus(), 50);
+                }
+            } else if (authFormMode === 'register') {
+                if (screenTitle) screenTitle.textContent = 'Registrarse';
+                if (subtitle) subtitle.textContent = 'Crea tu cuenta';
+                setTimeout(() => document.getElementById('register-username-input')?.focus(), 50);
+            } else {
+                if (screenTitle) screenTitle.textContent = 'Iniciar sesión';
+                if (subtitle) subtitle.textContent = 'Entra con tu usuario';
+                setTimeout(() => document.getElementById('login-username-input')?.focus(), 50);
+            }
+        };
+
+        function updateProfileProgressBar() {
+            const totalAttempts = totalCorrect + totalWrong;
+            const accuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+            const barFill = document.getElementById('profile-progress-bar');
+            const accText = document.getElementById('profile-accuracy-text');
+            const statsSummary = document.getElementById('profile-stats-summary');
+            const levelBadge = document.getElementById('profile-level-badge');
+
+            if (barFill) barFill.style.width = `${accuracy}%`;
+            if (accText) accText.textContent = `${accuracy}%`;
+            if (statsSummary) statsSummary.textContent = `${totalCorrect} aciertos · ${totalWrong} fallos`;
+
+            if (levelBadge) {
+                if (totalAttempts === 0) levelBadge.textContent = 'Sin datos aún';
+                else if (accuracy >= 90) levelBadge.textContent = 'Nivel Maestro';
+                else if (accuracy >= 70) levelBadge.textContent = 'Buen ritmo';
+                else if (accuracy >= 45) levelBadge.textContent = 'En progreso';
+                else levelBadge.textContent = 'Empezando';
+            }
+        }
+
+        window.openAuthScreen = function(mode = 'register', returnTo = null) {
+            if (returnTo) authReturnTarget = returnTo;
+            else {
+                if (!document.getElementById('app-shell').classList.contains('hidden')) authReturnTarget = 'app';
+                else if (!document.getElementById('dashboard-screen').classList.contains('hidden')) authReturnTarget = 'dashboard';
+                else authReturnTarget = 'welcome';
+            }
+
+            const backLabel = document.getElementById('auth-back-label');
+            if (authReturnTarget === 'app' || authReturnTarget === 'dashboard' || authReturnTarget === 'grammar-intro') {
+                if (backLabel) backLabel.textContent = 'Volver';
+                mode = 'profile';
+            } else {
+                if (backLabel) backLabel.textContent = 'Volver';
+            }
+
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('grammar-intro-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            updateProfileUI();
+            setAuthMode(mode);
+        };
+
+        window.handleAuthBack = function() {
+            if (authReturnTarget === 'app') enterAppShell();
+            else if (authReturnTarget === 'grammar-intro') openGrammarIntro();
+            else if (authReturnTarget === 'dashboard') openDashboard();
+            else backToWelcome();
+        };
+
+        window.backToWelcome = function() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('grammar-intro-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        };
+
+        window.openDashboard = function() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('grammar-intro-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            updateDashboardHeader();
+        };
+
+        window.selectInterest = function(interest) {
+            if (interest === 'grammar') {
+                openGrammarIntro();
+            } else {
+                const names = { vocabulary: 'Vocabulario', writing: 'Escritura', reading: 'Lectura', listening: 'Comprensión Auditiva' };
+                showToast(`Próximamente sección de ${names[interest] || interest}`);
+            }
+        };
+
+        window.openGrammarIntro = function() {
+            authReturnTarget = 'dashboard';
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('grammar-intro-screen').classList.remove('hidden');
+        };
+
+        window.backToDashboard = function() {
+            openDashboard();
+        };
+
+        window.enterIrregularVerbsApp = function() {
+            document.getElementById('grammar-intro-screen').classList.add('hidden');
+            enterAppShell();
+        };
+
+        window.enterAppShell = function() {
+            authReturnTarget = 'app';
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('grammar-intro-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            updateProfileUI();
+            if (targetColumn !== 'guide' && !document.getElementById('study-view').classList.contains('hidden')) {
+                setTimeout(() => document.getElementById('answer-input')?.focus(), 50);
+            }
+        };
+
+        window.enterAsGuest = function() {
+            userProfile = {
+                mode: 'guest',
+                username: 'Invitado',
+                avatarId: userProfile.avatarId || 'robot',
+                storageKey: null
+            };
+            openDashboard();
+        };
+
+        async function initCloudServices() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                if (!firebaseConfig || !firebaseConfig.apiKey) return;
+                const [appSdk, authSdk, firestoreSdk] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+                const { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } = authSdk;
+                ({ doc, getDoc, setDoc } = firestoreSdk);
+                const app = appSdk.initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = firestoreSdk.getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => { firebaseUser = user; });
+            } catch (err) {
+                console.warn('Servicio de nube no disponible:', err);
+            }
+        }
+
+        function sanitizeUsernameKey(name) {
+            return name.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_').slice(0, 32);
+        }
+
+        function saveProfileToLocal() {
+            try {
+                localStorage.setItem('verbos_theme', currentTheme);
+                if (userProfile.storageKey) {
+                    const localData = {
+                        username: userProfile.username,
+                        avatarId: userProfile.avatarId,
+                        mode: userProfile.mode,
+                        totalCorrect,
+                        totalWrong,
+                        totalCrowns,
+                        theme: currentTheme,
+                        mistakes: Array.from(mistakeWeights.entries()),
+                        updatedAt: Date.now()
+                    };
+                    localStorage.setItem(`verbos_profile_${userProfile.storageKey}`, JSON.stringify(localData));
+                }
+            } catch (err) {}
+        }
+
+        function loadProfileFromLocal(storageKey) {
+            try {
+                const raw = localStorage.getItem(`verbos_profile_${storageKey}`);
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (typeof data.totalCorrect === 'number') totalCorrect = data.totalCorrect;
+                if (typeof data.totalWrong === 'number') totalWrong = data.totalWrong;
+                if (typeof data.totalCrowns === 'number') totalCrowns = data.totalCrowns;
+                if (data.avatarId) userProfile.avatarId = data.avatarId;
+                if (data.username && userProfile.mode === 'username') userProfile.username = data.username;
+                if (data.theme) setTheme(data.theme, true);
+                if (Array.isArray(data.mistakes)) {
+                    mistakeWeights.clear();
+                    data.mistakes.forEach(([k, v]) => mistakeWeights.set(k, v));
+                }
+                updateUIStats();
+                updateProfileUI();
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function saveProgressToCloud() {
+            saveProfileToLocal();
+            if (!db || !firebaseUser || !userProfile.storageKey) return;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'verb_profiles', userProfile.storageKey);
+                await setDoc(profileRef, {
+                    username: userProfile.username,
+                    avatarId: userProfile.avatarId,
+                    mode: userProfile.mode,
+                    totalCorrect,
+                    totalWrong,
+                    totalCrowns,
+                    theme: currentTheme,
+                    mistakes: JSON.stringify(Array.from(mistakeWeights.entries())),
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {}
+        }
+
+        async function loadProgressFromCloud() {
+            const loadedLocal = userProfile.storageKey ? loadProfileFromLocal(userProfile.storageKey) : false;
+            if (!db || !firebaseUser || !userProfile.storageKey) return loadedLocal;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'verb_profiles', userProfile.storageKey);
+                const snap = await getDoc(profileRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (typeof data.totalCorrect === 'number') totalCorrect = data.totalCorrect;
+                    if (typeof data.totalWrong === 'number') totalWrong = data.totalWrong;
+                    if (typeof data.totalCrowns === 'number') totalCrowns = data.totalCrowns;
+                    if (data.avatarId) userProfile.avatarId = data.avatarId;
+                    if (data.username && userProfile.mode === 'username') userProfile.username = data.username;
+                    if (data.theme) setTheme(data.theme, true);
+                    if (data.mistakes) {
+                        mistakeWeights.clear();
+                        const parsed = JSON.parse(data.mistakes);
+                        parsed.forEach(([k, v]) => mistakeWeights.set(k, v));
+                    }
+                    updateUIStats();
+                    updateProfileUI();
+                    saveProfileToLocal();
+                    return true;
+                }
+            } catch (err) {}
+            return loadedLocal;
+        }
+
+        function getAvatarSvg(avatarId) {
+            const found = AVATAR_PRESETS.find(a => a.id === avatarId) || AVATAR_PRESETS[0];
+            return found.svg;
+        }
+
+        function updateDashboardHeader() {
+            const dashAvatar = document.getElementById('dash-header-avatar');
+            const dashUsername = document.getElementById('dash-header-username');
+            const svg = getAvatarSvg(userProfile.avatarId);
+            if (dashAvatar) dashAvatar.innerHTML = svg;
+            if (dashUsername) dashUsername.textContent = userProfile.username;
+        }
+
+        function updateProfileUI() {
+            const headerAvatar = document.getElementById('header-avatar-container');
+            const headerUsername = document.getElementById('header-username');
+            const loginAvatar = document.getElementById('login-preview-avatar');
+            const syncStatus = document.getElementById('login-status-subtitle');
+            const loginInput = document.getElementById('login-username-input');
+            const profileInput = document.getElementById('profile-username-input');
+
+            const svg = getAvatarSvg(userProfile.avatarId);
+            if (headerAvatar) headerAvatar.innerHTML = svg;
+            if (loginAvatar) loginAvatar.innerHTML = svg;
+            if (headerUsername) headerUsername.textContent = userProfile.username;
+
+            updateDashboardHeader();
+
+            if (loginInput && userProfile.mode !== 'guest') loginInput.value = userProfile.username;
+            if (profileInput && userProfile.mode !== 'guest') profileInput.value = userProfile.username;
+
+            if (syncStatus) {
+                if (authFormMode === 'profile') {
+                    syncStatus.textContent = userProfile.mode === 'username' ? `@${userProfile.username}` : 'Modo invitado';
+                } else if (authFormMode === 'register') {
+                    syncStatus.textContent = 'Crea tu cuenta';
+                } else {
+                    syncStatus.textContent = 'Entra con tu usuario';
+                }
+            }
+
+            updateProfileProgressBar();
+            renderAvatarPicker();
+        }
+
+        function renderAvatarPicker() {
+            const grid = document.getElementById('profile-avatar-picker-grid');
+            if (!grid) return;
+            const isGuest = userProfile.mode !== 'username';
+            grid.innerHTML = AVATAR_PRESETS.map(avatar => {
+                const isSelected = avatar.id === userProfile.avatarId;
+                return `
+                    <button type="button" ${isGuest ? 'disabled' : `onclick="selectAvatar('${avatar.id}')"`} class="flex flex-col items-center gap-1.5 p-2 rounded-2xl border-2 transition-all ${isGuest ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'} ${isSelected ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/60 scale-[1.03] shadow-sm' : 'border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50'}">
+                        <div class="w-11 h-11 rounded-xl overflow-hidden shadow-sm">${avatar.svg}</div>
+                        <span class="text-[11px] font-bold ${isSelected ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-400'}">${avatar.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.selectAvatar = function(avatarId) {
+            if (userProfile.mode !== 'username') {
+                showToast('Los invitados no pueden cambiar su foto');
+                return;
+            }
+            userProfile.avatarId = avatarId;
+            updateProfileUI();
+            saveProgressToCloud();
+        };
+
+        window.handleRegisterSubmit = async function() {
+            const input = document.getElementById('register-username-input');
+            const rawName = (input?.value || '').trim();
+            if (!rawName) {
+                showToast('Escribe un nombre de usuario');
+                input?.focus();
+                return;
+            }
+            const key = sanitizeUsernameKey(rawName);
+            const storageKey = `user_${key}`;
+
+            if (db && firebaseUser) {
+                try {
+                    const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'verb_profiles', storageKey);
+                    const snap = await getDoc(profileRef);
+                    if (snap.exists()) {
+                        showToast('Ese usuario ya existe. Inicia sesión.');
+                        return;
+                    }
+                } catch (err) {}
+            }
+
+            userProfile = {
+                mode: 'username',
+                username: rawName,
+                avatarId: 'robot',
+                storageKey
+            };
+            await saveProgressToCloud();
+            openDashboard();
+            showToast(`¡Cuenta creada para ${userProfile.username}!`);
+        };
+
+        window.handleLoginSubmit = async function() {
+            const input = document.getElementById('login-username-input');
+            const rawName = (input?.value || '').trim();
+            if (!rawName) {
+                showToast('Escribe tu nombre de usuario');
+                input?.focus();
+                return;
+            }
+            const key = sanitizeUsernameKey(rawName);
+            userProfile = {
+                mode: 'username',
+                username: rawName,
+                avatarId: userProfile.avatarId || 'robot',
+                storageKey: `user_${key}`
+            };
+            const found = await loadProgressFromCloud();
+            if (!found) await saveProgressToCloud();
+            openDashboard();
+            showToast(`¡Bienvenido de nuevo, ${userProfile.username}!`);
+        };
+
+        window.handleProfileSave = async function() {
+            if (userProfile.mode !== 'username') {
+                showToast('Los invitados no pueden modificar su perfil');
+                openDashboard();
+                return;
+            }
+            const input = document.getElementById('profile-username-input');
+            const rawName = (input?.value || '').trim();
+            if (!rawName) {
+                showToast('Escribe un nombre de usuario válido');
+                input?.focus();
+                return;
+            }
+            const key = sanitizeUsernameKey(rawName);
+            userProfile.username = rawName;
+            userProfile.storageKey = `user_${key}`;
+            await saveProgressToCloud();
+            updateProfileUI();
+            openDashboard();
+            showToast(`Perfil actualizado: ${userProfile.username}`);
+        };
+
+        window.handleLogoutClick = function(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            closeSettingsMenu();
+            closeCrownsPopover();
+            logoutProfile();
+        };
+
+        window.logoutProfile = function() {
+            userProfile = {
+                mode: 'guest',
+                username: 'Invitado',
+                avatarId: 'robot',
+                storageKey: null
+            };
+            totalCorrect = 0;
+            totalWrong = 0;
+            totalCrowns = 0;
+            onlyFailedMode = false;
+            mistakeWeights.clear();
+
+            const loginInput = document.getElementById('login-username-input');
+            const registerInput = document.getElementById('register-username-input');
+            const profileInput = document.getElementById('profile-username-input');
+            if (loginInput) loginInput.value = '';
+            if (registerInput) registerInput.value = '';
+            if (profileInput) profileInput.value = '';
+
+            updateUIStats();
+            updateProfileUI();
+            backToWelcome();
+            showToast('Sesión cerrada');
+        };
+
+        const VERB_BANK = [
+            { v1: 'arise', v2: 'arose', v3: 'arisen', es: 'surgir / levantarse', h1: 'Empieza por a- y termina en -ise.', h2: 'Cambia la -i- por -o-.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'awake', v2: 'awoke', v3: 'awoken', es: 'despertar', h1: 'Empieza por a- seguido de wake.', h2: 'Cambia la -a- por -o-.', h3: 'Termina en -oken.' },
+            { v1: 'be', v2: 'was / were', v3: 'been', alt2: ['was', 'were'], es: 'ser / estar', h1: 'El verbo más básico de dos letras.', h2: 'Tiene dos formas: was o were.', h3: 'Se pronuncia /biːn/ y lleva doble e.' },
+            { v1: 'bear', v2: 'bore', v3: 'borne', es: 'soportar / dar a luz', h1: 'Se escribe igual que oso.', h2: 'Cambia -ear por -ore.', h3: 'Termina en -orne.' },
+            { v1: 'beat', v2: 'beat', v3: 'beaten', es: 'golpear / vencer', h1: 'Empieza por b- y significa vencer.', h2: 'Es idéntico a la forma base.', h3: 'Añade -en al infinitivo.' },
+            { v1: 'become', v2: 'became', v3: 'become', es: 'llegar a ser / convertirse', h1: 'Prefijo be- + come.', h2: 'Cambia la -o- por -a-.', h3: 'Vuelve a ser igual que V1.' },
+            { v1: 'begin', v2: 'began', v3: 'begun', es: 'empezar', h1: 'Sinónimo de start.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'bend', v2: 'bent', v3: 'bent', es: 'doblar / curvar', h1: 'Termina en -nd.', h2: 'Cambia la -d final por -t.', h3: 'Igual que en pasado simple (-t).' },
+            { v1: 'bet', v2: 'bet', v3: 'bet', es: 'apostar', h1: 'Verbo corto de tres letras.', h2: 'No cambia en ninguna columna.', h3: 'No cambia en ninguna columna.' },
+            { v1: 'bind', v2: 'bound', v3: 'bound', es: 'atar / encuadernar', h1: 'Rima con find.', h2: 'Cambia -ind por -ound.', h3: 'Igual que V2 (-ound).' },
+            { v1: 'bite', v2: 'bit', v3: 'bitten', es: 'morder', h1: 'Termina en -ite.', h2: 'Pierde la -e final.', h3: 'Dobla la -t y añade -en.' },
+            { v1: 'bleed', v2: 'bled', v3: 'bled', es: 'sangrar', h1: 'Lleva doble e.', h2: 'Pierde una -e.', h3: 'Igual que V2 (bled).' },
+            { v1: 'blow', v2: 'blew', v3: 'blown', es: 'soplar', h1: 'Termina en -ow.', h2: 'Cambia -ow por -ew.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'break', v2: 'broke', v3: 'broken', es: 'romper', h1: 'Empieza por br- y significa romper.', h2: 'Cambia -ea- por -o- y acaba en -e.', h3: 'Añade -n al pasado simple.' },
+            { v1: 'breed', v2: 'bred', v3: 'bred', es: 'criar / reproducirse', h1: 'Lleva doble e, como feed.', h2: 'Pierde una -e.', h3: 'Igual que V2 (bred).' },
+            { v1: 'bring', v2: 'brought', v3: 'brought', es: 'traer', h1: 'Empieza por br- y termina en -ing.', h2: 'Termina en -ought.', h3: 'Igual que V2 (-ought).' },
+            { v1: 'broadcast', v2: 'broadcast', v3: 'broadcast', es: 'retransmitir / emitir', h1: 'Broad + cast.', h2: 'En inglés británico es invariable.', h3: 'En inglés británico es invariable.' },
+            { v1: 'build', v2: 'built', v3: 'built', es: 'construir', h1: 'Lleva -ui- en el medio.', h2: 'Cambia la -d final por -t.', h3: 'Igual que V2 (built).' },
+            { v1: 'burn', v2: 'burnt', v3: 'burnt', es: 'quemar', h1: 'Empieza por b- y acaba en -rn.', h2: 'Forma británica terminada en -t.', h3: 'Forma británica terminada en -t.' },
+            { v1: 'burst', v2: 'burst', v3: 'burst', es: 'estallar / reventar', h1: 'Termina en -rst.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'buy', v2: 'bought', v3: 'bought', es: 'comprar', h1: 'Verbo de tres letras que empieza por b-.', h2: 'Termina en -ought.', h3: 'Igual que V2 (bought).' },
+            { v1: 'catch', v2: 'caught', v3: 'caught', es: 'atrapar / coger', h1: 'Termina en -tch.', h2: 'Se escribe con -aught.', h3: 'Igual que V2 (caught).' },
+            { v1: 'choose', v2: 'chose', v3: 'chosen', es: 'elegir', h1: 'Lleva doble o.', h2: 'Pierde una -o.', h3: 'Añade -n al pasado simple.' },
+            { v1: 'cling', v2: 'clung', v3: 'clung', es: 'aferrarse / pegarse', h1: 'Rima con sing.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (clung).' },
+            { v1: 'come', v2: 'came', v3: 'come', es: 'venir', h1: 'Opuesto a go.', h2: 'Cambia la -o- por -a-.', h3: 'Vuelve a ser igual que V1.' },
+            { v1: 'cost', v2: 'cost', v3: 'cost', es: 'costar', h1: 'Se parece mucho al español.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'creep', v2: 'crept', v3: 'crept', es: 'arrastrarse / gatear', h1: 'Lleva doble e y acaba en -p.', h2: 'Pierde una -e y añade -t.', h3: 'Igual que V2 (crept).' },
+            { v1: 'cut', v2: 'cut', v3: 'cut', es: 'cortar', h1: 'Tres letras, empieza por c-.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'deal', v2: 'dealt', v3: 'dealt', es: 'tratar / repartir', h1: 'Termina en -eal.', h2: 'Añade -t al final.', h3: 'Igual que V2 (dealt).' },
+            { v1: 'dig', v2: 'dug', v3: 'dug', es: 'cavar', h1: 'Tres letras, empieza por d-.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (dug).' },
+            { v1: 'dive', v2: 'dived', v3: 'dived', es: 'bucear / zambullirse', h1: 'Termina en -ive.', h2: 'En inglés británico es regular (-ed).', h3: 'En inglés británico es regular (-ed).' },
+            { v1: 'do', v2: 'did', v3: 'done', es: 'hacer', h1: 'Verbo auxiliar de dos letras.', h2: 'Tres letras: d-i-d.', h3: 'Termina en -one.' },
+            { v1: 'draw', v2: 'drew', v3: 'drawn', es: 'dibujar / sacar', h1: 'Termina en -aw.', h2: 'Cambia -aw por -ew.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'dream', v2: 'dreamt', v3: 'dreamt', es: 'soñar', h1: 'Empieza por dr- y acaba en -m.', h2: 'Forma británica terminada en -t.', h3: 'Forma británica terminada en -t.' },
+            { v1: 'drink', v2: 'drank', v3: 'drunk', es: 'beber', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'drive', v2: 'drove', v3: 'driven', es: 'conducir', h1: 'Termina en -ive.', h2: 'Cambia la -i- por -o-.', h3: 'Vuelve a la -i- corta y acaba en -en.' },
+            { v1: 'dwell', v2: 'dwelt', v3: 'dwelt', es: 'morar / habitar', h1: 'Empieza por dw- y lleva doble l.', h2: 'Pierde una -l y añade -t.', h3: 'Igual que V2 (dwelt).' },
+            { v1: 'eat', v2: 'ate', v3: 'eaten', es: 'comer', h1: 'Tres letras: e-a-t.', h2: 'Anagrama de eat (a-t-e).', h3: 'Añade -en al infinitivo.' },
+            { v1: 'fall', v2: 'fell', v3: 'fallen', es: 'caer', h1: 'Lleva doble l.', h2: 'Cambia la -a- por -e-.', h3: 'Añade -en al infinitivo.' },
+            { v1: 'feed', v2: 'fed', v3: 'fed', es: 'alimentar', h1: 'Lleva doble e.', h2: 'Pierde una -e.', h3: 'Igual que V2 (fed).' },
+            { v1: 'feel', v2: 'felt', v3: 'felt', es: 'sentir', h1: 'Lleva doble e y acaba en -l.', h2: 'Pierde una -e y añade -t.', h3: 'Igual que V2 (felt).' },
+            { v1: 'fight', v2: 'fought', v3: 'fought', es: 'luchar / pelear', h1: 'Termina en -ight.', h2: 'Cambia -ight por -ought.', h3: 'Igual que V2 (fought).' },
+            { v1: 'find', v2: 'found', v3: 'found', es: 'encontrar', h1: 'Termina en -ind.', h2: 'Cambia -ind por -ound.', h3: 'Igual que V2 (found).' },
+            { v1: 'flee', v2: 'fled', v3: 'fled', es: 'huir', h1: 'Empieza por fl- y lleva doble e.', h2: 'Pierde una -e y añade -d.', h3: 'Igual que V2 (fled).' },
+            { v1: 'fling', v2: 'flung', v3: 'flung', es: 'arrojar / lanzar', h1: 'Empieza por fl- y acaba en -ing.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (flung).' },
+            { v1: 'fly', v2: 'flew', v3: 'flown', es: 'volar', h1: 'Tres letras, acaba en -y.', h2: 'Termina en -ew.', h3: 'Termina en -own.' },
+            { v1: 'forbid', v2: 'forbade', v3: 'forbidden', es: 'prohibir', h1: 'Prefijo for- + bid.', h2: 'Añade una -e final.', h3: 'Dobla la -d y añade -en.' },
+            { v1: 'forecast', v2: 'forecast', v3: 'forecast', es: 'pronosticar / prever', h1: 'Fore + cast.', h2: 'Invariable en inglés británico.', h3: 'Invariable en inglés británico.' },
+            { v1: 'forget', v2: 'forgot', v3: 'forgotten', es: 'olvidar', h1: 'Prefijo for- + get.', h2: 'Cambia la -e- por -o-.', h3: 'Dobla la -t y añade -en.' },
+            { v1: 'forgive', v2: 'forgave', v3: 'forgiven', es: 'perdonar', h1: 'Prefijo for- + give.', h2: 'Cambia la -i- por -a-.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'freeze', v2: 'froze', v3: 'frozen', es: 'congelar', h1: 'Lleva doble e y una z.', h2: 'Cambia -ee- por -o-.', h3: 'Añade -n al pasado simple.' },
+            { v1: 'get', v2: 'got', v3: 'got', es: 'obtener / conseguir', h1: 'Tres letras: g-e-t.', h2: 'Cambia la -e- por -o-.', h3: 'En inglés británico es igual que V2 (got).' },
+            { v1: 'give', v2: 'gave', v3: 'given', es: 'dar', h1: 'Opuesto a take.', h2: 'Cambia la -i- por -a-.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'go', v2: 'went', v3: 'gone', es: 'ir', h1: 'Dos letras: g-o.', h2: 'Forma completamente distinta: went.', h3: 'Añade -ne al infinitivo.' },
+            { v1: 'grind', v2: 'ground', v3: 'ground', es: 'moler / triturar', h1: 'Empieza por gr- y acaba en -ind.', h2: 'Cambia -ind por -ound.', h3: 'Igual que V2 (ground).' },
+            { v1: 'grow', v2: 'grew', v3: 'grown', es: 'crecer / cultivar', h1: 'Termina en -ow.', h2: 'Cambia -ow por -ew.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'hang', v2: 'hung', v3: 'hung', es: 'colgar', h1: 'Termina en -ang.', h2: 'Cambia la -a- por -u-.', h3: 'Igual que V2 (hung).' },
+            { v1: 'have', v2: 'had', v3: 'had', es: 'tener / haber', h1: 'Empieza por h- y acaba en -ve.', h2: 'Tres letras: h-a-d.', h3: 'Igual que V2 (had).' },
+            { v1: 'hear', v2: 'heard', v3: 'heard', es: 'oír', h1: 'H + ear.', h2: 'Añade una -d al final.', h3: 'Igual que V2 (heard).' },
+            { v1: 'hide', v2: 'hid', v3: 'hidden', es: 'esconder', h1: 'Termina en -ide.', h2: 'Pierde la -e final.', h3: 'Dobla la -d y añade -en.' },
+            { v1: 'hit', v2: 'hit', v3: 'hit', es: 'golpear', h1: 'Tres letras: h-i-t.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'hold', v2: 'held', v3: 'held', es: 'sostener / agarrar', h1: 'Termina en -old.', h2: 'Cambia la -o- por -e-.', h3: 'Igual que V2 (held).' },
+            { v1: 'hurt', v2: 'hurt', v3: 'hurt', es: 'herir / doler', h1: 'Empieza por h- y acaba en -rt.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'keep', v2: 'kept', v3: 'kept', es: 'guardar / mantener', h1: 'Lleva doble e y acaba en -p.', h2: 'Pierde una -e y añade -t.', h3: 'Igual que V2 (kept).' },
+            { v1: 'kneel', v2: 'knelt', v3: 'knelt', es: 'arrodillarse', h1: 'Empieza por kn- muda y lleva doble e.', h2: 'Forma británica: pierde una -e y añade -t.', h3: 'Igual que V2 (knelt).' },
+            { v1: 'knit', v2: 'knit', v3: 'knit', es: 'tejer', h1: 'Empieza por kn- muda y acaba en -it.', h2: 'Invariable en inglés británico.', h3: 'Invariable en inglés británico.' },
+            { v1: 'know', v2: 'knew', v3: 'known', es: 'saber / conocer', h1: 'Empieza por kn- muda y acaba en -ow.', h2: 'Cambia -ow por -ew.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'lay', v2: 'laid', v3: 'laid', es: 'poner / colocar', h1: 'Tres letras: l-a-y.', h2: 'Cambia -y por -id.', h3: 'Igual que V2 (laid).' },
+            { v1: 'lead', v2: 'led', v3: 'led', es: 'guiar / liderar', h1: 'Termina en -ead.', h2: 'Pierde la -a- (led).', h3: 'Igual que V2 (led).' },
+            { v1: 'lean', v2: 'leant', v3: 'leant', es: 'apoyarse / inclinarse', h1: 'Termina en -ean.', h2: 'Forma británica terminada en -t.', h3: 'Forma británica terminada en -t.' },
+            { v1: 'leap', v2: 'leapt', v3: 'leapt', es: 'saltar / brincar', h1: 'Termina en -eap.', h2: 'Forma británica terminada en -t.', h3: 'Forma británica terminada en -t.' },
+            { v1: 'learn', v2: 'learnt', v3: 'learnt', es: 'aprender', h1: 'Empieza por l- y acaba en -rn.', h2: 'Forma británica terminada en -t.', h3: 'Forma británica terminada en -t.' },
+            { v1: 'leave', v2: 'left', v3: 'left', es: 'salir / dejar / irse', h1: 'Empieza por l- y acaba en -eave.', h2: 'Cuatro letras: l-e-f-t.', h3: 'Igual que V2 (left).' },
+            { v1: 'lend', v2: 'lent', v3: 'lent', es: 'prestar', h1: 'Termina en -nd.', h2: 'Cambia la -d final por -t.', h3: 'Igual que V2 (lent).' },
+            { v1: 'let', v2: 'let', v3: 'let', es: 'permitir / dejar', h1: 'Tres letras: l-e-t.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'lie', v2: 'lay', v3: 'lain', es: 'tumbarse / yacer', h1: 'Tres letras: l-i-e.', h2: 'Se escribe l-a-y.', h3: 'Termina en -ain.' },
+            { v1: 'light', v2: 'lit', v3: 'lit', es: 'encender / iluminar', h1: 'Termina en -ight.', h2: 'Forma corta de tres letras: lit.', h3: 'Igual que V2 (lit).' },
+            { v1: 'lose', v2: 'lost', v3: 'lost', es: 'perder', h1: 'Opuesto a win.', h2: 'Termina en -ost.', h3: 'Igual que V2 (lost).' },
+            { v1: 'make', v2: 'made', v3: 'made', es: 'hacer / fabricar', h1: 'Termina en -ake.', h2: 'Cambia la -k- por -d-.', h3: 'Igual que V2 (made).' },
+            { v1: 'mean', v2: 'meant', v3: 'meant', es: 'significar / querer decir', h1: 'Termina en -ean.', h2: 'Añade -t al final.', h3: 'Igual que V2 (meant).' },
+            { v1: 'meet', v2: 'met', v3: 'met', es: 'conocer / quedar', h1: 'Lleva doble e.', h2: 'Pierde una -e.', h3: 'Igual que V2 (met).' },
+            { v1: 'mow', v2: 'mowed', v3: 'mown', es: 'segar / cortar césped', h1: 'Tres letras: m-o-w.', h2: 'En pasado es regular (-ed).', h3: 'En participio británico termina en -n (mown).' },
+            { v1: 'overcome', v2: 'overcame', v3: 'overcome', es: 'superar / vencer', h1: 'Over + come.', h2: 'Over + came.', h3: 'Vuelve a ser igual que V1.' },
+            { v1: 'pay', v2: 'paid', v3: 'paid', es: 'pagar', h1: 'Tres letras: p-a-y.', h2: 'Cambia -y por -id.', h3: 'Igual que V2 (paid).' },
+            { v1: 'prove', v2: 'proved', v3: 'proved', es: 'demostrar / probar', h1: 'Termina en -ove.', h2: 'Regular en inglés británico (-ed).', h3: 'Regular en inglés británico (-ed).' },
+            { v1: 'put', v2: 'put', v3: 'put', es: 'poner', h1: 'Tres letras: p-u-t.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'quit', v2: 'quit', v3: 'quit', es: 'abandonar / dejar', h1: 'Empieza por qu- y acaba en -it.', h2: 'Invariable en inglés británico.', h3: 'Invariable en inglés británico.' },
+            { v1: 'read', v2: 'read', v3: 'read', es: 'leer', h1: 'Cuatro letras: r-e-a-d.', h2: 'Se escribe igual, se pronuncia /red/.', h3: 'Se escribe igual, se pronuncia /red/.' },
+            { v1: 'ride', v2: 'rode', v3: 'ridden', es: 'montar (bici / caballo)', h1: 'Termina en -ide.', h2: 'Cambia la -i- por -o-.', h3: 'Dobla la -d y añade -en.' },
+            { v1: 'ring', v2: 'rang', v3: 'rung', es: 'sonar / llamar', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'rise', v2: 'rose', v3: 'risen', es: 'subir / elevarse', h1: 'Termina en -ise.', h2: 'Cambia la -i- por -o-.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'run', v2: 'ran', v3: 'run', es: 'correr', h1: 'Tres letras: r-u-n.', h2: 'Cambia la -u- por -a-.', h3: 'Vuelve a ser igual que V1.' },
+            { v1: 'saw', v2: 'sawed', v3: 'sawn', es: 'serrar', h1: 'Se escribe igual que el pasado de see.', h2: 'En pasado es regular (-ed).', h3: 'En participio británico termina en -n (sawn).' },
+            { v1: 'say', v2: 'said', v3: 'said', es: 'decir', h1: 'Tres letras: s-a-y.', h2: 'Cambia -y por -id.', h3: 'Igual que V2 (said).' },
+            { v1: 'see', v2: 'saw', v3: 'seen', es: 'ver', h1: 'Lleva doble e.', h2: 'Tres letras: s-a-w.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'seek', v2: 'sought', v3: 'sought', es: 'buscar', h1: 'Lleva doble e y acaba en -k.', h2: 'Termina en -ought.', h3: 'Igual que V2 (sought).' },
+            { v1: 'sell', v2: 'sold', v3: 'sold', es: 'vender', h1: 'Opuesto a buy.', h2: 'Termina en -old.', h3: 'Igual que V2 (sold).' },
+            { v1: 'send', v2: 'sent', v3: 'sent', es: 'enviar', h1: 'Termina en -nd.', h2: 'Cambia la -d final por -t.', h3: 'Igual que V2 (sent).' },
+            { v1: 'set', v2: 'set', v3: 'set', es: 'colocar / fijar', h1: 'Tres letras: s-e-t.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'sew', v2: 'sewed', v3: 'sewn', es: 'coser', h1: 'Tres letras: s-e-w.', h2: 'En pasado es regular (-ed).', h3: 'En participio británico termina en -n (sewn).' },
+            { v1: 'shake', v2: 'shook', v3: 'shaken', es: 'agitar / sacudir', h1: 'Termina en -ake.', h2: 'Cambia -ake por -ook.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'shine', v2: 'shone', v3: 'shone', es: 'brillar', h1: 'Termina en -ine.', h2: 'Cambia la -i- por -o-.', h3: 'Igual que V2 (shone).' },
+            { v1: 'shoot', v2: 'shot', v3: 'shot', es: 'disparar / rodar', h1: 'Lleva doble o.', h2: 'Pierde una -o.', h3: 'Igual que V2 (shot).' },
+            { v1: 'show', v2: 'showed', v3: 'shown', es: 'mostrar / enseñar', h1: 'Termina en -ow.', h2: 'En pasado es regular (-ed).', h3: 'En participio británico termina en -n (shown).' },
+            { v1: 'shrink', v2: 'shrank', v3: 'shrunk', es: 'encoger', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'shut', v2: 'shut', v3: 'shut', es: 'cerrar', h1: 'Empieza por sh- y acaba en -ut.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'sing', v2: 'sang', v3: 'sung', es: 'cantar', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'sink', v2: 'sank', v3: 'sunk', es: 'hundirse', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'sit', v2: 'sat', v3: 'sat', es: 'sentarse', h1: 'Tres letras: s-i-t.', h2: 'Cambia la -i- por -a-.', h3: 'Igual que V2 (sat).' },
+            { v1: 'sleep', v2: 'slept', v3: 'slept', es: 'dormir', h1: 'Lleva doble e y acaba en -p.', h2: 'Pierde una -e y añade -t.', h3: 'Igual que V2 (slept).' },
+            { v1: 'slide', v2: 'slid', v3: 'slid', es: 'deslizarse', h1: 'Termina en -ide.', h2: 'Pierde la -e final.', h3: 'Igual que V2 (slid).' },
+            { v1: 'smell', v2: 'smelt', v3: 'smelt', es: 'oler', h1: 'Lleva doble l.', h2: 'Forma británica terminada en -t.', h3: 'Igual que V2 (smelt).' },
+            { v1: 'sow', v2: 'sowed', v3: 'sown', es: 'sembrar', h1: 'Tres letras: s-o-w.', h2: 'En pasado es regular (-ed).', h3: 'En participio británico termina en -n (sown).' },
+            { v1: 'speak', v2: 'spoke', v3: 'spoken', es: 'hablar', h1: 'Empieza por sp- y acaba en -eak.', h2: 'Cambia -ea- por -o- y acaba en -e.', h3: 'Añade -n al pasado simple.' },
+            { v1: 'spell', v2: 'spelt', v3: 'spelt', es: 'deletrear', h1: 'Lleva doble l.', h2: 'Forma británica terminada en -t.', h3: 'Igual que V2 (spelt).' },
+            { v1: 'spend', v2: 'spent', v3: 'spent', es: 'gastar / pasar tiempo', h1: 'Termina en -nd.', h2: 'Cambia la -d final por -t.', h3: 'Igual que V2 (spent).' },
+            { v1: 'spill', v2: 'spilt', v3: 'spilt', es: 'derramar', h1: 'Lleva doble l.', h2: 'Forma británica terminada en -t.', h3: 'Igual que V2 (spilt).' },
+            { v1: 'spin', v2: 'spun', v3: 'spun', es: 'girar / hilar', h1: 'Empieza por sp- y acaba en -in.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (spun).' },
+            { v1: 'spit', v2: 'spat', v3: 'spat', es: 'escupir', h1: 'Empieza por sp- y acaba en -it.', h2: 'En inglés británico es spat.', h3: 'Igual que V2 (spat).' },
+            { v1: 'split', v2: 'split', v3: 'split', es: 'dividir / partir', h1: 'Empieza por spl- y acaba en -it.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'spoil', v2: 'spoilt', v3: 'spoilt', es: 'estropear / mimar', h1: 'Lleva -oi- en el medio.', h2: 'Forma británica terminada en -t.', h3: 'Forma británica terminada en -t.' },
+            { v1: 'spread', v2: 'spread', v3: 'spread', es: 'extender / untar', h1: 'Termina en -ead.', h2: 'Invariable en las tres columnas.', h3: 'Invariable en las tres columnas.' },
+            { v1: 'spring', v2: 'sprang', v3: 'sprung', es: 'saltar / brotar', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'stand', v2: 'stood', v3: 'stood', es: 'estar de pie', h1: 'Empieza por st- y acaba en -and.', h2: 'Termina en -ood.', h3: 'Igual que V2 (stood).' },
+            { v1: 'steal', v2: 'stole', v3: 'stolen', es: 'robar', h1: 'Termina en -eal.', h2: 'Cambia -ea- por -o- y acaba en -e.', h3: 'Añade -n al pasado simple.' },
+            { v1: 'stick', v2: 'stuck', v3: 'stuck', es: 'pegar / clavar', h1: 'Termina en -ick.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (stuck).' },
+            { v1: 'sting', v2: 'stung', v3: 'stung', es: 'picar (insecto)', h1: 'Termina en -ing.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (stung).' },
+            { v1: 'stink', v2: 'stank', v3: 'stunk', es: 'apestar', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'strike', v2: 'struck', v3: 'struck', es: 'golpear / huelga', h1: 'Termina en -ike.', h2: 'Termina en -uck.', h3: 'Igual que V2 (struck).' },
+            { v1: 'swear', v2: 'swore', v3: 'sworn', es: 'jurar / decir palabrotas', h1: 'Termina en -ear.', h2: 'Cambia -ear por -ore.', h3: 'Termina en -orn.' },
+            { v1: 'sweep', v2: 'swept', v3: 'swept', es: 'barrer', h1: 'Lleva doble e y acaba en -p.', h2: 'Pierde una -e y añade -t.', h3: 'Igual que V2 (swept).' },
+            { v1: 'swell', v2: 'swelled', v3: 'swollen', es: 'hincharse', h1: 'Empieza por sw- y lleva doble l.', h2: 'En pasado es regular (-ed).', h3: 'En participio británico es swollen.' },
+            { v1: 'swim', v2: 'swam', v3: 'swum', es: 'nadar', h1: 'Patrón i - a - u.', h2: 'Cambia la -i- por -a-.', h3: 'Cambia la -i- por -u-.' },
+            { v1: 'swing', v2: 'swung', v3: 'swung', es: 'balancearse', h1: 'Termina en -ing.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (swung).' },
+            { v1: 'take', v2: 'took', v3: 'taken', es: 'tomar / coger', h1: 'Termina en -ake.', h2: 'Cambia -ake por -ook.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'teach', v2: 'taught', v3: 'taught', es: 'enseñar', h1: 'Termina en -each.', h2: 'Se escribe con -aught.', h3: 'Igual que V2 (taught).' },
+            { v1: 'tear', v2: 'tore', v3: 'torn', es: 'rasgar / romper', h1: 'Termina en -ear.', h2: 'Cambia -ear por -ore.', h3: 'Termina en -orn.' },
+            { v1: 'tell', v2: 'told', v3: 'told', es: 'contar / decir', h1: 'Lleva doble l.', h2: 'Termina en -old.', h3: 'Igual que V2 (told).' },
+            { v1: 'think', v2: 'thought', v3: 'thought', es: 'pensar', h1: 'Empieza por th- y acaba en -ink.', h2: 'Termina en -ought.', h3: 'Igual que V2 (thought).' },
+            { v1: 'throw', v2: 'threw', v3: 'thrown', es: 'lanzar / tirar', h1: 'Termina en -ow.', h2: 'Cambia -ow por -ew.', h3: 'Añade -n al infinitivo.' },
+            { v1: 'tread', v2: 'trod', v3: 'trodden', es: 'pisar', h1: 'Termina en -ead.', h2: 'Cambia -ea- por -o-.', h3: 'Dobla la -d y añade -en.' },
+            { v1: 'understand', v2: 'understood', v3: 'understood', es: 'entender', h1: 'Under + stand.', h2: 'Under + stood.', h3: 'Igual que V2 (understood).' },
+            { v1: 'wake', v2: 'woke', v3: 'woken', es: 'despertarse', h1: 'Termina en -ake.', h2: 'Cambia la -a- por -o-.', h3: 'Añade -n al pasado simple.' },
+            { v1: 'wear', v2: 'wore', v3: 'worn', es: 'llevar puesto', h1: 'Termina en -ear.', h2: 'Cambia -ear por -ore.', h3: 'Termina en -orn.' },
+            { v1: 'weep', v2: 'wept', v3: 'wept', es: 'llorar', h1: 'Lleva doble e y acaba en -p.', h2: 'Pierde una -e y añade -t.', h3: 'Igual que V2 (wept).' },
+            { v1: 'wet', v2: 'wet', v3: 'wet', es: 'mojar', h1: 'Tres letras: w-e-t.', h2: 'Invariable en inglés británico.', h3: 'Invariable en inglés británico.' },
+            { v1: 'win', v2: 'won', v3: 'won', es: 'ganar', h1: 'Tres letras: w-i-n.', h2: 'Cambia la -i- por -o-.', h3: 'Igual que V2 (won).' },
+            { v1: 'wind', v2: 'wound', v3: 'wound', es: 'enrollar', h1: 'Rima con find.', h2: 'Cambia -ind por -ound.', h3: 'Igual que V2 (wound).' },
+            { v1: 'wring', v2: 'wrung', v3: 'wrung', es: 'escurrir / retorcer', h1: 'Empieza por wr- muda y acaba en -ing.', h2: 'Cambia la -i- por -u-.', h3: 'Igual que V2 (wrung).' },
+            { v1: 'write', v2: 'wrote', v3: 'written', es: 'escribir', h1: 'Empieza por wr- muda y acaba en -ite.', h2: 'Cambia la -i- por -o-.', h3: 'Dobla la -t y añade -en.' }
+        ];
+
+        let targetColumn = 'V2';
+        let gameMode = 'continuous';
+        let currentTheme = 'light';
+        let totalCorrect = 0;
+        let totalWrong = 0;
+        let totalCrowns = 0;
+        let onlyFailedMode = false;
+        let currentVerb = null;
+        let currentPromptSource = 'V1';
+        let isAnswered = false;
+        let hintVisible = false;
+
+        const mistakeWeights = new Map();
+        let finiteQueue = [];
+        let finiteIndex = 0;
+        let sessionResults = [];
+
+        const studyView = document.getElementById('study-view');
+        const summaryView = document.getElementById('summary-view');
+        const guideView = document.getElementById('guide-view');
+        const practiceStatsBar = document.getElementById('practice-stats-bar');
+        const modeSelectorWrapper = document.getElementById('mode-selector-wrapper');
+
+        const flashcardEl = document.getElementById('flashcard');
+        const promptVerbEl = document.getElementById('prompt-verb');
+        const verbTranslationEl = document.getElementById('verb-translation');
+        const cardDirectionBadge = document.getElementById('card-direction-badge');
+        const inputLabelEl = document.getElementById('input-label');
+        const answerInput = document.getElementById('answer-input');
+        const hintBox = document.getElementById('hint-box');
+        const hintText = document.getElementById('hint-text');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackBanner = document.getElementById('feedback-banner');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDetail = document.getElementById('feedback-detail');
+        const actionBtn = document.getElementById('action-btn');
+        const actionBtnText = document.getElementById('action-btn-text');
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 2600);
+        }
+
+        window.setTheme = function(theme, silent = false) {
+            currentTheme = theme === 'dark' ? 'dark' : 'light';
+            const htmlEl = document.documentElement;
+            if (currentTheme === 'dark') htmlEl.classList.add('dark');
+            else htmlEl.classList.remove('dark');
+
+            try { localStorage.setItem('verbos_theme', currentTheme); } catch (err) {}
+
+            const lightBtn = document.getElementById('theme-btn-light');
+            const darkBtn = document.getElementById('theme-btn-dark');
+            if (lightBtn && darkBtn) {
+                if (currentTheme === 'light') {
+                    lightBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 bg-white text-slate-900 shadow-sm';
+                    darkBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                } else {
+                    lightBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                    darkBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 bg-slate-900 text-white shadow-sm';
+                }
+            }
+            if (!silent) saveProgressToCloud();
+        };
+
+        window.toggleSettingsMenu = function(event) {
+            if (event) event.stopPropagation();
+            closeCrownsPopover();
+            const dropdown = document.getElementById('settings-dropdown');
+            const btn = document.getElementById('settings-btn');
+            const isHidden = dropdown.classList.contains('hidden');
+            dropdown.classList.toggle('hidden', !isHidden);
+            btn?.setAttribute('aria-expanded', String(isHidden));
+        };
+
+        function closeSettingsMenu() {
+            const dropdown = document.getElementById('settings-dropdown');
+            const btn = document.getElementById('settings-btn');
+            if (dropdown && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+                btn?.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        window.toggleCrownsPopover = function(event) {
+            if (event) event.stopPropagation();
+            closeSettingsMenu();
+            const popover = document.getElementById('crowns-popover');
+            const btn = document.getElementById('crowns-btn');
+            const isHidden = popover.classList.contains('hidden');
+            popover.classList.toggle('hidden', !isHidden);
+            btn?.setAttribute('aria-expanded', String(isHidden));
+        };
+
+        function closeCrownsPopover() {
+            const popover = document.getElementById('crowns-popover');
+            const btn = document.getElementById('crowns-btn');
+            if (popover && !popover.classList.contains('hidden')) {
+                popover.classList.add('hidden');
+                btn?.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const settingsWrapper = document.getElementById('settings-menu-wrapper');
+            const crownsWrapper = document.getElementById('crowns-menu-wrapper');
+            if (settingsWrapper && !settingsWrapper.contains(e.target)) closeSettingsMenu();
+            if (crownsWrapper && !crownsWrapper.contains(e.target)) closeCrownsPopover();
+        });
+
+        function updateColumnSelectorUI() {
+            const cols = ['V1', 'V2', 'V3', 'guide'];
+            cols.forEach(c => {
+                const btn = document.getElementById(`col-btn-${c}`);
+                if (!btn) return;
+                const isGuide = c === 'guide';
+                const base = 'px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer' + (isGuide ? ' flex items-center gap-1' : '');
+                if (c === targetColumn) {
+                    btn.className = `${base} font-extrabold bg-indigo-600 text-white shadow-sm`;
+                } else {
+                    btn.className = `${base} font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70`;
+                }
+            });
+        }
+
+        window.switchTargetColumn = function(col) {
+            targetColumn = col;
+            updateColumnSelectorUI();
+
+            if (col === 'guide') {
+                practiceStatsBar.classList.add('hidden');
+                modeSelectorWrapper.classList.add('hidden');
+                studyView.classList.add('hidden');
+                summaryView.classList.add('hidden');
+                guideView.classList.remove('hidden');
+                return;
+            }
+
+            guideView.classList.add('hidden');
+            practiceStatsBar.classList.remove('hidden');
+            modeSelectorWrapper.classList.remove('hidden');
+
+            if (gameMode === 'continuous') {
+                summaryView.classList.add('hidden');
+                studyView.classList.remove('hidden');
+                updateModeIndicator();
+                pickAndRenderNextVerb();
+            } else {
+                startNewFiniteRound();
+            }
+        };
+
+        function capitalize(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getFailedVerbsList() {
+            const failed = [];
+            mistakeWeights.forEach((weight, key) => {
+                if (weight > 0 && key.startsWith(`${targetColumn}:`)) {
+                    const v1Name = key.split(':')[1];
+                    const verb = VERB_BANK.find(v => v.v1 === v1Name);
+                    if (verb) failed.push(verb);
+                }
+            });
+            return failed;
+        }
+
+        function updateUIStats() {
+            document.getElementById('score-correct').textContent = totalCorrect;
+            document.getElementById('score-wrong').textContent = totalWrong;
+            document.getElementById('score-crowns').textContent = totalCrowns;
+
+            const failedList = getFailedVerbsList();
+            document.getElementById('failed-badge-count').textContent = failedList.length;
+
+            const filterBtn = document.getElementById('failed-filter-btn');
+            const filterText = document.getElementById('failed-filter-text');
+            if (onlyFailedMode) {
+                filterBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white border border-rose-600 shadow-sm transition-all cursor-pointer';
+                filterText.textContent = 'Solo fallados (Activo)';
+            } else {
+                filterBtn.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100/80 dark:hover:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/70 transition-all cursor-pointer';
+                filterText.textContent = 'Repasar fallados';
+            }
+        }
+
+        window.toggleFailedFilter = function() {
+            const failedList = getFailedVerbsList();
+            if (!onlyFailedMode && failedList.length === 0) {
+                showToast(`No tienes verbos fallados pendientes en ${targetColumn}`);
+                return;
+            }
+            onlyFailedMode = !onlyFailedMode;
+            updateUIStats();
+            if (gameMode !== 'continuous') {
+                switchGameMode('continuous');
+            } else {
+                updateModeIndicator();
+                pickAndRenderNextVerb();
+            }
+        };
+
+        function updateModeIndicator() {
+            const indicator = document.getElementById('mode-indicator-text');
+            const barWrapper = document.getElementById('progress-bar-wrapper');
+            const barFill = document.getElementById('progress-bar-fill');
+
+            if (gameMode === 'continuous') {
+                barWrapper.classList.add('hidden');
+                const failedCount = getFailedVerbsList().length;
+                if (onlyFailedMode) indicator.textContent = `${targetColumn} · Repasando ${failedCount} fallados`;
+                else indicator.textContent = `${targetColumn} · Modo continuo`;
+            } else {
+                barWrapper.classList.remove('hidden');
+                const total = finiteQueue.length || 1;
+                const currentNum = Math.min(finiteIndex + 1, total);
+                const pct = Math.round((finiteIndex / total) * 100);
+                barFill.style.width = `${pct}%`;
+                const modeName = gameMode === 'batch10' ? 'Tanda de 10' : 'Todos del tirón';
+                indicator.textContent = `${targetColumn} · ${modeName} (${currentNum} / ${total})`;
+            }
+        }
+
+        function pickNextContinuousVerb() {
+            let pool = onlyFailedMode ? getFailedVerbsList() : VERB_BANK;
+            if (pool.length === 0) {
+                onlyFailedMode = false;
+                updateUIStats();
+                pool = VERB_BANK;
+            }
+
+            if (pool.length === 1) return pool[0];
+
+            const candidates = currentVerb ? pool.filter(v => v.v1 !== currentVerb.v1) : pool;
+            const weighted = [];
+            candidates.forEach(v => {
+                const w = (mistakeWeights.get(`${targetColumn}:${v.v1}`) || 0) + 1;
+                for (let i = 0; i < w; i++) weighted.push(v);
+            });
+            return weighted[Math.floor(Math.random() * weighted.length)];
+        }
+
+        function renderCard(verb) {
+            currentVerb = verb;
+            isAnswered = false;
+            hintVisible = false;
+
+            if (targetColumn === 'V1') {
+                currentPromptSource = Math.random() < 0.5 ? 'V2' : 'V3';
+                const shownForm = currentPromptSource === 'V2' ? verb.v2 : verb.v3;
+                promptVerbEl.textContent = capitalize(shownForm);
+                if (verb.v2 === verb.v3) cardDirectionBadge.textContent = 'Desde V2 / V3 · Pasado y Participio';
+                else if (currentPromptSource === 'V2') cardDirectionBadge.textContent = 'Desde V2 · Pasado Simple';
+                else cardDirectionBadge.textContent = 'Desde V3 · Participio';
+                inputLabelEl.textContent = 'Escribe la Forma Base (V1)';
+                answerInput.placeholder = 'Ej: go...';
+                hintText.textContent = verb.h1;
+            } else if (targetColumn === 'V2') {
+                currentPromptSource = 'V1';
+                promptVerbEl.textContent = capitalize(verb.v1);
+                cardDirectionBadge.textContent = 'Desde V1 · Forma Base';
+                inputLabelEl.textContent = 'Escribe el Pasado Simple (V2)';
+                answerInput.placeholder = 'Ej: went...';
+                hintText.textContent = verb.h2;
+            } else {
+                currentPromptSource = 'V1';
+                promptVerbEl.textContent = capitalize(verb.v1);
+                cardDirectionBadge.textContent = 'Desde V1 · Forma Base';
+                inputLabelEl.textContent = 'Escribe el Participio Pasado (V3)';
+                answerInput.placeholder = 'Ej: gone...';
+                hintText.textContent = verb.h3;
+            }
+
+            verbTranslationEl.textContent = capitalize(verb.es);
+            hintBox.classList.add('hidden');
+            feedbackArea.classList.add('hidden');
+
+            answerInput.value = '';
+            answerInput.disabled = false;
+            answerInput.className = 'w-full text-center text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 bg-slate-50/80 dark:bg-slate-800/80 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-4 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-800 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal';
+
+            actionBtnText.textContent = 'Comprobar';
+            actionBtn.className = 'w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl shadow-sm transition-all cursor-pointer text-base flex items-center justify-center gap-2';
+
+            flashcardEl.classList.remove('animate-pop');
+            void flashcardEl.offsetWidth;
+            flashcardEl.classList.add('animate-pop');
+
+            setTimeout(() => answerInput.focus(), 40);
+        }
+
+        function pickAndRenderNextVerb() {
+            if (gameMode === 'continuous') {
+                const next = pickNextContinuousVerb();
+                updateModeIndicator();
+                renderCard(next);
+            } else {
+                if (finiteIndex >= finiteQueue.length) {
+                    showFiniteSummary();
+                    return;
+                }
+                updateModeIndicator();
+                renderCard(finiteQueue[finiteIndex]);
+            }
+        }
+
+        window.startNewFiniteRound = function(customList = null) {
+            sessionResults = [];
+            finiteIndex = 0;
+
+            if (customList && customList.length > 0) finiteQueue = shuffleArray(customList);
+            else if (gameMode === 'batch10') finiteQueue = shuffleArray(VERB_BANK).slice(0, 10);
+            else finiteQueue = shuffleArray(VERB_BANK);
+
+            summaryView.classList.add('hidden');
+            studyView.classList.remove('hidden');
+            pickAndRenderNextVerb();
+        };
+
+        window.toggleHint = function() {
+            hintVisible = !hintVisible;
+            hintBox.classList.toggle('hidden', !hintVisible);
+            if (!isAnswered) answerInput.focus();
+        };
+
+        function normalizeAnswer(str) {
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function checkUserAnswer(userRaw, verb) {
+            const user = normalizeAnswer(userRaw);
+            if (!user) return false;
+
+            if (targetColumn === 'V1') return user === normalizeAnswer(verb.v1);
+            else if (targetColumn === 'V2') {
+                if (verb.alt2 && verb.alt2.some(a => normalizeAnswer(a) === user)) return true;
+                return user === normalizeAnswer(verb.v2);
+            } else return user === normalizeAnswer(verb.v3);
+        }
+
+        function getExpectedDisplay(verb) {
+            if (targetColumn === 'V1') return verb.v1;
+            if (targetColumn === 'V2') return verb.v2;
+            return verb.v3;
+        }
+
+        window.handleAction = function() {
+            if (!currentVerb) return;
+
+            if (isAnswered) {
+                if (gameMode !== 'continuous') finiteIndex++;
+                pickAndRenderNextVerb();
+                return;
+            }
+
+            const rawInput = answerInput.value;
+            if (!rawInput.trim()) {
+                flashcardEl.classList.remove('animate-shake');
+                void flashcardEl.offsetWidth;
+                flashcardEl.classList.add('animate-shake');
+                answerInput.focus();
+                return;
+            }
+
+            isAnswered = true;
+            answerInput.disabled = true;
+
+            const isCorrect = checkUserAnswer(rawInput, currentVerb);
+            const expectedText = getExpectedDisplay(currentVerb);
+            const mistakeKey = `${targetColumn}:${currentVerb.v1}`;
+
+            feedbackArea.classList.remove('hidden');
+
+            if (isCorrect) {
+                totalCorrect++;
+                const prevWeight = mistakeWeights.get(mistakeKey) || 0;
+                if (prevWeight > 0) mistakeWeights.set(mistakeKey, Math.max(0, prevWeight - 1));
+
+                answerInput.className = 'w-full text-center text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/50 border-2 border-emerald-500 rounded-2xl px-4 py-4 transition-all';
+                feedbackBanner.className = 'rounded-2xl p-4 border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-2.5';
+                feedbackIcon.className = 'w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0';
+                feedbackIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>`;
+                feedbackTitle.className = 'font-extrabold text-sm sm:text-base text-emerald-800 dark:text-emerald-300';
+                feedbackTitle.textContent = 'Correcto';
+                feedbackDetail.classList.add('hidden');
+            } else {
+                totalWrong++;
+                const prevWeight = mistakeWeights.get(mistakeKey) || 0;
+                mistakeWeights.set(mistakeKey, Math.min(5, prevWeight + 2));
+
+                flashcardEl.classList.remove('animate-shake');
+                void flashcardEl.offsetWidth;
+                flashcardEl.classList.add('animate-shake');
+
+                answerInput.className = 'w-full text-center text-xl sm:text-2xl font-bold text-rose-700 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/50 border-2 border-rose-500 rounded-2xl px-4 py-4 transition-all';
+                feedbackBanner.className = 'rounded-2xl p-4 border bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 flex items-center gap-3';
+                feedbackIcon.className = 'w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0';
+                feedbackIcon.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+                feedbackTitle.className = 'font-extrabold text-sm text-rose-800 dark:text-rose-300';
+                feedbackTitle.textContent = `Incorrecto · Forma ${targetColumn}: ${capitalize(expectedText)}`;
+                feedbackDetail.classList.remove('hidden');
+                feedbackDetail.className = 'text-xs font-medium text-rose-700/90 dark:text-rose-300/90 mt-0.5';
+                feedbackDetail.textContent = `Tabla completa: ${currentVerb.v1} – ${currentVerb.v2} – ${currentVerb.v3}`;
+            }
+
+            if (gameMode !== 'continuous') {
+                sessionResults.push({
+                    verb: currentVerb,
+                    userAnswer: rawInput.trim(),
+                    expected: expectedText,
+                    isCorrect
+                });
+            }
+
+            updateUIStats();
+            saveProgressToCloud();
+
+            actionBtnText.textContent = (gameMode !== 'continuous' && finiteIndex + 1 >= finiteQueue.length) ? 'Ver resumen' : 'Siguiente verbo';
+            actionBtn.className = 'w-full bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl shadow-sm transition-all cursor-pointer text-base flex items-center justify-center gap-2';
+        };
+
+        function showFiniteSummary() {
+            const barFill = document.getElementById('progress-bar-fill');
+            if (barFill) barFill.style.width = '100%';
+
+            studyView.classList.add('hidden');
+            summaryView.classList.remove('hidden');
+
+            const correctCount = sessionResults.filter(r => r.isCorrect).length;
+            const wrongCount = sessionResults.length - correctCount;
+            const accuracy = sessionResults.length > 0 ? Math.round((correctCount / sessionResults.length) * 100) : 0;
+
+            document.getElementById('summary-correct').textContent = correctCount;
+            document.getElementById('summary-wrong').textContent = wrongCount;
+            document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+
+            const isAllPerfect = gameMode === 'all' && sessionResults.length === VERB_BANK.length && wrongCount === 0;
+            const crownAlert = document.getElementById('crown-earned-alert');
+            if (isAllPerfect) {
+                totalCrowns++;
+                updateUIStats();
+                saveProgressToCloud();
+                crownAlert.classList.remove('hidden');
+            } else {
+                crownAlert.classList.add('hidden');
+            }
+
+            document.getElementById('summary-title').textContent = wrongCount === 0 ? '¡Puntuación perfecta!' : '¡Ronda completada!';
+            document.getElementById('summary-subtitle').textContent = `Columna ${targetColumn} · ${sessionResults.length} verbos practicados`;
+
+            const retryBtn = document.getElementById('summary-retry-btn');
+            retryBtn.classList.toggle('hidden', wrongCount === 0);
+
+            const nextBtn = document.getElementById('summary-next-btn');
+            nextBtn.textContent = gameMode === 'batch10' ? 'Nueva tanda de 10' : `Repetir todos (${VERB_BANK.length})`;
+
+            const breakdownEl = document.getElementById('summary-breakdown');
+            breakdownEl.innerHTML = sessionResults.map(item => `
+                <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ${item.isCorrect ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200/70 dark:border-emerald-800/60' : 'bg-rose-50/60 dark:bg-rose-950/30 border-rose-200/70 dark:border-rose-800/60'}">
+                    <div>
+                        <span class="font-extrabold text-slate-900 dark:text-white">${capitalize(item.verb.v1)}</span>
+                        <span class="text-slate-500 dark:text-slate-400"> (${item.verb.es})</span>
+                    </div>
+                    <div class="text-right font-bold">
+                        ${item.isCorrect ? `<span class="text-emerald-600 dark:text-emerald-400">${capitalize(item.expected)}</span>` : `<span class="line-through text-rose-500 mr-1.5">${item.userAnswer}</span><span class="text-emerald-600 dark:text-emerald-400">${capitalize(item.expected)}</span>`}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.retrySessionFailed = function() {
+            const failedVerbs = sessionResults.filter(r => !r.isCorrect).map(r => r.verb);
+            if (failedVerbs.length === 0) {
+                startNewFiniteRound();
+                return;
+            }
+            startNewFiniteRound(failedVerbs);
+        };
+
+        window.switchGameMode = function(newMode) {
+            if (targetColumn === 'guide') {
+                targetColumn = 'V2';
+                updateColumnSelectorUI();
+            }
+
+            if (gameMode === newMode && summaryView.classList.contains('hidden')) return;
+            gameMode = newMode;
+
+            const modes = ['continuous', 'batch10', 'all'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`mode-btn-${m}`);
+                if (m === newMode) {
+                    btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+                } else {
+                    btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+                }
+            });
+
+            if (gameMode === 'continuous') {
+                summaryView.classList.add('hidden');
+                studyView.classList.remove('hidden');
+                updateModeIndicator();
+                pickAndRenderNextVerb();
+            } else {
+                startNewFiniteRound();
+            }
+        };
+
+        window.resetCurrentMode = function() {
+            totalCorrect = 0;
+            totalWrong = 0;
+            onlyFailedMode = false;
+            mistakeWeights.clear();
+            updateUIStats();
+            saveProgressToCloud();
+
+            if (targetColumn === 'guide') {
+                showToast('Contadores reiniciados');
+                return;
+            }
+
+            if (gameMode === 'continuous') {
+                summaryView.classList.add('hidden');
+                studyView.classList.remove('hidden');
+                updateModeIndicator();
+                pickAndRenderNextVerb();
+            } else {
+                startNewFiniteRound();
+            }
+            showToast('Contadores reiniciados');
+        };
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeSettingsMenu();
+                closeCrownsPopover();
+            }
+            const loginOpen = !document.getElementById('login-screen').classList.contains('hidden');
+            const appOpen = !document.getElementById('app-shell').classList.contains('hidden');
+
+            if (event.key === 'Enter' && loginOpen && document.activeElement?.id === 'profile-username-input') {
+                event.preventDefault();
+                handleProfileSave();
+            } else if (event.key === 'Enter' && loginOpen && document.activeElement?.id === 'login-username-input') {
+                event.preventDefault();
+                handleLoginSubmit();
+            } else if (event.key === 'Enter' && loginOpen && document.activeElement?.id === 'register-username-input') {
+                event.preventDefault();
+                handleRegisterSubmit();
+            } else if (event.key === 'Enter' && appOpen && targetColumn !== 'guide' && !studyView.classList.contains('hidden')) {
+                event.preventDefault();
+                handleAction();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const totalVerbs = VERB_BANK.length;
+            const welcomeVerbCount = document.getElementById('welcome-verb-count');
+            if (welcomeVerbCount) welcomeVerbCount.textContent = `English Hub · ${totalVerbs} Verbos`;
+            const modeAllLabel = document.getElementById('mode-all-label');
+            if (modeAllLabel) modeAllLabel.textContent = `Todos del tirón (${totalVerbs})`;
+            const crownsPopoverLabel = document.getElementById('crowns-popover-mode-label');
+            if (crownsPopoverLabel) crownsPopoverLabel.textContent = `Todos del tirón (${totalVerbs})`;
+            const crownEarnedDesc = document.getElementById('crown-earned-desc');
+            if (crownEarnedDesc) crownEarnedDesc.textContent = `Has completado los ${totalVerbs} verbos del tirón sin ningún fallo.`;
+
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem('verbos_theme') || 'light'; } catch (err) {}
+            setTheme(savedTheme, true);
+            updateProfileUI();
+            updateModeIndicator();
+            updateUIStats();
+            pickAndRenderNextVerb();
+            initCloudServices();
+            if (location.hash === '#ejercicios-de-gramatica') {
+                openGrammarIntro();
+                document.getElementById('ejercicios-titulo').focus();
+            }
+        });
+    </script>
+</body>
+</html>
