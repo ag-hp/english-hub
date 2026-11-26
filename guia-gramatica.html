@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explicación de gramática · English Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./navigation.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  <header class="border-b border-slate-200 bg-white">
+    <nav aria-label="Guías de gramática" class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
+      <a class="back-button" href="./index.html#ejercicios-de-gramatica" aria-label="Volver a Gramática" title="Volver a Gramática">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg>
+      </a>
+      <span class="mr-auto font-bold text-slate-700">Guía de gramática</span>
+      <a id="present-link" class="rounded-lg px-3 py-1 text-sm font-semibold text-indigo-700 aria-[current=page]:bg-indigo-100 hover:underline" href="?tiempo=present" lang="en">Present</a>
+      <a id="past-link" class="rounded-lg px-3 py-1 text-sm font-semibold text-emerald-700 aria-[current=page]:bg-emerald-100 hover:underline" href="?tiempo=past" lang="en">Past</a>
+      <a id="future-link" class="rounded-lg px-3 py-1 text-sm font-semibold text-amber-800 aria-[current=page]:bg-amber-100 hover:underline" href="?tiempo=future" lang="en">Future</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-4xl space-y-6 px-4 pb-12 pt-6 sm:px-6">
+    <div class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 id="guide-title" class="text-2xl font-black tracking-tight sm:text-3xl">Cómo se usa el presente</h1>
+          <p class="mt-2 text-sm text-slate-600">Cuándo usar cada tiempo y cómo construir una afirmativa, una negativa y una pregunta.</p>
+        </div>
+        <a class="practice-link inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href="./ejercicios.html?tiempo=present">Ir a los ejercicios</a>
+      </div>
+      <nav id="guide-contents" aria-label="Tiempos de esta guía" class="mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-4"></nav>
+    </div>
+    <div id="guide-lessons" class="space-y-5"></div>
+    <a class="practice-link inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href="./ejercicios.html?tiempo=present">Ir a los ejercicios</a>
+  </main>
+
+  <script>
+    const groups = {
+      present: {
+        title: "presente",
+        accent: "bg-indigo-50 text-indigo-800 hover:bg-indigo-100",
+        button: "bg-indigo-700 hover:bg-indigo-800 focus-visible:outline-indigo-700",
+        lessons: [
+          {
+            aspect: "Simple",
+            use: "Para rutinas, hechos y estados. Con he, she o it, la afirmativa normalmente añade -s o -es al verbo.",
+            forms: [
+              ["Sujeto + verbo base (o verbo con -s/-es)", "She works from home on Mondays."],
+              ["Sujeto + do/does not + verbo base", "She doesn’t work from home on Mondays."],
+              ["Do/Does + sujeto + verbo base?", "Does she work from home on Mondays?"]
+            ],
+            note: "Después de does o doesn’t, usa la forma base (work). El verbo be usa am, is o are sin do. Por ejemplo, She is ready. / She isn’t ready. / Is she ready?"
+          },
+          {
+            aspect: "Continuous",
+            use: "Para acciones que están ocurriendo ahora o situaciones temporales alrededor del momento actual.",
+            forms: [
+              ["Sujeto + am/is/are + verbo en -ing", "She is working from home today."],
+              ["Sujeto + am/is/are not + verbo en -ing", "She isn’t working from home today."],
+              ["Am/Is/Are + sujeto + verbo en -ing?", "Is she working from home today?"]
+            ],
+            note: "Los verbos de estado, como know, believe y own, normalmente usan la forma simple aunque se refieran al presente."
+          },
+          {
+            aspect: "Perfect",
+            use: "Para experiencias sin fecha concreta, estados que continúan o acciones pasadas cuyo resultado importa ahora.",
+            forms: [
+              ["Sujeto + have/has + participio", "She has sent the report."],
+              ["Sujeto + have/has not + participio", "She hasn’t sent the report."],
+              ["Have/Has + sujeto + participio?", "Has she sent the report?"]
+            ],
+            note: "Usa Past Simple si mencionas un momento pasado ya terminado, como yesterday o last Friday."
+          },
+          {
+            aspect: "Perfect Continuous",
+            use: "Para destacar cuánto dura una actividad iniciada en el pasado que sigue ahora o acaba de terminar y tiene un efecto visible.",
+            forms: [
+              ["Sujeto + have/has been + verbo en -ing", "She has been studying for two hours."],
+              ["Sujeto + have/has not been + verbo en -ing", "She hasn’t been studying for long."],
+              ["Have/Has + sujeto + been + verbo en -ing?", "Has she been studying for two hours?"]
+            ],
+            note: "For introduce una duración (for two hours). Since introduce el punto de inicio (since nine o’clock)."
+          }
+        ]
+      },
+      past: {
+        title: "pasado",
+        accent: "bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
+        button: "bg-emerald-700 hover:bg-emerald-800 focus-visible:outline-emerald-700",
+        lessons: [
+          {
+            aspect: "Simple",
+            use: "Para hechos, acciones o hábitos que ocurrieron en un periodo pasado ya terminado.",
+            forms: [
+              ["Sujeto + verbo en pasado", "She went to the library yesterday."],
+              ["Sujeto + did not + verbo base", "She didn’t go to the library yesterday."],
+              ["Did + sujeto + verbo base?", "Did she go to the library yesterday?"]
+            ],
+            note: "El pasado puede acabar en -ed o ser irregular (go → went). Tras did o didn’t, usa go. Con be, usa was o were sin did. Por ejemplo, She was there. / She wasn’t there. / Was she there?"
+          },
+          {
+            aspect: "Continuous",
+            use: "Para contar qué estaba pasando en un momento del pasado. También puede dar el contexto de una acción puntual.",
+            forms: [
+              ["Sujeto + was/were + verbo en -ing", "She was cooking when I arrived."],
+              ["Sujeto + was/were not + verbo en -ing", "She wasn’t cooking when I arrived."],
+              ["Was/Were + sujeto + verbo en -ing?", "Was she cooking when you arrived?"]
+            ],
+            note: "En el ejemplo, was cooking era la acción en curso y arrived es la acción puntual."
+          },
+          {
+            aspect: "Perfect",
+            use: "Para indicar que una acción ya había terminado antes de otro momento del pasado.",
+            forms: [
+              ["Sujeto + had + participio", "She had left before I arrived."],
+              ["Sujeto + had not + participio", "She hadn’t left before I arrived."],
+              ["Had + sujeto + participio?", "Had she left before you arrived?"]
+            ],
+            note: "Had se usa con todos los sujetos. En este caso, left es el participio de leave."
+          },
+          {
+            aspect: "Perfect Continuous",
+            use: "Para explicar cuánto tiempo llevaba ocurriendo una actividad antes de otro momento del pasado. También puede explicar un resultado pasado.",
+            forms: [
+              ["Sujeto + had been + verbo en -ing", "She had been waiting for an hour when the bus came."],
+              ["Sujeto + had not been + verbo en -ing", "She hadn’t been waiting for long when the bus came."],
+              ["Had + sujeto + been + verbo en -ing?", "Had she been waiting long when the bus came?"]
+            ],
+            note: "La llegada del autobús es el punto de referencia en el pasado. For an hour indica cuánto duró la espera hasta entonces."
+          }
+        ]
+      },
+      future: {
+        title: "futuro",
+        accent: "bg-amber-50 text-amber-900 hover:bg-amber-100",
+        button: "bg-amber-800 hover:bg-amber-900 focus-visible:outline-amber-800",
+        lessons: [
+          {
+            aspect: "Simple",
+            use: "Para predicciones, promesas, ofrecimientos y decisiones tomadas en el momento de hablar.",
+            forms: [
+              ["Sujeto + will + verbo base", "I will call you tomorrow."],
+              ["Sujeto + will not + verbo base", "I won’t call you tomorrow."],
+              ["Will + sujeto + verbo base?", "Will you call me tomorrow?"]
+            ],
+            note: "Won’t es la contracción de will not. También puedes hablar del futuro con be going to para una intención previa o una predicción basada en lo que observas. Por ejemplo, I’m going to call her after lunch."
+          },
+          {
+            aspect: "Continuous",
+            use: "Para una acción que estará en curso a una hora o durante un periodo futuro.",
+            forms: [
+              ["Sujeto + will be + verbo en -ing", "She will be travelling at noon tomorrow."],
+              ["Sujeto + will not be + verbo en -ing", "She won’t be travelling at noon tomorrow."],
+              ["Will + sujeto + be + verbo en -ing?", "Will she be travelling at noon tomorrow?"]
+            ],
+            note: "At noon tomorrow señala un momento en el que la acción estará desarrollándose."
+          },
+          {
+            aspect: "Perfect",
+            use: "Para una acción que ya habrá terminado al llegar a un punto concreto del futuro.",
+            forms: [
+              ["Sujeto + will have + participio", "She will have finished the report by Friday."],
+              ["Sujeto + will not have + participio", "She won’t have finished the report by Friday."],
+              ["Will + sujeto + have + participio?", "Will she have finished the report by Friday?"]
+            ],
+            note: "By Friday indica que el plazo termina el viernes. Después de will, usa have con todos los sujetos."
+          },
+          {
+            aspect: "Perfect Continuous",
+            use: "Para indicar cuánto tiempo llevará ocurriendo una actividad cuando llegue un momento futuro.",
+            forms: [
+              ["Sujeto + will have been + verbo en -ing", "By July, she will have been working here for five years."],
+              ["Sujeto + will not have been + verbo en -ing", "By July, she won’t have been working here for five years yet."],
+              ["Will + sujeto + have been + verbo en -ing?", "Will she have been working here for five years by July?"]
+            ],
+            note: "By July fija el momento futuro. For five years mide la duración acumulada hasta ese momento."
+          }
+        ]
+      }
+    };
+
+    function node(tag, classes, content) {
+      const element = document.createElement(tag);
+      element.className = classes;
+      if (content) element.textContent = content;
+      return element;
+    }
+
+    const requested = new URLSearchParams(location.search).get("tiempo");
+    const key = Object.hasOwn(groups, requested) ? requested : "present";
+    const group = groups[key];
+    const englishName = key[0].toUpperCase() + key.slice(1);
+    const guideTitle = "Cómo se usa el " + group.title;
+    document.title = guideTitle + " · English Hub";
+    document.getElementById("guide-title").textContent = guideTitle;
+    document.getElementById(key + "-link").setAttribute("aria-current", "page");
+    document.querySelectorAll(".practice-link").forEach(link => {
+      link.href = "./ejercicios.html?tiempo=" + key;
+      link.classList.add(...group.button.split(" "));
+    });
+    const contents = document.getElementById("guide-contents");
+    const lessons = document.getElementById("guide-lessons");
+    const labels = ["Afirmativa", "Negativa", "Pregunta"];
+
+    for (const lesson of group.lessons) {
+      const id = lesson.aspect.toLowerCase().replaceAll(" ", "-");
+      const title = englishName + " " + lesson.aspect;
+      const jump = node("a", "rounded-lg px-3 py-1.5 text-sm font-bold " + group.accent, title);
+      jump.href = "#" + id;
+      jump.lang = "en";
+      contents.append(jump);
+
+      const card = node("section", "scroll-mt-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7");
+      card.id = id;
+      card.setAttribute("aria-labelledby", id + "-title");
+      const heading = node("h2", "text-xl font-extrabold tracking-tight", title);
+      heading.id = id + "-title";
+      heading.lang = "en";
+      const use = node("p", "mt-2 text-sm leading-relaxed text-slate-700", lesson.use);
+
+      const forms = node("dl", "mt-4 grid gap-3 sm:grid-cols-3");
+      lesson.forms.forEach(([structure, example], index) => {
+        const column = node("div", "rounded-xl border border-slate-200 bg-slate-50 p-3");
+        const label = node("dt", "text-sm font-extrabold", labels[index]);
+        const description = node("dd", "mt-1 space-y-2");
+        const formula = node("p", "text-xs leading-relaxed text-slate-600", structure);
+        const sentence = node("p", "text-sm font-semibold leading-relaxed text-slate-900", example);
+        sentence.lang = "en";
+        description.append(formula, sentence);
+        column.append(label, description);
+        forms.append(column);
+      });
+      card.append(heading, use, forms, node("p", "mt-4 text-sm leading-relaxed text-slate-600", lesson.note));
+      lessons.append(card);
+    }
+  </script>
+</body>
+</html>

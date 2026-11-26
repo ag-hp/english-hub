@@ -73,26 +73,16 @@
     </div>
   </header>
 
-  <!-- Recordatorio rápido de reglas de oro -->
   <main class="max-w-4xl mx-auto px-4 mt-6">
-    <section class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 shadow-sm">
-      <div class="flex items-start gap-3">
-        <span class="text-xl leading-none mt-0.5">🎯</span>
-        <div class="text-xs sm:text-sm text-amber-900 space-y-1">
-          <p class="font-bold">Chuleta rápida antes de empezar:</p>
-          <ul id="exercise-rules" class="list-disc list-inside space-y-0.5 text-amber-800">
-            <li><strong>Present Simple</strong> para rutinas y hechos. En preguntas y negativas, usa <em>do / does + infinitivo</em>.</li>
-            <li><strong>Present Continuous</strong> para acciones en curso o situaciones temporales. Usa <em>am / is / are + verbo en -ing</em>.</li>
-            <li><strong>Present Perfect</strong> para experiencias, estados o resultados relacionados con el presente. Usa <em>have / has + participio</em>.</li>
-            <li><strong>Present Perfect Continuous</strong> para destacar la duración o la actividad reciente. Usa <em>have / has been + verbo en -ing</em>.</li>
-          </ul>
-        </div>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="set-select" class="text-sm font-bold text-slate-700">Elegir tanda</label>
+        <select id="set-select" class="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"></select>
       </div>
-    </section>
-
-    <div class="mb-4 flex flex-wrap items-center gap-2">
-      <label for="set-select" class="text-sm font-bold text-slate-700">Elegir tanda</label>
-      <select id="set-select" class="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800"></select>
+      <a id="guide-link" class="guide-link" href="./guia-gramatica.html?tiempo=present">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5v14m0-14C9.2 4.5 5.8 4.2 3 5.3v14c3-1.1 6.4-.7 9 1.2m0-14c2.8-2 6.2-2.3 9-1.2v14c-3-1.1-6.4-.7-9 1.2"/></svg>
+        Ver explicación
+      </a>
     </div>
 
     <!-- Contenedor de los 10 diálogos -->
@@ -767,23 +757,13 @@
         title: "Pasado",
         sets: [...PAST_SETS, PAST_PERFECT_CONTINUOUS_SET],
         labels: ["Tiempos de pasado", "Tiempos de pasado", "Past Perfect Continuous"],
-        description: "Completa con <strong>Past Simple</strong>, <strong>Past Continuous</strong>, <strong>Past Perfect</strong> o <strong>Past Perfect Continuous</strong>.",
-        rules: `
-          <li><strong>Past Simple</strong> para acciones acabadas. En preguntas y negativas, usa <em>did / didn’t + infinitivo</em>.</li>
-          <li><strong>Past Continuous</strong> para una acción en curso en el pasado. Usa <em>was / were + verbo en -ing</em>.</li>
-          <li><strong>Past Perfect</strong> para una acción anterior a otro momento pasado. Usa <em>had + participio</em>.</li>
-          <li><strong>Past Perfect Continuous</strong> para destacar la duración antes de otro momento pasado. Usa <em>had been + verbo en -ing</em>.</li>`
+        description: "Completa con <strong>Past Simple</strong>, <strong>Past Continuous</strong>, <strong>Past Perfect</strong> o <strong>Past Perfect Continuous</strong>."
       },
       future: {
         title: "Futuro",
         sets: FUTURE_SETS,
         labels: ["Tiempos de futuro", "Tiempos de futuro"],
-        description: "Completa con <strong>Future Simple</strong>, <strong>Future Continuous</strong>, <strong>Future Perfect</strong> o <strong>Future Perfect Continuous</strong>.",
-        rules: `
-          <li><strong>Future Simple</strong> para predicciones, promesas y decisiones espontáneas. Usa <em>will + infinitivo</em>.</li>
-          <li><strong>Future Continuous</strong> para una acción en curso en un momento futuro. Usa <em>will be + verbo en -ing</em>.</li>
-          <li><strong>Future Perfect</strong> para una acción que habrá terminado antes de un momento futuro. Usa <em>will have + participio</em>.</li>
-          <li><strong>Future Perfect Continuous</strong> para destacar la duración acumulada hasta un momento futuro. Usa <em>will have been + verbo en -ing</em>.</li>`
+        description: "Completa con <strong>Future Simple</strong>, <strong>Future Continuous</strong>, <strong>Future Perfect</strong> o <strong>Future Perfect Continuous</strong>."
       }
     };
     const requestedGroup = new URLSearchParams(location.search).get("tiempo");
@@ -791,10 +771,10 @@
     const group = exerciseGroups[groupKey];
     const EXERCISE_SETS = group.sets;
     document.getElementById(`${groupKey}-link`).setAttribute("aria-current", "page");
+    document.getElementById("guide-link").href = `./guia-gramatica.html?tiempo=${groupKey}`;
     if (group.title) {
       document.getElementById("exercise-title").textContent = `Diálogos: Tiempos de ${group.title}`;
       document.getElementById("exercise-description").innerHTML = group.description;
-      document.getElementById("exercise-rules").innerHTML = group.rules;
     }
 
     let currentSetIndex = 0;

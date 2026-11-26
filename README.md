@@ -14,7 +14,7 @@ Web interactiva para practicar gramática inglesa. Reúne el centro de inglés c
 | Future | 20 diálogos de Future Simple, Future Continuous, Future Perfect y Future Perfect Continuous. |
 | Speaking | Búsqueda de palabras y frases cortas con transcripción AFI y grabaciones del diccionario cuando están disponibles. |
 
-Puedes elegir cualquier tanda de 10 diálogos. Cada ficha tiene autocorrección opcional, pistas, soluciones y marcador. En Present y Past, la tercera tanda se dedica al Perfect Continuous. Los apartados de Vocabulary, Writing, Reading y Listening del centro original están previstos para futuras versiones.
+Puedes elegir cualquier tanda de 10 diálogos. Cada ficha tiene autocorrección opcional, pistas, soluciones y marcador. En Present y Past, la tercera tanda se dedica al Perfect Continuous. Cada bloque tiene un botón **Ver explicación** que abre una guía separada con los usos, las estructuras y ejemplos de afirmativa, negativa y pregunta. Los apartados de Vocabulary, Writing, Reading y Listening del centro original están previstos para futuras versiones.
 
 ## Cómo usarla
 
