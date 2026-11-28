@@ -105,6 +105,18 @@
           <label for="writing-text" class="text-lg font-extrabold">Tu texto</label>
           <span id="writing-count" class="rounded-full bg-slate-100 px-3 py-1 text-sm font-bold tabular-nums dark:bg-slate-800">0 palabras</span>
         </div>
+        <div class="mt-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-3 py-2 dark:border-amber-900 dark:bg-amber-950/40 sm:px-4">
+          <div class="flex flex-wrap items-center justify-between gap-x-3">
+            <label for="writing-max" class="text-sm font-bold">Máximo de palabras</label>
+            <span id="writing-max-value" aria-hidden="true" class="text-sm font-extrabold tabular-nums text-amber-900 dark:text-amber-200"></span>
+          </div>
+          <input id="writing-max" type="range" min="0" max="1000" step="1" value="0" class="block h-11 w-full cursor-pointer accent-amber-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:accent-amber-400">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <span aria-hidden="true">0</span>
+            <button id="writing-max-reset" type="button" class="min-h-[44px] px-2 font-semibold text-amber-900 underline hover:text-amber-700 disabled:opacity-60 dark:text-amber-200">Restablecer el máximo del tema</button>
+            <span aria-hidden="true">1.000</span>
+          </div>
+        </div>
         <textarea id="writing-text" name="text" lang="en-GB" spellcheck="true" aria-describedby="writing-count writing-limit-message" placeholder="Write your answer here…" class="mt-3 w-full flex-1 resize-y rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-base leading-relaxed outline-none focus:border-amber-600 dark:border-slate-700 dark:bg-slate-800 sm:p-4"></textarea>
         <p id="writing-limit-message" class="mt-2 text-sm font-semibold text-rose-700 empty:hidden dark:text-rose-300"></p>
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -146,6 +158,6 @@
       <a class="font-semibold underline" href="https://www.cambridgeenglish.org/images/600975-teacher-guide-for-writing-b2-first-for-schools.pdf">Guía de evaluación</a>
     </footer>
   </main>
-  <script type="module" src="./writing.js?v=3"></script>
+  <script type="module" src="./writing.js?v=4"></script>
 </body>
 </html>

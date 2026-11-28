@@ -6,10 +6,13 @@ const level = byId('writing-level');
 const kind = byId('writing-kind');
 const topicPicker = byId('writing-topic');
 const editor = byId('writing-text');
+const wordLimit = byId('writing-max');
+const resetLimit = byId('writing-max-reset');
 const finish = byId('writing-finish');
 const status = byId('writing-status');
 const results = byId('writing-results');
 const drafts = new Map();
+const wordLimits = new Map();
 const formats = {
     email: 'Correo o nota',
     story: 'Historia',
@@ -45,14 +48,16 @@ function writeSession(key, value) {
     try {
         sessionStorage.setItem('english-hub-writing-' + key, value);
     } catch {
-        // Keep the draft in memory if session storage is unavailable.
+        // Keep the draft and word limit in memory if session storage is unavailable.
     }
 }
 
 function updateControls() {
     const words = countWords(editor.value);
-    const max = topic.format.max;
+    const max = wordLimit.valueAsNumber;
     const over = words > max;
+    byId('writing-max-value').textContent = max + ' palabras';
+    resetLimit.disabled = max === topic.format.max;
     byId('writing-count').textContent = words + ' / ' + max + ' palabras';
     byId('writing-count').classList.toggle('text-rose-700', over);
     byId('writing-count').classList.toggle('dark:text-rose-300', over);
@@ -78,6 +83,15 @@ function updateDraft() {
     updateControls();
 }
 
+function updateWordLimit() {
+    const max = wordLimit.valueAsNumber;
+    wordLimits.set(topic.id, max);
+    writeSession('max-' + topic.id, String(max));
+    const wasReviewed = !results.hidden || reviewing;
+    invalidateReview(wasReviewed ? 'Límite actualizado. Pulsa Terminado para volver a corregirlo.' : '');
+    updateControls();
+}
+
 function showTopic(id) {
     const next = writingTopics.find(item => item.id === id);
     if (!next || next === topic) return;
@@ -99,13 +113,14 @@ function showTopic(id) {
         return details;
     }));
     byId('topic-requirements').replaceChildren(...topic.requirements.map(([label]) => element('li', '', label)));
-    byId('topic-limit').textContent = 'De ' + format.min + ' a ' + format.max + ' palabras. Máximo de la práctica ' + format.max + '.';
+    byId('topic-limit').textContent = 'Extensión recomendada de ' + format.min + ' a ' + format.max + ' palabras.';
     byId('topic-reference').textContent = format.extra ? 'Práctica complementaria de descripción.' : (format.target ?? 'Rango de ' + writingLevels[format.level] + ' Writing.');
     byId('topic-tense').textContent = focus.label;
     byId('topic-tip').textContent = focus.tip;
     byId('topic-example').textContent = focus.example;
     byId('writing-hint').open = false;
     editor.value = drafts.get(topic.id) ?? readSession('draft-' + topic.id) ?? '';
+    wordLimit.value = wordLimits.get(topic.id) ?? readSession('max-' + topic.id) ?? format.max;
     invalidateReview();
     updateControls();
 }
@@ -256,7 +271,8 @@ byId('writing-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (finish.disabled) return;
     const text = editor.value;
-    const selectedTopic = topic;
+    const max = wordLimit.valueAsNumber;
+    const selectedTopic = { ...topic, format: { ...topic.format, min: Math.min(topic.format.min, max), max } };
     const request = ++reviewRun;
     reviewing = true;
     status.textContent = 'Revisando tu texto…';
@@ -281,5 +297,11 @@ level.addEventListener('change', () => updateTopics());
 kind.addEventListener('change', () => updateTopics());
 topicPicker.addEventListener('change', () => showTopic(topicPicker.value));
 editor.addEventListener('input', updateDraft);
+wordLimit.addEventListener('input', updateWordLimit);
+resetLimit.addEventListener('click', () => {
+    wordLimit.value = topic.format.max;
+    wordLimit.focus();
+    updateWordLimit();
+});
 for (const [code, label] of Object.entries(writingLevels)) level.add(new Option(label, code));
 updateTopics(readSession('selected'));
