@@ -297,6 +297,13 @@ level.addEventListener('change', () => updateTopics());
 kind.addEventListener('change', () => updateTopics());
 topicPicker.addEventListener('change', () => showTopic(topicPicker.value));
 editor.addEventListener('input', updateDraft);
+const wordLimitToggle = byId('writing-max-toggle');
+const wordLimitPanel = byId('writing-max-panel');
+wordLimitToggle.addEventListener('click', () => {
+    const open = wordLimitPanel.hidden;
+    wordLimitPanel.hidden = !open;
+    wordLimitToggle.setAttribute('aria-expanded', String(open));
+});
 wordLimit.addEventListener('input', updateWordLimit);
 resetLimit.addEventListener('click', () => {
     wordLimit.value = topic.format.max;
