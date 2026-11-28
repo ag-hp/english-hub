@@ -5,6 +5,7 @@
     const result = document.getElementById('pronunciation-result');
     const speech = window.speechSynthesis;
     const cache = new Map();
+    const generatedAudio = new Map();
     let activeSearch;
     let utterance;
     let phoneticEnginePromise;
@@ -37,9 +38,9 @@
 
     function ensureVoiceWorker() {
         if (voiceWorker) return voiceWorker;
-        const worker = new Worker(new URL('./speaking-voice.js', document.baseURI), { type: 'module' });
+        const worker = new Worker(new URL('./speaking-voice.js?v=2', document.baseURI), { type: 'module' });
         worker.addEventListener('message', ({ data }) => {
-            if (pendingVoice?.id !== data.id) return;
+            if (!pendingVoice || pendingVoice.id !== data.id) return;
             if (Number.isFinite(data.progress)) {
                 pendingVoice.onProgress(data.progress);
                 return;
@@ -60,6 +61,24 @@
         });
         voiceWorker = worker;
         return worker;
+    }
+
+    function deviceVoices(language) {
+        return (speech?.getVoices() ?? []).filter(voice => voice.lang.replace('_', '-').toLowerCase() === language.toLowerCase());
+    }
+
+    function naturalDeviceVoice(voices) {
+        const natural = voices.filter(voice => /natural|enhanced|premium|neural|siri|google/i.test(voice.name));
+        return natural.find(voice => voice.localService) ?? natural[0];
+    }
+
+    function prepareVoice() {
+        if (voiceWorker || ['en-US', 'en-GB'].every(language => naturalDeviceVoice(deviceVoices(language)))) return;
+        try {
+            ensureVoiceWorker().postMessage({ prepare: true });
+        } catch {
+            // Playback can still try the available device voice.
+        }
     }
 
     function generateVoice(id, text, language, speed, onProgress) {
@@ -149,9 +168,8 @@
             stopAudio();
             const request = playback;
             const language = accent.value;
-            const voices = (speech?.getVoices() ?? []).filter(voice =>
-                voice.lang.replace('_', '-').toLowerCase() === language.toLowerCase());
-            const enhanced = voices.find(voice => /natural|enhanced|premium|neural|siri|google/i.test(voice.name));
+            const voices = deviceVoices(language);
+            const enhanced = naturalDeviceVoice(voices);
             feedback.textContent = '';
 
             // Begin resuming audio during the click, before waiting for the voice model.
@@ -183,16 +201,24 @@
 
             async function playNaturalAudio() {
                 if (request !== playback) return;
-                feedback.textContent = 'Preparando la voz natural. La primera vez puede tardar…';
                 try {
                     await resumeAudio;
                     if (request !== playback) return;
-                    const { samples, sampleRate } = await generateVoice(request, text, language, rate, progress => {
-                        feedback.textContent = `Descargando la voz natural… ${Math.min(progress, 100)} %`;
-                    });
-                    if (request !== playback) return;
-                    const buffer = audioContext.createBuffer(1, samples.length, sampleRate);
-                    buffer.copyToChannel(samples, 0);
+                    const key = JSON.stringify([text, language, rate]);
+                    let buffer = generatedAudio.get(key);
+                    if (!buffer) {
+                        feedback.textContent = 'Preparando la voz natural…';
+                        const { samples, sampleRate } = await generateVoice(request, text, language, rate, progress => {
+                            feedback.textContent = progress < 100
+                                ? `Descargando la voz natural… ${progress} %`
+                                : 'Preparando la voz natural…';
+                        });
+                        if (request !== playback) return;
+                        buffer = audioContext.createBuffer(1, samples.length, sampleRate);
+                        buffer.copyToChannel(samples, 0);
+                        if (generatedAudio.size >= 16) generatedAudio.delete(generatedAudio.keys().next().value);
+                        generatedAudio.set(key, buffer);
+                    }
                     const source = audioContext.createBufferSource();
                     source.buffer = buffer;
                     source.connect(audioContext.destination);
@@ -225,7 +251,7 @@
             }
         }
 
-        for (const [caption, rate] of [['Escuchar', 1], ['Escuchar despacio', 0.78]]) {
+        for (const [caption, rate] of [['Escuchar', 1.12], ['Escuchar despacio', 0.78]]) {
             const button = element('button', 'rounded-lg bg-violet-100 px-3 py-2 text-sm font-bold text-violet-900 hover:bg-violet-200 dark:bg-violet-950 dark:text-violet-200', caption);
             button.type = 'button';
             button.addEventListener('click', () => playVoice(rate));
@@ -236,11 +262,7 @@
         return panel;
     }
 
-    function renderResult(text, parts, forPhrase) {
-        const title = element('h2', 'text-xl font-bold text-slate-900 dark:text-white', text);
-        title.lang = 'en';
-        result.append(title);
-
+    function renderDictionary(parts, forPhrase) {
         if (forPhrase) {
             result.append(element('p', 'text-sm text-slate-600 dark:text-slate-300', 'Transcripción de cada palabra por separado.'));
         }
@@ -284,7 +306,6 @@
             }
             result.append(row);
         }
-        result.append(voiceControls(text));
     }
 
     form.addEventListener('submit', async event => {
@@ -301,6 +322,10 @@
 
         const search = new AbortController();
         activeSearch = search;
+        prepareVoice();
+        const title = element('h2', 'text-xl font-bold text-slate-900 dark:text-white', text);
+        title.lang = 'en';
+        result.append(title, voiceControls(text));
         status.textContent = 'Buscando la pronunciación…';
 
         let failed = false;
@@ -315,7 +340,7 @@
         if (search.signal.aborted) return;
 
         status.textContent = failed ? 'No se pudo consultar todo el diccionario.' : '';
-        renderResult(text, parts, words.length > 1);
+        renderDictionary(parts, words.length > 1);
 
         const missing = parts.filter(part => !part.variants.some(variant => variant.ipa));
         if (missing.length) {
@@ -337,6 +362,7 @@
         }
     });
 
+    form.addEventListener('prepare-pronunciation', prepareVoice);
     form.addEventListener('stop-pronunciation', stopAudio);
     window.addEventListener('pagehide', stopAudio);
 })();

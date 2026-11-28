@@ -6,24 +6,33 @@ let model;
 let latestRequest;
 let queue = Promise.resolve();
 
+function loadModel() {
+    model ??= KokoroTTS.from_pretrained(modelId, {
+        dtype: 'q8',
+        device: 'wasm',
+        progress_callback: progress => {
+            if (progress.status === 'progress' && progress.file?.endsWith('.onnx')) {
+                self.postMessage({ id: latestRequest, progress: Math.floor(progress.progress) });
+            }
+        }
+    }).catch(error => {
+        model = null;
+        throw error;
+    });
+    return model;
+}
+
 self.addEventListener('message', ({ data: request }) => {
+    if (request.prepare) {
+        // Share the download and initialization with the first playback request.
+        loadModel().catch(() => {});
+        return;
+    }
     latestRequest = request.id;
     queue = queue.then(async () => {
         if (request.id !== latestRequest) return;
         try {
-            model ??= KokoroTTS.from_pretrained(modelId, {
-                dtype: 'q8',
-                device: 'wasm',
-                progress_callback: progress => {
-                    if (progress.status === 'progress' && progress.file?.endsWith('.onnx')) {
-                        self.postMessage({ id: latestRequest, progress: Math.floor(progress.progress) });
-                    }
-                }
-            }).catch(error => {
-                model = null;
-                throw error;
-            });
-            const engine = await model;
+            const engine = await loadModel();
             if (request.id !== latestRequest) return;
             const audio = await engine.generate(request.text, {
                 voice: voices[request.language],

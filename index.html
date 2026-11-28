@@ -642,7 +642,7 @@
         </main>
     </div>
 
-    <script src="./speaking.js?v=2" defer></script>
+    <script src="./speaking.js?v=3" defer></script>
     <script type="module">
         import { googleAuthConfig } from './google-auth-config.js';
         import { VERB_BANK } from './verb-bank.js';
@@ -837,6 +837,7 @@
             document.getElementById('welcome-screen').classList.add('hidden');
             document.getElementById('dashboard-screen').classList.add('hidden');
             document.getElementById('speaking-screen').classList.remove('hidden');
+            document.getElementById('pronunciation-form').dispatchEvent(new Event('prepare-pronunciation'));
             document.getElementById('speaking-title').focus({ preventScroll: true });
             window.scrollTo(0, 0);
             focusInputOnDesktop(document.getElementById('pronunciation-query'));
