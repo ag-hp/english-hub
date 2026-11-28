@@ -283,26 +283,24 @@
             for (const variant of variants) {
                 if (!variant.audio || usedAudio.has(variant.audio)) continue;
                 usedAudio.add(variant.audio);
+                const recording = element('div', 'space-y-1');
                 const player = element('audio', 'w-full max-w-sm');
                 player.controls = true;
-                player.preload = 'none';
-                player.src = variant.audio;
+                player.preload = 'metadata';
                 player.setAttribute('aria-label', `Grabación de ${word} ${variant.ipa}`.trim());
                 if (variant.ipa && ipa.length > 1) {
-                    row.append(element('p', 'text-sm text-slate-600 dark:text-slate-300', variant.ipa));
+                    recording.append(element('p', 'text-sm text-slate-600 dark:text-slate-300', variant.ipa));
                 }
-                const audioError = element('p', 'empty:hidden text-sm text-slate-600 dark:text-slate-300');
-                audioError.setAttribute('role', 'status');
-                player.addEventListener('error', () => {
-                    audioError.textContent = 'Esta grabación no se pudo cargar.';
-                });
+                player.addEventListener('error', () => recording.remove(), { once: true });
                 player.addEventListener('play', () => {
                     result.querySelectorAll('audio').forEach(other => {
                         if (other !== player) other.pause();
                     });
                     stopGeneratedAudio();
                 });
-                row.append(player, audioError);
+                recording.append(player);
+                row.append(recording);
+                player.src = variant.audio;
             }
             result.append(row);
         }
