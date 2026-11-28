@@ -156,12 +156,16 @@ async function proofreading(text) {
         const replacement = first && first.kind() === remove ? '' : raw;
         const time = /tense|participle|verb form|past participle|subject.verb agreement/i.test(explanation);
         const typeKey = type.toLowerCase();
-        if (Number.isInteger(start) && Number.isInteger(end)) {
+        const original = Number.isInteger(start) && Number.isInteger(end) ? text.slice(start, end) : null;
+        // An English first name in a greeting or signature can also be an acronym in Harper.
+        const capitalizedName = original && /^[A-Z][a-z]+$/.test(original) &&
+            replacement === original.toUpperCase() && /canonical spelling is all-caps/i.test(explanation);
+        if (original !== null && !capitalizedName) {
             const advice = /spelling|typography|punctuation|style|readability|word choice|capitalization|formatting/i.test(typeKey);
             const category = time ? 'Tiempos verbales' :
                 typeKey.includes('spelling') ? 'Ortografía' :
                     typeKey.includes('punctuation') ? 'Puntuación' : advice ? 'Estilo y claridad' : 'Lengua';
-            notes.push({ start, end, original: text.slice(start, end), replacement, explanation, category, advice, english: true });
+            notes.push({ start, end, original, replacement, explanation, category, advice, english: true });
         }
         span.free?.();
         suggestions.forEach(suggestion => suggestion.free?.());
