@@ -8,7 +8,7 @@ Web interactiva para practicar gramática inglesa. Reúne el centro de inglés c
 
 | Sección | Contenido |
 | --- | --- |
-| Verbos irregulares | Flashcards para practicar la forma base (V1), el pasado simple (V2) y el participio (V3), con guía de uso. |
+| Verbos irregulares | Flashcards para practicar la forma base (V1), el pasado simple (V2) y el participio (V3), con una tabla de consulta de tres columnas y una guía de uso. |
 | Present | 30 diálogos de Present Simple, Present Continuous, Present Perfect y Present Perfect Continuous. |
 | Past | 30 diálogos de Past Simple, Past Continuous, Past Perfect y Past Perfect Continuous. |
 | Future | 20 diálogos de Future Simple, Future Continuous, Future Perfect y Future Perfect Continuous. |
@@ -18,7 +18,7 @@ Puedes elegir cualquier tanda de 10 diálogos. Cada ficha tiene autocorrección 
 
 ## Cómo usarla
 
-Entra como invitado o utiliza un perfil local. En el panel, selecciona **Grammar** y abre **Verbos irregulares** o elige **Present**, **Past** o **Future** en **Ejercicios de gramática**. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar una grabación del diccionario o usar una voz sintetizada a velocidad normal o lenta, con acento estadounidense o británico. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
+Entra como invitado o utiliza un perfil local. En **Grammar**, el bloque **Explicaciones** abre las guías de los tiempos y la tabla de verbos irregulares. En **Ejercicios de gramática** puedes practicar Present, Past y Future o abrir las flashcards de verbos irregulares. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar grabaciones del diccionario o una voz natural a velocidad normal o lenta, con acento estadounidense o británico. Si el dispositivo carece de una voz de alta calidad, Speaking descarga Kokoro y genera el audio en el navegador. La primera reproducción puede tardar mientras se descarga la voz. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
 
 ## Ejecutar en local
 

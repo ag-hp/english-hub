@@ -7,25 +7,72 @@
     const cache = new Map();
     let activeSearch;
     let utterance;
-    let enginePromise;
+    let phoneticEnginePromise;
+    let voiceWorker;
+    let pendingVoice;
     let audioContext;
     let playingSource;
     let playback = 0;
 
-    function loadEngine() {
-        enginePromise ??= import('https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/dist/browser.js')
-            .then(async sdk => ({
-                engine: await sdk.createEspeak({
-                    cdn: 'jsdelivr',
-                    wasmUrl: 'https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/wasm/espeak-ng.wasm'
-                }),
-                toFloat32: sdk.toFloat32
+    function loadPhoneticEngine() {
+        phoneticEnginePromise ??= import('https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/dist/browser.js')
+            .then(sdk => sdk.createEspeak({
+                cdn: 'jsdelivr',
+                wasmUrl: 'https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/wasm/espeak-ng.wasm'
             }))
             .catch(error => {
-                enginePromise = null;
+                phoneticEnginePromise = null;
                 throw error;
             });
-        return enginePromise;
+        return phoneticEnginePromise;
+    }
+
+    function rejectVoice(error) {
+        if (!pendingVoice) return;
+        const request = pendingVoice;
+        pendingVoice = null;
+        clearTimeout(request.timeout);
+        request.reject(error);
+    }
+
+    function ensureVoiceWorker() {
+        if (voiceWorker) return voiceWorker;
+        const worker = new Worker(new URL('./speaking-voice.js', document.baseURI), { type: 'module' });
+        worker.addEventListener('message', ({ data }) => {
+            if (pendingVoice?.id !== data.id) return;
+            if (Number.isFinite(data.progress)) {
+                pendingVoice.onProgress(data.progress);
+                return;
+            }
+            if (data.failed) {
+                rejectVoice(new Error('La voz natural no está disponible.'));
+                return;
+            }
+            const request = pendingVoice;
+            pendingVoice = null;
+            clearTimeout(request.timeout);
+            request.resolve(data);
+        });
+        worker.addEventListener('error', () => {
+            worker.terminate();
+            voiceWorker = null;
+            rejectVoice(new Error('No se pudo cargar la voz natural.'));
+        });
+        voiceWorker = worker;
+        return worker;
+    }
+
+    function generateVoice(id, text, language, speed, onProgress) {
+        const worker = ensureVoiceWorker();
+        return new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => {
+                worker.terminate();
+                voiceWorker = null;
+                rejectVoice(new Error('La descarga de la voz tardó demasiado.'));
+            }, 75000);
+            pendingVoice = { id, resolve, reject, timeout, onProgress };
+            worker.postMessage({ id, text, language, speed });
+        });
     }
 
     function element(tag, classes, content) {
@@ -73,18 +120,23 @@
         return variants;
     }
 
-    function stopAudio() {
+    function stopGeneratedAudio() {
         playback++;
+        rejectVoice(new DOMException('Reproducción cancelada', 'AbortError'));
         playingSource?.stop();
         playingSource = null;
-        result.querySelectorAll('audio').forEach(player => player.pause());
         speech?.cancel();
         utterance = null;
     }
 
+    function stopAudio() {
+        stopGeneratedAudio();
+        result.querySelectorAll('audio').forEach(player => player.pause());
+    }
+
     function voiceControls(text) {
         const panel = element('div', 'space-y-2');
-        panel.append(element('p', 'text-xs font-bold text-slate-600 dark:text-slate-300', 'Voz sintetizada'));
+        panel.append(element('p', 'text-xs font-bold text-slate-600 dark:text-slate-300', 'Voz natural'));
         const controls = element('div', 'flex flex-wrap items-center gap-2');
         const accent = element('select', 'rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white');
         accent.setAttribute('aria-label', 'Acento de la voz');
@@ -97,54 +149,83 @@
             stopAudio();
             const request = playback;
             const language = accent.value;
-            const voice = speech?.getVoices().find(item => item.lang.toLowerCase() === language.toLowerCase());
+            const voices = (speech?.getVoices() ?? []).filter(voice =>
+                voice.lang.replace('_', '-').toLowerCase() === language.toLowerCase());
+            const enhanced = voices.find(voice => /natural|enhanced|premium|neural|siri|google/i.test(voice.name));
             feedback.textContent = '';
 
-            async function playGeneratedAudio() {
+            // Begin resuming audio during the click, before waiting for the voice model.
+            const resumeAudio = (async () => {
+                audioContext ??= new AudioContext();
+                await audioContext.resume();
+            })();
+            resumeAudio.catch(() => {});
+
+            function playDeviceVoice(voice, onError, fallback = false) {
+                const current = new SpeechSynthesisUtterance(text);
+                current.voice = voice;
+                current.lang = language;
+                current.rate = rate;
+                current.onstart = () => {
+                    if (request === playback) feedback.textContent = fallback
+                        ? 'Reproduciendo con la voz del dispositivo.'
+                        : 'Reproduciendo voz natural.';
+                };
+                current.onend = () => {
+                    if (request === playback) feedback.textContent = 'Audio listo para repetir.';
+                };
+                current.onerror = event => {
+                    if (utterance === current && !['canceled', 'interrupted'].includes(event.error)) onError();
+                };
+                utterance = current;
+                speech.speak(current);
+            }
+
+            async function playNaturalAudio() {
                 if (request !== playback) return;
-                feedback.textContent = 'Preparando el audio…';
+                feedback.textContent = 'Preparando la voz natural. La primera vez puede tardar…';
                 try {
-                    audioContext ??= new AudioContext();
-                    const [, { engine, toFloat32 }] = await Promise.all([audioContext.resume(), loadEngine()]);
+                    await resumeAudio;
                     if (request !== playback) return;
-                    const { samples, sampleRate } = engine.synthesize(text, {
-                        voice: language.toLowerCase(),
-                        rate: Math.round(175 * rate)
+                    const { samples, sampleRate } = await generateVoice(request, text, language, rate, progress => {
+                        feedback.textContent = `Descargando la voz natural… ${Math.min(progress, 100)} %`;
                     });
+                    if (request !== playback) return;
                     const buffer = audioContext.createBuffer(1, samples.length, sampleRate);
-                    buffer.copyToChannel(toFloat32(samples), 0);
+                    buffer.copyToChannel(samples, 0);
                     const source = audioContext.createBufferSource();
                     source.buffer = buffer;
                     source.connect(audioContext.destination);
                     playingSource = source;
                     source.onended = () => {
-                        if (playingSource === source) playingSource = null;
+                        if (playingSource !== source) return;
+                        playingSource = null;
+                        feedback.textContent = 'Audio listo para repetir.';
                     };
                     source.start();
-                    feedback.textContent = '';
+                    feedback.textContent = 'Reproduciendo voz natural.';
                 } catch {
-                    if (request === playback) feedback.textContent = 'No se pudo reproducir la voz en este dispositivo.';
+                    if (request !== playback) return;
+                    const fallback = voices.find(voice => voice !== enhanced);
+                    const showError = () => {
+                        feedback.textContent = 'No se pudo cargar la voz. Vuelve a intentarlo o usa la grabación si está disponible.';
+                    };
+                    if (fallback && typeof SpeechSynthesisUtterance === 'function') {
+                        playDeviceVoice(fallback, showError, true);
+                    } else {
+                        showError();
+                    }
                 }
             }
 
-            if (!voice || typeof SpeechSynthesisUtterance !== 'function') {
-                await playGeneratedAudio();
-                return;
+            if (enhanced && typeof SpeechSynthesisUtterance === 'function') {
+                playDeviceVoice(enhanced, playNaturalAudio);
+            } else {
+                await playNaturalAudio();
             }
-            const current = new SpeechSynthesisUtterance(text);
-            current.voice = voice;
-            current.lang = language;
-            current.rate = rate;
-            current.onerror = event => {
-                if (utterance === current && !['canceled', 'interrupted'].includes(event.error)) {
-                    playGeneratedAudio();
-                }
-            };
-            utterance = current;
-            speech.speak(current);
         }
 
-        for (const [caption, rate] of [['Escuchar', 1], ['Escuchar despacio', 0.7]]) {
+        for (const [caption, rate] of [['Escuchar', 1], ['Escuchar despacio', 0.78]]) {
             const button = element('button', 'rounded-lg bg-violet-100 px-3 py-2 text-sm font-bold text-violet-900 hover:bg-violet-200 dark:bg-violet-950 dark:text-violet-200', caption);
             button.type = 'button';
             button.addEventListener('click', () => playVoice(rate));
@@ -197,10 +278,7 @@
                     result.querySelectorAll('audio').forEach(other => {
                         if (other !== player) other.pause();
                     });
-                    playback++;
-                    playingSource?.stop();
-                    playingSource = null;
-                    speech?.cancel();
+                    stopGeneratedAudio();
                 });
                 row.append(player, audioError);
             }
@@ -242,7 +320,7 @@
         const missing = parts.filter(part => !part.variants.some(variant => variant.ipa));
         if (missing.length) {
             try {
-                const { engine } = await loadEngine();
+                const engine = await loadPhoneticEngine();
                 if (search.signal.aborted) return;
                 for (const part of missing) {
                     const ipa = engine.phonemes(part.word, { voice: 'en-us' }).trim();
