@@ -2,7 +2,7 @@
 
 Web interactiva para practicar gramática inglesa. Reúne el centro de inglés con flashcards de verbos irregulares y la ficha de diálogos en presente, creados originalmente en Gemini Canvas. La sección **Ejercicios de gramática** cubre los 12 tiempos verbales habituales del inglés con diálogos en Present, Past y Future. La sección **Speaking** permite consultar y escuchar la pronunciación en inglés.
 
-**[Abrir English Hub](https://ag-hp.github.io/canva-web-ingles/)**
+**[Abrir English Hub](https://ag-hp.github.io/english-hub/)**
 
 ## Qué puedes practicar
 
