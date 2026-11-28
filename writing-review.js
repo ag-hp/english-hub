@@ -154,7 +154,7 @@ const linkers = /\b(?:because|however|although|therefore|for example|first|final
 const englishWords = new Set('the a an this these that i you he she we they it to in at on for with from but because is are was were have has had can will should would what when how which where my your their his her our its of and or then not as by after before about do did so very more there some who if'.split(' '));
 
 export function assessWriting(text, topic, additionalIssues = []) {
-    const { min, max, level, group, formal } = topic.format;
+    const { min, max, level, group, formal, part } = topic.format;
     const words = countWords(text);
     const lengthRatio = Math.min(1, words / min);
     const checklist = topic.requirements.map(([label, cue]) => ({ label, found: cue.test(text) }));
@@ -173,7 +173,7 @@ export function assessWriting(text, topic, additionalIssues = []) {
     const contentTip = words < min
         ? 'Desarrolla más la respuesta. Te faltan ' + (min - words) + ' palabras para el mínimo recomendado.'
         : covered < checklist.length ? 'Comprueba que has desarrollado todos los puntos del enunciado.'
-            : 'Aparecen indicios de los tres puntos. Comprueba que cada uno queda explicado con un detalle concreto.';
+            : 'Aparecen indicios de todos los puntos. Comprueba que cada uno queda explicado con un detalle concreto.';
 
     let formatScore = 5;
     let formatTip;
@@ -187,15 +187,20 @@ export function assessWriting(text, topic, additionalIssues = []) {
         formatTip = !greeting || !closing ? 'Comprueba el saludo y la despedida en líneas separadas para que se reconozca como correo.' :
             informal ? 'Usa un registro formal y fórmulas de cortesía para dirigirte al destinatario.' :
             'Revisa que la petición o el propósito del correo quede claro para el destinatario.';
-    } else if (group === 'review' || group === 'report') {
+    } else if (group === 'review' || group === 'report' || group === 'proposal') {
         const recommendation = /\b(?:recommend|suggest|should|worth|ideal|suitable|would (?:be|benefit))\b/i.test(text);
         if (!recommendation) formatScore -= 1.2;
-        formatTip = recommendation ? 'Comprueba que tu recomendación se apoya en un motivo concreto.' :
-            'Cierra con una recomendación concreta y explica por qué la haces.';
+        formatTip = group === 'proposal' ? 'Formula un plan que el destinatario pueda evaluar. Indica qué se hará, cómo se aplicará y qué resultado esperas.' :
+            recommendation ? 'Comprueba que tu recomendación se apoya en un motivo concreto.' :
+                'Cierra con una recomendación concreta y explica por qué la haces.';
     } else if (group === 'essay') {
         const position = /\b(?:in my view|i (?:think|believe|argue)|overall|therefore|in conclusion|on balance|should)\b/i.test(text);
         if (!position) formatScore -= 1.1;
-        formatTip = 'Presenta tu postura con claridad. Apoya cada argumento y recupera tu idea principal al cerrar.';
+        formatTip = level === 'C2' && part === 1
+            ? 'Sintetiza los dos textos con tus propias palabras, evalúa sus argumentos e incorpora una idea propia.'
+            : level === 'C1' && part === 1
+                ? 'Compara dos opciones con el mismo criterio y explica por qué darías prioridad a una de ellas.'
+                : 'Presenta tu postura con claridad. Apoya cada argumento y recupera tu idea principal al cerrar.';
     } else if (group === 'story') {
         formatTip = 'Dale a la historia un principio, un acontecimiento y un desenlace. Revisa el orden de los hechos.';
     } else {
@@ -205,7 +210,7 @@ export function assessWriting(text, topic, additionalIssues = []) {
 
     const paragraphs = text.trim().split(/\n\s*\n/).filter(part => countWords(part) >= 12).length;
     const connectors = new Set((text.toLowerCase().match(linkers) ?? []));
-    const sections = level === 'A2' ? 1 : level === 'B1' ? 2 : 3;
+    const sections = { A2: 1, B1: 2, B2: 3, C1: 3, C2: 4 }[level];
     const sentenceCount = (text.match(/[.!?](?:["”')]*)(?=\s|$)/g) ?? []).length;
     const organisation = (1.7 + Math.min(1, paragraphs / sections) * 1.4 +
         Math.min(1, connectors.size / (level === 'A2' ? 1 : 3)) +

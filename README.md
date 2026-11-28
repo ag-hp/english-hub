@@ -12,7 +12,7 @@ Web interactiva para practicar gramática inglesa. Reúne el centro de inglés c
 | Present | 30 diálogos de Present Simple, Present Continuous, Present Perfect y Present Perfect Continuous. |
 | Past | 30 diálogos de Past Simple, Past Continuous, Past Perfect y Past Perfect Continuous. |
 | Future | 20 diálogos de Future Simple, Future Continuous, Future Perfect y Future Perfect Continuous. |
-| Writing | 24 temas de A2 a B2 con enunciado, editor, límite de palabras y corrección orientativa. |
+| Writing | 40 temas de A2 a C2 con enunciado, editor, límite de palabras y corrección orientativa. |
 | Speaking | Búsqueda de palabras y frases cortas con transcripción AFI y grabaciones del diccionario cuando están disponibles. |
 
 Puedes elegir cualquier tanda de 10 diálogos. Cada ficha tiene autocorrección opcional, pistas, soluciones y marcador. En Present y Past, la tercera tanda se dedica al Perfect Continuous. Cada bloque tiene un botón **Ver explicación** que abre una guía separada con los usos, las estructuras y ejemplos de afirmativa, negativa y pregunta. Los apartados de Vocabulary, Reading y Listening del centro original están previstos para futuras versiones.
@@ -25,7 +25,7 @@ Entra como invitado o utiliza un perfil local. En **Grammar**, el bloque **Expli
 
 Elige el nivel, el tipo de texto y el tema. Escribe dentro del límite indicado y pulsa **Terminado** para ver una nota orientativa del 1 al 10, un desglose de la revisión y sugerencias. La corrección se ejecuta en el navegador y mantiene los borradores en la pestaña.
 
-Los temas son originales. Las tareas se inspiran en [A2 Key](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/), [B1 Preliminary](https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/?skill=writing), [B2 First](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/) y la [guía de Cambridge English para evaluar Writing](https://www.cambridgeenglish.org/images/600975-teacher-guide-for-writing-b2-first-for-schools.pdf). Las descripciones son práctica complementaria. En A2 y B1, los máximos son límites de esta práctica.
+Los temas son originales. Las tareas se inspiran en [A2 Key](https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/), [B1 Preliminary](https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/?skill=writing), [B2 First](https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/), [C1 Advanced](https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/format/), [C2 Proficiency](https://www.cambridgeenglish.org/exams-and-tests/qualifications/proficiency/format/) y la [guía de Cambridge English para evaluar Writing](https://www.cambridgeenglish.org/images/600975-teacher-guide-for-writing-b2-first-for-schools.pdf). Las descripciones son práctica complementaria. En A2 y B1, los máximos son límites de esta práctica. En C1 las dos partes usan entre 220 y 260 palabras. En C2, los ensayos de síntesis tienen dos textos de apoyo y un límite de 240 a 280 palabras. Los temas de la segunda parte usan entre 280 y 320 palabras.
 
 ## Ejecutar en local
 

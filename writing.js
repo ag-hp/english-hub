@@ -1,5 +1,5 @@
-import { writingTopics } from './writing-topics.js';
-import { assessWriting, countWords } from './writing-review.js';
+import { writingLevels, writingTopics } from './writing-topics.js?v=2';
+import { assessWriting, countWords } from './writing-review.js?v=2';
 
 const byId = id => document.getElementById(id);
 const level = byId('writing-level');
@@ -17,6 +17,7 @@ const formats = {
     place: 'Descripción de un lugar',
     article: 'Artículo',
     essay: 'Ensayo',
+    proposal: 'Propuesta',
     review: 'Reseña',
     report: 'Informe'
 };
@@ -84,12 +85,22 @@ function showTopic(id) {
     writeSession('selected', topic.id);
 
     const { format, focus } = topic;
-    byId('writing-meta').textContent = format.level + ' · ' + format.type;
+    byId('writing-meta').textContent = format.level + ' · ' + format.type + (format.part ? ' · Parte ' + format.part : '');
     byId('topic-title').textContent = topic.title;
     byId('topic-context').textContent = topic.context;
+    byId('topic-source-section').hidden = !topic.sources.length;
+    byId('topic-sources').replaceChildren(...topic.sources.map(([title, text]) => {
+        const details = element('details', 'rounded-xl border border-amber-200 bg-white/70 p-3 dark:border-amber-900 dark:bg-slate-900');
+        details.open = true;
+        details.append(
+            element('summary', 'cursor-pointer font-bold text-amber-950 dark:text-amber-100', title),
+            element('p', 'mt-2 text-sm leading-relaxed text-slate-800 dark:text-slate-200', text)
+        );
+        return details;
+    }));
     byId('topic-requirements').replaceChildren(...topic.requirements.map(([label]) => element('li', '', label)));
     byId('topic-limit').textContent = 'De ' + format.min + ' a ' + format.max + ' palabras. Máximo de la práctica ' + format.max + '.';
-    byId('topic-reference').textContent = format.extra ? 'Práctica complementaria de descripción.' : (format.target ?? 'Rango de B2 First Writing.');
+    byId('topic-reference').textContent = format.extra ? 'Práctica complementaria de descripción.' : (format.target ?? 'Rango de ' + writingLevels[format.level] + ' Writing.');
     byId('topic-tense').textContent = focus.label;
     byId('topic-tip').textContent = focus.tip;
     byId('topic-example').textContent = focus.example;
@@ -111,7 +122,7 @@ function updateTopics(preferred = topic?.id) {
 
     const selected = leveled.filter(item => !kind.value || item.format.group === kind.value);
     topicPicker.replaceChildren();
-    for (const [code, label] of [['A2', 'A2 Key'], ['B1', 'B1 Preliminary'], ['B2', 'B2 First']]) {
+    for (const [code, label] of Object.entries(writingLevels)) {
         const items = selected.filter(item => item.format.level === code);
         if (!items.length) continue;
         const group = document.createElement('optgroup');
@@ -270,4 +281,5 @@ level.addEventListener('change', () => updateTopics());
 kind.addEventListener('change', () => updateTopics());
 topicPicker.addEventListener('change', () => showTopic(topicPicker.value));
 editor.addEventListener('input', updateDraft);
+for (const [code, label] of Object.entries(writingLevels)) level.add(new Option(label, code));
 updateTopics(readSession('selected'));

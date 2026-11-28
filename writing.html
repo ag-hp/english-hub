@@ -63,9 +63,6 @@
         <label for="writing-level" class="block text-sm font-bold">Nivel</label>
         <select id="writing-level" class="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-800">
           <option value="">Todos los niveles</option>
-          <option value="A2">A2 Key</option>
-          <option value="B1">B1 Preliminary</option>
-          <option value="B2">B2 First</option>
         </select>
       </div>
       <div class="min-w-0">
@@ -86,6 +83,10 @@
         </div>
         <h3 id="topic-title" class="mt-3 text-xl font-black sm:text-2xl" lang="en"></h3>
         <p id="topic-context" class="mt-2 text-base leading-relaxed text-slate-800 dark:text-slate-200" lang="en"></p>
+        <section id="topic-source-section" aria-labelledby="topic-sources-heading" class="mt-4 space-y-2" hidden>
+          <h4 id="topic-sources-heading" class="font-extrabold text-amber-950 dark:text-amber-100">Textos de apoyo</h4>
+          <div id="topic-sources" class="space-y-2" lang="en"></div>
+        </section>
         <ul id="topic-requirements" class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200" lang="en"></ul>
         <div class="mt-5 space-y-2 border-t border-amber-200 pt-4 text-sm dark:border-amber-900">
           <p id="topic-limit" class="font-bold text-slate-800 dark:text-slate-100"></p>
@@ -140,9 +141,11 @@
       <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/">A2 Key</a>
       <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/?skill=writing">B1 Preliminary</a>
       <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/">B2 First</a>
+      <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/advanced/format/">C1 Advanced</a>
+      <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/proficiency/format/">C2 Proficiency</a>
       <a class="font-semibold underline" href="https://www.cambridgeenglish.org/images/600975-teacher-guide-for-writing-b2-first-for-schools.pdf">Guía de evaluación</a>
     </footer>
   </main>
-  <script type="module" src="./writing.js?v=2"></script>
+  <script type="module" src="./writing.js?v=3"></script>
 </body>
 </html>
