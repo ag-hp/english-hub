@@ -852,8 +852,10 @@
         window.selectInterest = function(interest) {
             if (interest === 'grammar') {
                 openGrammarIntro();
+            } else if (interest === 'writing') {
+                location.href = './writing.html';
             } else {
-                const names = { vocabulary: 'Vocabulario', writing: 'Escritura', reading: 'Lectura', listening: 'Comprensión Auditiva' };
+                const names = { vocabulary: 'Vocabulario', reading: 'Lectura', listening: 'Comprensión Auditiva' };
                 showToast(`Próximamente sección de ${names[interest] || interest}`);
             }
         };
@@ -1885,6 +1887,8 @@
                 document.getElementById('ejercicios-titulo').focus();
             } else if (location.hash === '#speaking') {
                 openSpeaking();
+            } else if (location.hash === '#intereses') {
+                openDashboard();
             }
         });
     </script>

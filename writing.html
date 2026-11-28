@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing · English Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    try {
+      document.documentElement.classList.toggle('dark', localStorage.getItem('verbos_theme') === 'dark');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./mobile.css?v=3">
+  <style>
+    .writing-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
+      gap: 1rem;
+    }
+
+    @media (min-width: 850px) {
+      .writing-workspace {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      }
+    }
+
+    #writing-text {
+      min-height: 16rem;
+      overflow-wrap: anywhere;
+    }
+
+    #writing-text[aria-invalid="true"] {
+      border-color: #e11d48;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <nav aria-label="Navegación de Writing" class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:px-6">
+      <a class="back-button" href="./index.html#intereses" aria-label="Volver a intereses" title="Volver a intereses">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg>
+      </a>
+      <a href="./index.html#intereses" class="text-sm font-bold text-slate-700 hover:underline dark:text-slate-200">English Hub</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-5 px-4 pb-12 pt-6 sm:px-6 sm:pt-9">
+    <div class="flex items-center gap-3">
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" aria-hidden="true">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></svg>
+      </span>
+      <div>
+        <h1 class="text-2xl font-black tracking-tight sm:text-3xl" lang="en">Writing</h1>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Elige un tema, escribe en inglés y revisa tu texto.</p>
+      </div>
+    </div>
+
+    <section aria-label="Elegir práctica" class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,2fr)]">
+      <div class="min-w-0">
+        <label for="writing-level" class="block text-sm font-bold">Nivel</label>
+        <select id="writing-level" class="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-800">
+          <option value="">Todos los niveles</option>
+          <option value="A2">A2 Key</option>
+          <option value="B1">B1 Preliminary</option>
+          <option value="B2">B2 First</option>
+        </select>
+      </div>
+      <div class="min-w-0">
+        <label for="writing-kind" class="block text-sm font-bold">Tipo de texto</label>
+        <select id="writing-kind" class="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-800"></select>
+      </div>
+      <div class="min-w-0">
+        <label for="writing-topic" class="block text-sm font-bold">Tema</label>
+        <select id="writing-topic" class="mt-1 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-700 dark:bg-slate-800"></select>
+      </div>
+    </section>
+
+    <div class="writing-workspace">
+      <section aria-labelledby="writing-context-title" class="min-w-0 rounded-3xl border border-amber-200 bg-amber-50/80 p-4 dark:border-amber-900 dark:bg-amber-950/40 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 id="writing-context-title" class="text-sm font-extrabold text-amber-900 dark:text-amber-100">Contexto</h2>
+          <span id="writing-meta" class="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-amber-950 dark:bg-amber-950 dark:text-amber-100"></span>
+        </div>
+        <h3 id="topic-title" class="mt-3 text-xl font-black sm:text-2xl" lang="en"></h3>
+        <p id="topic-context" class="mt-2 text-base leading-relaxed text-slate-800 dark:text-slate-200" lang="en"></p>
+        <ul id="topic-requirements" class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-800 dark:text-slate-200" lang="en"></ul>
+        <div class="mt-5 space-y-2 border-t border-amber-200 pt-4 text-sm dark:border-amber-900">
+          <p id="topic-limit" class="font-bold text-slate-800 dark:text-slate-100"></p>
+          <p id="topic-reference" class="text-slate-700 dark:text-slate-300"></p>
+          <details id="writing-hint" class="rounded-xl border border-amber-200 bg-white/70 p-3 dark:border-amber-900 dark:bg-slate-900">
+            <summary class="cursor-pointer font-bold text-amber-900 dark:text-amber-100">Pista de tiempos verbales</summary>
+            <p id="topic-tense" class="mt-2 font-bold" lang="en"></p>
+            <p id="topic-tip" class="mt-1 text-slate-700 dark:text-slate-300"></p>
+            <p id="topic-example" class="mt-1 text-slate-900 dark:text-slate-100" lang="en"></p>
+          </details>
+        </div>
+      </section>
+
+      <form id="writing-form" class="flex min-w-0 flex-col rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="writing-text" class="text-lg font-extrabold">Tu texto</label>
+          <span id="writing-count" class="rounded-full bg-slate-100 px-3 py-1 text-sm font-bold tabular-nums dark:bg-slate-800">0 palabras</span>
+        </div>
+        <textarea id="writing-text" name="text" lang="en-GB" spellcheck="true" aria-describedby="writing-count writing-limit-message" placeholder="Write your answer here…" class="mt-3 w-full flex-1 resize-y rounded-2xl border-2 border-slate-200 bg-slate-50 p-3 text-base leading-relaxed outline-none focus:border-amber-600 dark:border-slate-700 dark:bg-slate-800 sm:p-4"></textarea>
+        <p id="writing-limit-message" class="mt-2 text-sm font-semibold text-rose-700 empty:hidden dark:text-rose-300"></p>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-600 dark:text-slate-300">Tu borrador se guarda en esta pestaña.</p>
+          <button id="writing-finish" type="submit" class="min-h-[44px] w-full rounded-xl bg-amber-800 px-5 py-2.5 text-sm font-bold text-white hover:bg-amber-900 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">Terminado</button>
+        </div>
+        <p id="writing-status" role="status" class="mt-2 text-sm font-semibold text-slate-600 empty:hidden dark:text-slate-300"></p>
+      </form>
+    </div>
+
+    <section id="writing-results" aria-labelledby="results-title" class="space-y-5 rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-6" hidden>
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="results-title" tabindex="-1" class="text-xl font-black">Resultado de la revisión</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Nota orientativa basada en las comprobaciones automáticas.</p>
+        </div>
+        <p id="result-score" class="rounded-xl bg-amber-100 px-4 py-2 text-lg font-black tabular-nums text-amber-950 dark:bg-amber-950 dark:text-amber-100"></p>
+      </div>
+      <dl id="result-factors" class="grid gap-2 sm:grid-cols-2"></dl>
+      <div>
+        <h3 class="font-extrabold">Puntos del enunciado</h3>
+        <ul id="result-checklist" class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300"></ul>
+      </div>
+      <div>
+        <h3 class="font-extrabold">Fallos y sugerencias de mejora</h3>
+        <p id="result-summary" class="mt-1 text-sm text-slate-600 dark:text-slate-300"></p>
+        <ol id="result-issues" class="mt-3 grid gap-2"></ol>
+      </div>
+      <a id="result-guide" class="guide-link" href="./guia-gramatica.html?tiempo=present">Consultar la guía de tiempos verbales</a>
+    </section>
+
+    <footer class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300" aria-label="Referencias de Cambridge English">
+      <span>Formatos y criterios de Cambridge English</span>
+      <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/key/format/">A2 Key</a>
+      <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/preliminary/format/?skill=writing">B1 Preliminary</a>
+      <a class="font-semibold underline" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/format/">B2 First</a>
+      <a class="font-semibold underline" href="https://www.cambridgeenglish.org/images/600975-teacher-guide-for-writing-b2-first-for-schools.pdf">Guía de evaluación</a>
+    </footer>
+  </main>
+  <script type="module" src="./writing.js"></script>
+</body>
+</html>
