@@ -8,7 +8,7 @@
     try { document.documentElement.classList.toggle('dark', localStorage.getItem('verbos_theme') === 'dark'); } catch {}
   </script>
   <link rel="stylesheet" href="./navigation.css">
-  <link rel="stylesheet" href="./skills-practice.css">
+  <link rel="stylesheet" href="./skills-practice.css?v=2">
 </head>
 <body data-skill="reading">
   <header>
@@ -38,13 +38,20 @@
         <div id="material-copy" class="material-copy" lang="en"></div>
         <div id="listen-tools" hidden>
           <audio id="lesson-audio" controls preload="metadata" aria-label="Audio del ejercicio"></audio>
-          <label class="audio-speed">Velocidad
+          <iframe id="lesson-embed" class="listen-embed" title="Reproductor de audio de ELLLO" referrerpolicy="no-referrer" allow="autoplay" hidden></iframe>
+          <label class="audio-speed" id="speed-control">Velocidad
             <select id="audio-speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select>
           </label>
           <p id="audio-message" class="muted" role="status"></p>
+          <p class="listen-credit"><a id="lesson-source" target="_blank" rel="noopener noreferrer">Abrir grabación en ELLLO</a></p>
+          <details id="lesson-video" hidden>
+            <summary>Ver a los hablantes en vídeo</summary>
+            <div id="lesson-video-player"></div>
+          </details>
           <details id="transcript" hidden>
-            <summary>Ver transcripción</summary>
+            <summary>Resumen y transcripción</summary>
             <div class="material-copy" id="transcript-copy" lang="en"></div>
+            <p class="listen-credit"><a id="transcript-source" target="_blank" rel="noopener noreferrer">Leer la transcripción original en ELLLO</a></p>
           </details>
         </div>
       </section>
@@ -69,6 +76,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="./comprehension.js"></script>
+  <script type="module" src="./comprehension.js?v=2"></script>
 </body>
 </html>

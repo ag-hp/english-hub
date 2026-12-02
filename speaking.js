@@ -5,6 +5,7 @@
     const result = document.getElementById('pronunciation-result');
     const speech = window.speechSynthesis;
     const cache = new Map();
+    const recordingCache = new Map();
     const generatedAudio = new Map();
     let activeSearch;
     let utterance;
@@ -57,7 +58,7 @@
         worker.addEventListener('error', () => {
             worker.terminate();
             voiceWorker = null;
-            rejectVoice(new Error('No se pudo cargar la voz natural.'));
+            rejectVoice(new Error('No se pudo cargar la voz generada.'));
         });
         voiceWorker = worker;
         return worker;
@@ -101,14 +102,46 @@
         return node;
     }
 
-    function audioUrl(value) {
-        if (!value) return '';
-        try {
-            const url = new URL(value, 'https://api.dictionaryapi.dev');
-            return url.protocol === 'https:' ? url.href : '';
-        } catch {
-            return '';
+    function englishRecordings(markup) {
+        const template = document.createElement('template');
+        template.innerHTML = markup;
+        const heading = template.content.querySelector('#English');
+        const sectionStart = heading?.closest('.mw-heading2') ?? heading?.closest('h2');
+        const clips = new Map();
+        for (let section = sectionStart?.nextElementSibling; section && !section.matches('.mw-heading2, h2'); section = section.nextElementSibling) {
+            for (const media of section.querySelectorAll('audio[data-mwprovider="wikimediacommons"]')) {
+                const name = media.dataset.mwtitle;
+                const location = media.querySelector('source[type="audio/mpeg"], source[src]')?.getAttribute('src');
+                if (!name || !location || /(?:\btts\b|synthe[st]|computer.generated)/i.test(name)) continue;
+                const url = new URL(location, 'https://en.wiktionary.org');
+                if (url.protocol !== 'https:' || url.hostname !== 'upload.wikimedia.org') continue;
+                const accent = /^en[-_](us|uk|gb|au|ca)[-_]/i.exec(name)?.[1]?.toLowerCase();
+                const labels = { us: 'EE. UU.', uk: 'Reino Unido', gb: 'Reino Unido', au: 'Australia', ca: 'Canadá' };
+                clips.set(name, { url: url.href, name, accent: labels[accent] });
+                if (clips.size === 4) return [...clips.values()];
+            }
         }
+        return [...clips.values()];
+    }
+
+    async function lookupRecordings(term, signal) {
+        if (recordingCache.has(term)) return recordingCache.get(term);
+        const url = new URL('https://en.wiktionary.org/w/api.php');
+        url.search = new URLSearchParams({
+            action: 'parse', page: term, prop: 'text', redirects: '1', format: 'json', formatversion: '2', origin: '*'
+        });
+        const response = await fetch(url, {
+            credentials: 'omit',
+            signal: AbortSignal.any([signal, AbortSignal.timeout(6000)]),
+            referrerPolicy: 'no-referrer'
+        });
+        if (!response.ok) throw new Error('No se pudo consultar Wiktionary.');
+        const result = await response.json();
+        if (result.error && result.error.code !== 'missingtitle') throw new Error('Error de Wiktionary.');
+        const recordings = englishRecordings(result.parse?.text ?? '');
+        if (recordingCache.size >= 64) recordingCache.delete(recordingCache.keys().next().value);
+        recordingCache.set(term, recordings);
+        return recordings;
     }
 
     async function lookup(word, signal) {
@@ -121,20 +154,16 @@
         if (response.status === 404) return [];
         if (!response.ok) throw new Error('Error de diccionario');
         const entries = await response.json();
-        const pronunciations = new Map();
+        const pronunciations = new Set();
         for (const entry of entries) {
             for (const variant of entry.phonetics ?? []) {
                 const ipa = variant.text?.trim() ?? '';
-                const audio = audioUrl(variant.audio);
-                if (ipa || audio) pronunciations.set(`${ipa}|${audio}`, { ipa, audio });
+                if (ipa) pronunciations.add(ipa);
             }
             const ipa = entry.phonetic?.trim();
-            if (ipa && !Array.from(pronunciations.values()).some(item => item.ipa === ipa)) {
-                pronunciations.set(ipa, { ipa, audio: '' });
-            }
+            if (ipa) pronunciations.add(ipa);
         }
-        const variants = Array.from(pronunciations.values())
-            .filter((item, _, items) => item.audio || !items.some(other => other.audio && other.ipa === item.ipa));
+        const variants = [...pronunciations];
         cache.set(word, variants);
         return variants;
     }
@@ -155,7 +184,6 @@
 
     function voiceControls(text) {
         const panel = element('div', 'space-y-2');
-        panel.append(element('p', 'text-xs font-bold text-slate-600 dark:text-slate-300', 'Voz natural'));
         const controls = element('div', 'flex flex-wrap items-center gap-2');
         const accent = element('select', 'rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-800 dark:border-slate-600 dark:bg-slate-800 dark:text-white');
         accent.setAttribute('aria-label', 'Acento de la voz');
@@ -179,15 +207,13 @@
             })();
             resumeAudio.catch(() => {});
 
-            function playDeviceVoice(voice, onError, fallback = false) {
+            function playDeviceVoice(voice, onError) {
                 const current = new SpeechSynthesisUtterance(text);
                 current.voice = voice;
                 current.lang = language;
                 current.rate = rate;
                 current.onstart = () => {
-                    if (request === playback) feedback.textContent = fallback
-                        ? 'Reproduciendo con la voz del dispositivo.'
-                        : 'Reproduciendo voz natural.';
+                    if (request === playback) feedback.textContent = 'Reproduciendo voz generada.';
                 };
                 current.onend = () => {
                     if (request === playback) feedback.textContent = 'Audio listo para repetir.';
@@ -207,11 +233,11 @@
                     const key = JSON.stringify([text, language, rate]);
                     let buffer = generatedAudio.get(key);
                     if (!buffer) {
-                        feedback.textContent = 'Preparando la voz natural…';
+                        feedback.textContent = 'Preparando la voz generada…';
                         const { samples, sampleRate } = await generateVoice(request, text, language, rate, progress => {
                             feedback.textContent = progress < 100
-                                ? `Descargando la voz natural… ${progress} %`
-                                : 'Preparando la voz natural…';
+                                ? `Descargando la voz generada… ${progress} %`
+                                : 'Preparando la voz generada…';
                         });
                         if (request !== playback) return;
                         buffer = audioContext.createBuffer(1, samples.length, sampleRate);
@@ -229,18 +255,10 @@
                         feedback.textContent = 'Audio listo para repetir.';
                     };
                     source.start();
-                    feedback.textContent = 'Reproduciendo voz natural.';
+                    feedback.textContent = 'Reproduciendo voz generada.';
                 } catch {
                     if (request !== playback) return;
-                    const fallback = voices.find(voice => voice !== enhanced);
-                    const showError = () => {
-                        feedback.textContent = 'No se pudo cargar la voz. Vuelve a intentarlo o usa la grabación si está disponible.';
-                    };
-                    if (fallback && typeof SpeechSynthesisUtterance === 'function') {
-                        playDeviceVoice(fallback, showError, true);
-                    } else {
-                        showError();
-                    }
+                    feedback.textContent = 'No se pudo cargar la voz generada. Vuelve a intentarlo.';
                 }
             }
 
@@ -262,12 +280,65 @@
         return panel;
     }
 
+    function appendRecording(panel, label, recording, onError) {
+        const row = element('div', 'space-y-1');
+        const title = recording.accent ? label + ' · ' + recording.accent : label;
+        const player = element('audio', 'w-full max-w-sm');
+        player.controls = true;
+        player.preload = 'metadata';
+        player.setAttribute('aria-label', 'Grabación humana · ' + title);
+        const source = element('a', 'text-xs text-slate-600 underline dark:text-slate-300', 'Fuente y licencia');
+        source.href = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(recording.name);
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        player.addEventListener('error', () => {
+            row.remove();
+            onError();
+        }, { once: true });
+        player.addEventListener('play', () => {
+            result.querySelectorAll('audio').forEach(other => {
+                if (other !== player) other.pause();
+            });
+            stopGeneratedAudio();
+        });
+        const caption = element('p', 'text-sm font-bold text-slate-800 dark:text-slate-100', title);
+        row.append(caption, player, source);
+        panel.append(row);
+        player.src = recording.url;
+    }
+
+    async function showRecordings(panel, message, text, words, signal) {
+        let groups;
+        try {
+            const exact = words.join(' ');
+            const clips = await lookupRecordings(exact, signal);
+            groups = [{ label: text, clips }];
+            if (!clips.length && words.length > 1) {
+                const distinct = [...new Set(words)];
+                groups = await Promise.all(distinct.map(async word => ({
+                    label: word,
+                    clips: await lookupRecordings(word, signal).catch(() => [])
+                })));
+            }
+        } catch {
+            if (!signal.aborted) message.textContent = 'No se pudieron consultar las grabaciones. Puedes usar la voz generada.';
+            return;
+        }
+        if (signal.aborted) return;
+        const updateMessage = () => {
+            message.textContent = panel.querySelector('audio') ? '' : 'No hay una grabación humana disponible. Puedes usar la voz generada.';
+        };
+        for (const { label, clips } of groups) {
+            for (const clip of clips) appendRecording(panel, label, clip, updateMessage);
+        }
+        updateMessage();
+    }
+
     function renderDictionary(parts, forPhrase) {
         if (forPhrase) {
             result.append(element('p', 'text-sm text-slate-600 dark:text-slate-300', 'Transcripción de cada palabra por separado.'));
         }
 
-        const usedAudio = new Set();
         for (const { word, variants } of parts) {
             const row = element('div', 'space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800');
             if (forPhrase) {
@@ -275,33 +346,9 @@
                 heading.lang = 'en';
                 row.append(heading);
             }
-            const ipa = Array.from(new Set(variants.map(item => item.ipa).filter(Boolean)));
-            const phoneticLine = element('p', 'text-lg font-semibold text-violet-800 dark:text-violet-200', ipa.join(' · ') || 'Transcripción no disponible');
-            if (!ipa.length) phoneticLine.dataset.approximation = word;
+            const phoneticLine = element('p', 'text-lg font-semibold text-violet-800 dark:text-violet-200', variants.join(' · ') || 'Transcripción no disponible');
+            if (!variants.length) phoneticLine.dataset.approximation = word;
             row.append(phoneticLine);
-
-            for (const variant of variants) {
-                if (!variant.audio || usedAudio.has(variant.audio)) continue;
-                usedAudio.add(variant.audio);
-                const recording = element('div', 'space-y-1');
-                const player = element('audio', 'w-full max-w-sm');
-                player.controls = true;
-                player.preload = 'metadata';
-                player.setAttribute('aria-label', `Grabación de ${word} ${variant.ipa}`.trim());
-                if (variant.ipa && ipa.length > 1) {
-                    recording.append(element('p', 'text-sm text-slate-600 dark:text-slate-300', variant.ipa));
-                }
-                player.addEventListener('error', () => recording.remove(), { once: true });
-                player.addEventListener('play', () => {
-                    result.querySelectorAll('audio').forEach(other => {
-                        if (other !== player) other.pause();
-                    });
-                    stopGeneratedAudio();
-                });
-                recording.append(player);
-                row.append(recording);
-                player.src = variant.audio;
-            }
             result.append(row);
         }
     }
@@ -320,10 +367,18 @@
 
         const search = new AbortController();
         activeSearch = search;
-        prepareVoice();
         const title = element('h2', 'text-xl font-bold text-slate-900 dark:text-white', text);
         title.lang = 'en';
-        result.append(title, voiceControls(text));
+        const recordings = element('section', 'space-y-2');
+        recordings.append(element('h3', 'font-bold text-slate-900 dark:text-slate-100', 'Grabaciones humanas'));
+        const message = element('p', 'empty:hidden text-sm text-slate-600 dark:text-slate-300', 'Buscando grabaciones humanas…');
+        message.setAttribute('role', 'status');
+        recordings.append(message);
+        const generated = element('details', 'space-y-2');
+        generated.append(element('summary', 'cursor-pointer font-bold text-violet-800 dark:text-violet-200', 'Voz generada'), voiceControls(text));
+        generated.addEventListener('toggle', () => { if (generated.open) prepareVoice(); });
+        result.append(title, recordings, generated);
+        showRecordings(recordings, message, text, words, search.signal);
         status.textContent = 'Buscando la pronunciación…';
 
         let failed = false;
@@ -340,7 +395,7 @@
         status.textContent = failed ? 'No se pudo consultar todo el diccionario.' : '';
         renderDictionary(parts, words.length > 1);
 
-        const missing = parts.filter(part => !part.variants.some(variant => variant.ipa));
+        const missing = parts.filter(part => !part.variants.length);
         if (missing.length) {
             try {
                 const engine = await loadPhoneticEngine();
@@ -360,7 +415,6 @@
         }
     });
 
-    form.addEventListener('prepare-pronunciation', prepareVoice);
     form.addEventListener('stop-pronunciation', stopAudio);
     window.addEventListener('pagehide', stopAudio);
 })();

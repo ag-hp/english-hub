@@ -4,7 +4,7 @@ import { markComprehension } from './comprehension-questions.js';
 
 const isListening = new URLSearchParams(location.search).get('skill') === 'listening';
 const lessons = isListening
-    ? (await import('./listening-lessons.js')).listeningLessons
+    ? (await import('./listening-lessons.js?v=2')).listeningLessons
     : (await import('./reading-lessons.js')).readingLessons;
 const title = isListening ? 'Listening' : 'Reading';
 
@@ -12,8 +12,11 @@ const byId = id => document.getElementById(id);
 const level = byId('skill-level');
 const picker = byId('skill-lesson');
 const audio = byId('lesson-audio');
+const embed = byId('lesson-embed');
 const speed = byId('audio-speed');
 const transcript = byId('transcript');
+const video = byId('lesson-video');
+const videoPlayer = byId('lesson-video-player');
 const form = byId('exercise');
 const questions = byId('questions');
 const finish = byId('finish');
@@ -75,21 +78,72 @@ function updateCompletion() {
     return answers;
 }
 
+function showAudioError() {
+    audioFailed = true;
+    audio.hidden = true;
+    byId('speed-control').hidden = true;
+    byId('audio-message').textContent = 'Si el reproductor no carga, abre la grabación en ELLLO.';
+    transcript.hidden = false;
+}
+
+function loadLessonMedia(lesson) {
+    audioFailed = false;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    audio.hidden = !lesson.audio;
+    byId('speed-control').hidden = !lesson.audio;
+    if (lesson.audio) {
+        audio.src = lesson.audio;
+        setAudioSpeed();
+    }
+    embed.hidden = !lesson.embed;
+    if (lesson.embed) embed.src = lesson.embed;
+    else embed.removeAttribute('src');
+    video.open = false;
+    video.hidden = !lesson.video;
+    videoPlayer.replaceChildren();
+    byId('audio-message').textContent = '';
+    byId('lesson-source').href = lesson.source;
+    byId('transcript-source').href = lesson.source;
+}
+
+function toggleVideo() {
+    if (!selected?.video || !video.open) {
+        videoPlayer.replaceChildren();
+        if (selected?.embed && embed.hidden) {
+            embed.src = selected.embed;
+            embed.hidden = false;
+        }
+        return;
+    }
+    audio.pause();
+    if (selected.embed) {
+        embed.removeAttribute('src');
+        embed.hidden = true;
+    }
+    const player = document.createElement('iframe');
+    player.title = 'Vídeo · ' + selected.title;
+    player.src = 'https://www.youtube-nocookie.com/embed/' + selected.video;
+    player.allowFullscreen = true;
+    videoPlayer.replaceChildren(player);
+}
+
+function setAudioSpeed() {
+    audio.defaultPlaybackRate = Number(speed.value);
+    audio.playbackRate = audio.defaultPlaybackRate;
+}
+
 function showLesson() {
     selected = lessons.find(lesson => lesson.id === picker.value);
     byId('material-title').textContent = selected.title;
-    byId('material-meta').textContent = selected.level + ' · ' + selected.format;
+    byId('material-meta').textContent = selected.level + ' · ' + selected.format + (isListening ? ' · Grabación humana' : '');
     if (isListening) {
-        audioFailed = false;
-        audio.hidden = false;
-        audio.src = './listening-audio/' + selected.id + '.mp3';
-        audio.playbackRate = Number(speed.value);
-        byId('audio-message').textContent = '';
         transcript.hidden = true;
         transcript.open = false;
         byId('material-copy').replaceChildren(item('p', selected.context));
-        const dialogue = selected.turns.length > 1;
-        byId('transcript-copy').replaceChildren(...selected.turns.map(([who, text]) => item('p', dialogue ? who + ': ' + text : text)));
+        byId('transcript-copy').replaceChildren(item('p', selected.summary));
+        loadLessonMedia(selected);
     } else {
         byId('material-copy').replaceChildren(...selected.text.map(text => item('p', text)));
     }
@@ -134,12 +188,11 @@ byId('listen-tools').hidden = !isListening;
 level.replaceChildren(...Object.entries(writingLevels).map(([code, label]) => new Option(label, code)));
 level.addEventListener('change', showLevel);
 picker.addEventListener('change', showLesson);
-speed.addEventListener('change', () => { audio.playbackRate = Number(speed.value); });
+speed.addEventListener('change', setAudioSpeed);
+video.addEventListener('toggle', toggleVideo);
+audio.addEventListener('play', () => { video.open = false; });
 audio.addEventListener('error', () => {
-    audioFailed = true;
-    audio.hidden = true;
-    byId('audio-message').textContent = 'El audio no se pudo cargar. Puedes consultar la transcripción.';
-    transcript.hidden = false;
+    if (audio.error) showAudioError();
 });
 form.addEventListener('input', () => {
     drafts.set(selected.id, updateCompletion());
