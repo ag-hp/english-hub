@@ -38,7 +38,7 @@ function appendBatch(moveFocus = false) {
     list.append(...cards);
     shown += cards.length;
     count.textContent = matches.length
-        ? shown + ' de ' + matches.length + (matches.length === 1 ? ' entrada' : ' entradas')
+        ? shown + ' de ' + matches.length + ' entradas'
         : 'No encontramos palabras. Prueba otra búsqueda o cambia los filtros.';
     more.hidden = shown >= matches.length;
     if (moveFocus && cards.length) {

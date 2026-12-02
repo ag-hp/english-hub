@@ -21,8 +21,6 @@ const review = byId('review');
 const drafts = new Map();
 let selected;
 let audioFailed = false;
-let audioRequest;
-let audioUrl;
 
 function item(tag, text, classes = '') {
     const node = document.createElement(tag);
@@ -77,60 +75,21 @@ function updateCompletion() {
     return answers;
 }
 
-function showAudioError() {
-    audioFailed = true;
-    audio.hidden = true;
-    byId('audio-message').textContent = 'El audio no se pudo cargar. Puedes consultar la transcripción.';
-    transcript.hidden = false;
-}
-
-async function loadLessonAudio(lesson) {
-    audioRequest?.abort();
-    const request = new AbortController();
-    audioRequest = request;
-    audioFailed = false;
-    audio.hidden = true;
-    if (audioUrl) {
-        audio.pause();
-        audio.removeAttribute('src');
-        audio.load();
-        URL.revokeObjectURL(audioUrl);
-        audioUrl = undefined;
-    }
-    byId('audio-message').textContent = 'Cargando audio…';
-    try {
-        const path = './listening-audio/listen-' + lesson.level.toLowerCase() + '.json';
-        const response = await fetch(path, { signal: request.signal });
-        if (!response.ok) throw new Error('Paquete de audio no disponible.');
-        const pack = await response.json();
-        if (request.signal.aborted) return;
-        const bytes = Uint8Array.from(atob(pack[lesson.id].join('')), char => char.charCodeAt(0));
-        audioUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
-        audio.src = audioUrl;
-        setAudioSpeed();
-        audio.hidden = false;
-        byId('audio-message').textContent = '';
-    } catch {
-        if (!request.signal.aborted) showAudioError();
-    }
-}
-
-function setAudioSpeed() {
-    audio.defaultPlaybackRate = Number(speed.value);
-    audio.playbackRate = audio.defaultPlaybackRate;
-}
-
 function showLesson() {
     selected = lessons.find(lesson => lesson.id === picker.value);
     byId('material-title').textContent = selected.title;
     byId('material-meta').textContent = selected.level + ' · ' + selected.format;
     if (isListening) {
+        audioFailed = false;
+        audio.hidden = false;
+        audio.src = './listening-audio/' + selected.id + '.mp3';
+        audio.playbackRate = Number(speed.value);
+        byId('audio-message').textContent = '';
         transcript.hidden = true;
         transcript.open = false;
         byId('material-copy').replaceChildren(item('p', selected.context));
         const dialogue = selected.turns.length > 1;
         byId('transcript-copy').replaceChildren(...selected.turns.map(([who, text]) => item('p', dialogue ? who + ': ' + text : text)));
-        loadLessonAudio(selected);
     } else {
         byId('material-copy').replaceChildren(...selected.text.map(text => item('p', text)));
     }
@@ -175,9 +134,12 @@ byId('listen-tools').hidden = !isListening;
 level.replaceChildren(...Object.entries(writingLevels).map(([code, label]) => new Option(label, code)));
 level.addEventListener('change', showLevel);
 picker.addEventListener('change', showLesson);
-speed.addEventListener('change', setAudioSpeed);
+speed.addEventListener('change', () => { audio.playbackRate = Number(speed.value); });
 audio.addEventListener('error', () => {
-    if (audio.error) showAudioError();
+    audioFailed = true;
+    audio.hidden = true;
+    byId('audio-message').textContent = 'El audio no se pudo cargar. Puedes consultar la transcripción.';
+    transcript.hidden = false;
 });
 form.addEventListener('input', () => {
     drafts.set(selected.id, updateCompletion());
