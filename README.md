@@ -16,13 +16,13 @@ Web interactiva para practicar inglés. Reúne el centro de inglés con flashcar
 | Reading | 10 textos originales de A2 a C2 con preguntas de opción múltiple, huecos y respuestas escritas. |
 | Vocabulary | 620 palabras y expresiones en 18 categorías, con traducción al español y filtros combinables. |
 | Listening | 10 audios de A2 a C2 con entrevistas, anuncios, reportajes y otros formatos, más ejercicios de comprensión. |
-| Speaking | Búsqueda de palabras y frases cortas con transcripción AFI y grabaciones del diccionario cuando están disponibles. |
+| Speaking | Búsqueda de palabras y frases cortas con AFI y grabaciones humanas de Wiktionary cuando están disponibles. |
 
 Puedes elegir cualquier tanda de 10 diálogos. Cada ficha tiene autocorrección opcional, pistas, soluciones y marcador. En Present y Past, la tercera tanda se dedica al Perfect Continuous. Cada bloque tiene un botón **Ver explicación** que abre una guía separada con los usos, las estructuras y ejemplos de afirmativa, negativa y pregunta.
 
 ## Cómo usarla
 
-Entra como invitado o utiliza un perfil local. En **Grammar**, el bloque **Explicaciones** abre las guías de los tiempos y la tabla de verbos irregulares. En **Ejercicios de gramática** puedes practicar Present, Past y Future o abrir las flashcards de verbos irregulares. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking**, puedes escuchar grabaciones del diccionario o una voz natural a velocidad normal o lenta, con acento estadounidense o británico. Si el dispositivo carece de una voz de alta calidad, Speaking descarga Kokoro y genera el audio en el navegador. La primera reproducción puede tardar mientras se descarga la voz. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
+Entra como invitado o utiliza un perfil local. En **Grammar**, el bloque **Explicaciones** abre las guías de los tiempos y la tabla de verbos irregulares. En **Ejercicios de gramática** puedes practicar Present, Past y Future o abrir las flashcards de verbos irregulares. Los perfiles y el progreso de los verbos se guardan en el navegador. Las respuestas de los diálogos se reinician al recargar la ficha. En **Speaking** aparecen primero las grabaciones de [Wiktionary](https://en.wiktionary.org/) y Wikimedia Commons, con un enlace a la ficha de cada pista. Si una frase no tiene una grabación propia, se buscan sus palabras por separado. La opción **Voz generada** utiliza una voz mejorada del dispositivo o Kokoro, con acento estadounidense o británico a velocidad normal o lenta. La primera reproducción con Kokoro puede tardar mientras se descarga el modelo. Si el diccionario no tiene transcripción, eSpeak NG puede generar un AFI aproximado.
 
 ## Writing
 
@@ -32,7 +32,7 @@ Los temas son originales. Las tareas se inspiran en [A2 Key](https://www.cambrid
 
 ## Reading, Vocabulary y Listening
 
-En **Reading** y **Listening**, elige nivel y tema. Pulsa **Terminado** para ver la nota orientativa del 1 al 10, las soluciones explicadas y las sugerencias para respuestas escritas. Las preguntas abiertas se revisan buscando las ideas clave. Listening usa guiones originales narrados con voces sintéticas de Flite, publicados como MP3 con velocidad ajustable y transcripción al finalizar.
+En **Reading** y **Listening**, elige nivel y tema. Pulsa **Terminado** para ver la nota orientativa del 1 al 10, las soluciones explicadas y las sugerencias para respuestas escritas. Las preguntas abiertas se revisan buscando las ideas clave. Listening usa diez conversaciones, entrevistas y testimonios humanos de [ELLLO](https://elllo.org/), reproducidos desde la fuente original. Algunas prácticas también tienen vídeo. Al finalizar aparece un resumen y un enlace a la transcripción del proveedor. Los niveles corresponden a la dificultad de las preguntas de English Hub.
 
 En **Vocabulary**, busca en inglés o español, combina los filtros de categoría y tipo de palabra y ordena alfabéticamente en cualquiera de los dos idiomas. Cada entrada tiene su traducción debajo.
 
