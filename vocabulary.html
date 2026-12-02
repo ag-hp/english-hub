@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabulary · English Hub</title>
+  <script>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('verbos_theme') === 'dark'); } catch {}
+  </script>
+  <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./skills-practice.css">
+</head>
+<body data-skill="vocabulary">
+  <header>
+    <nav class="nav" aria-label="Navegación">
+      <a class="back-button" href="./index.html#intereses" aria-label="Volver a intereses" title="Volver a intereses">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg>
+      </a>
+      <a href="./index.html#intereses">English Hub</a>
+    </nav>
+  </header>
+  <main>
+    <div class="page-title">
+      <span class="title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14m-14 5h10M5 17h7"/><path d="m16 18 2 2 4-5"/></svg>
+      </span>
+      <h1 lang="en">Vocabulary</h1>
+    </div>
+    <section class="panel filters" aria-label="Buscar vocabulario">
+      <label>Buscar<input id="word-search" type="search" placeholder="En inglés o español" autocomplete="off"></label>
+      <label>Categoría<select id="word-category"><option value="">Todas las categorías</option></select></label>
+      <label>Tipo de palabra<select id="word-type"><option value="">Todos los tipos</option></select></label>
+      <label>Orden<select id="word-order"><option value="english">Inglés · A–Z</option><option value="spanish">Español · A–Z</option></select></label>
+    </section>
+    <p id="word-count" class="muted" role="status"></p>
+    <ul id="word-list" class="vocabulary-list" aria-label="Palabras y traducciones"></ul>
+    <button id="word-more" type="button" class="action more" hidden>Ver más palabras</button>
+  </main>
+  <script type="module" src="./vocabulary.js"></script>
+</body>
+</html>
