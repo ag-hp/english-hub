@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading y Listening · English Hub</title>
+  <script>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('verbos_theme') === 'dark'); } catch {}
+  </script>
+  <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./skills-practice.css">
+</head>
+<body data-skill="reading">
+  <header>
+    <nav class="nav" aria-label="Navegación">
+      <a class="back-button" href="./index.html#intereses" aria-label="Volver a intereses" title="Volver a intereses">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg>
+      </a>
+      <a href="./index.html#intereses">English Hub</a>
+    </nav>
+  </header>
+  <main>
+    <div class="page-title">
+      <span class="title-icon" aria-hidden="true">
+        <svg id="book-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v14m0-14c-2-2-5-2.5-9-1.5v14c4-1 7-.5 9 1.5m0-14c2-2 5-2.5 9-1.5v14c-4-1-7-.5-9 1.5"/></svg>
+        <svg id="headphones-icon" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/></svg>
+      </span>
+      <h1 id="skill-title" lang="en">Reading</h1>
+    </div>
+    <section class="panel filters" aria-label="Elegir práctica">
+      <label>Nivel<select id="skill-level"></select></label>
+      <label>Tema<select id="skill-lesson"></select></label>
+    </section>
+    <div class="workbench" id="workbench">
+      <section id="material" class="panel material" aria-labelledby="material-title">
+        <p id="material-meta" class="meta"></p>
+        <h2 id="material-title" lang="en"></h2>
+        <div id="material-copy" class="material-copy" lang="en"></div>
+        <div id="listen-tools" hidden>
+          <audio id="lesson-audio" controls preload="metadata" aria-label="Audio del ejercicio"></audio>
+          <label class="audio-speed">Velocidad
+            <select id="audio-speed"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select>
+          </label>
+          <p id="audio-message" class="muted" role="status"></p>
+          <details id="transcript" hidden>
+            <summary>Ver transcripción</summary>
+            <div class="material-copy" id="transcript-copy" lang="en"></div>
+          </details>
+        </div>
+      </section>
+      <form class="panel exercise" id="exercise" aria-labelledby="exercise-title">
+        <h2 id="exercise-title">Ejercicios</h2>
+        <p class="muted">Responde en inglés. En las preguntas abiertas, escribe con tus propias palabras.</p>
+        <ol class="questions" id="questions" lang="en"></ol>
+        <div class="action-row">
+          <span class="muted" id="completion"></span>
+          <button class="action" id="finish" type="submit" disabled>Terminado</button>
+        </div>
+      </form>
+      <section class="panel review" id="review" aria-labelledby="review-title" hidden>
+        <div class="action-row">
+          <div>
+            <h2 id="review-title" tabindex="-1">Resultado de la revisión</h2>
+            <p class="muted">Nota orientativa. Las preguntas abiertas se revisan según las ideas clave.</p>
+          </div>
+          <p id="review-score" class="score"></p>
+        </div>
+        <ol id="review-list" class="review-list"></ol>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./comprehension.js"></script>
+</body>
+</html>
