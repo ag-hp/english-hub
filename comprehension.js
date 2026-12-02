@@ -89,13 +89,14 @@ function showAudioError() {
 function loadLessonMedia(lesson) {
     audioFailed = false;
     audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
     audio.hidden = !lesson.audio;
     byId('speed-control').hidden = !lesson.audio;
     if (lesson.audio) {
         audio.src = lesson.audio;
         setAudioSpeed();
+    } else {
+        audio.removeAttribute('src');
+        audio.load();
     }
     embed.hidden = !lesson.embed;
     if (lesson.embed) embed.src = lesson.embed;
@@ -124,6 +125,7 @@ function toggleVideo() {
     }
     const player = document.createElement('iframe');
     player.title = 'Vídeo · ' + selected.title;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.src = 'https://www.youtube-nocookie.com/embed/' + selected.video;
     player.allowFullscreen = true;
     videoPlayer.replaceChildren(player);
