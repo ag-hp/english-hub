@@ -235,7 +235,7 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Vocabulary</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Expande tu repertorio léxico con phrasal verbs y modismos.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Busca palabras y expresiones por categoría y consulta su traducción.</p>
                     </div>
                 </button>
 
@@ -257,18 +257,18 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Reading</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Comprensión lectora con artículos y textos comentados.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Lee textos y responde preguntas de comprensión.</p>
                     </div>
                 </button>
 
                 <!-- Listening (Comprensión auditiva) -->
                 <button onclick="selectInterest('listening')" type="button" class="group bg-white dark:bg-slate-900 hover:bg-rose-50/50 dark:hover:bg-rose-950/30 border-2 border-slate-200/80 dark:border-slate-800 hover:border-rose-500 dark:hover:border-rose-500 rounded-3xl p-6 text-left space-y-3 transition-all cursor-pointer shadow-sm">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 11.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:scale-110 transition-transform" aria-hidden="true">
+                        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"></path></svg>
                     </div>
                     <div>
                         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">Listening</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Prácticas de oído y dictados con acento nativo.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Escucha entrevistas, anuncios y otros audios y comprueba qué has entendido.</p>
                     </div>
                 </button>
                 <button onclick="openSpeaking()" type="button" class="group rounded-3xl border-2 border-slate-200/80 bg-white p-6 text-left shadow-sm transition-all hover:border-violet-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-500">
@@ -852,12 +852,15 @@
         window.selectInterest = function(interest) {
             if (interest === 'grammar') {
                 openGrammarIntro();
-            } else if (interest === 'writing') {
-                location.href = './writing.html';
-            } else {
-                const names = { vocabulary: 'Vocabulario', reading: 'Lectura', listening: 'Comprensión Auditiva' };
-                showToast(`Próximamente sección de ${names[interest] || interest}`);
+                return;
             }
+            const pages = {
+                vocabulary: './vocabulary.html',
+                writing: './writing.html',
+                reading: './comprehension.html',
+                listening: './comprehension.html?skill=listening'
+            };
+            if (Object.hasOwn(pages, interest)) location.href = pages[interest];
         };
 
         window.openGrammarIntro = function() {
