@@ -91,6 +91,11 @@ textarea { min-height: 5.5rem; resize: vertical; }
 .material-copy { margin-top: 1rem; line-height: 1.75; overflow-wrap: anywhere; }
 .material-copy p + p { margin-top: .9rem; }
 .material audio { display: block; width: 100%; margin-top: 1rem; }
+.listen-embed, #lesson-video-player iframe { display: block; width: 100%; margin-top: 1rem; border: 0; border-radius: .65rem; }
+.listen-embed { height: 7rem; }
+#lesson-video-player iframe { aspect-ratio: 16 / 9; }
+.listen-credit { margin-top: .65rem; font-size: .88rem; }
+.listen-credit a { color: var(--accent); }
 .audio-speed { margin-top: .75rem; max-width: 15rem; }
 details { margin-top: 1rem; }
 summary { cursor: pointer; color: var(--accent); font-weight: 700; }
